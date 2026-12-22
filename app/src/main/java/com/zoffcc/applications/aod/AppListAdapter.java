@@ -207,7 +207,7 @@ class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.Holder>
             final String pkg = e.pkg;
             io.execute(() -> {
                 Drawable d = null;
-                try { d = pm.getApplicationIcon(pkg); }
+                try { d = pm.getApplicationIcon(AppLookup.find(ctx, pkg)); }
                 catch (Exception ignored) {}
                 final Drawable loaded = d;
                 main.post(() -> {

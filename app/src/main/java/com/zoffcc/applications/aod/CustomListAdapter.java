@@ -1,5 +1,6 @@
 package com.zoffcc.applications.aod;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -51,8 +52,9 @@ public class CustomListAdapter extends RecyclerView.Adapter<CustomListAdapter.My
         try
         {
             noti_logo_item item = logo_list.get(position);
-            holder.logo_imageview.setImageDrawable(
-                    holder.itemView.getContext().getPackageManager().getApplicationIcon(item.pkgname));
+            Context context = holder.itemView.getContext();
+            holder.logo_imageview.setImageDrawable(context.getPackageManager()
+                    .getApplicationIcon(AppLookup.find(context, item.pkgname)));
             holder.itemView.setOnLongClickListener(v -> {
                 if (longClickListener != null)
                 {

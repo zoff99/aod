@@ -1130,7 +1130,7 @@ public class MainActivity extends AppCompatActivity implements CustomListAdapter
         try
         {
             label = getPackageManager().getApplicationLabel(
-                    getPackageManager().getApplicationInfo(pkg, 0)).toString();
+                    AppLookup.find(this, pkg)).toString();
         }
         catch (Exception ignored) {}
 

@@ -148,7 +148,7 @@ public class AppPickerActivity extends AppCompatActivity implements AppListAdapt
                 try
                 {
                     label = getPackageManager()
-                            .getApplicationLabel(getPackageManager().getApplicationInfo(pkg, 0))
+                            .getApplicationLabel(AppLookup.find(this, pkg))
                             .toString();
                 }
                 catch (Exception e) { label = pkg; }
