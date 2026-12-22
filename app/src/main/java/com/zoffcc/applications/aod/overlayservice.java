@@ -1267,6 +1267,44 @@ public class overlayservice extends AccessibilityService
         catch (Exception e) { Log.w(TAG, "awake flag: " + e); }
     }
 
+    /**
+     * Tell Android whether anything below our window can be seen. Below an
+     * opaque window the system AOD is not drawn at all, so it cannot shine
+     * through. A translucent window lets everything we do not paint show.
+     */
+    private void setWindowOpaque(boolean opaque)
+    {
+        if (view == null || !viewAdded)
+        {
+            return;
+        }
+        WindowManager.LayoutParams lp = (WindowManager.LayoutParams) view.getLayoutParams();
+        if (lp == null)
+        {
+            return;
+        }
+        int format = android.graphics.PixelFormat.TRANSLUCENT;
+        if (opaque)
+        {
+            format = android.graphics.PixelFormat.OPAQUE;
+        }
+        if (lp.format == format)
+        {
+            return;
+        }
+        Dbg.log("overlay", "window opaque=" + opaque);
+        lp.format = format;
+        briefDraw(800L);    // the new window surface needs one fresh frame
+        try
+        {
+            wm.updateViewLayout(view, lp);
+        }
+        catch (Exception e)
+        {
+            Log.w(TAG, "window opaque: " + e);
+        }
+    }
+
     private void releaseAwakePanel(boolean screenOff)
     {
         if (screenOff && awakeHeld)
@@ -1444,12 +1482,16 @@ public class overlayservice extends AccessibilityService
             view.clearIcons();
             view.setBlackout(false);
             view.setVisibility(android.view.View.GONE);
+            setWindowOpaque(false);
             syncCpuLock();
             return;
         }
         boolean off = effectiveScreenOff();
         Dbg.log("overlay", "syncOverlay blackout=" + off + " lightActive=" + lightActive);
         view.setBlackout(off);
+        // only a full black field may be opaque: everywhere else the lock
+        // screen or the lower part of the system AOD must stay visible
+        setWindowOpaque(off && Prefs.blackoutFull(this));
         if (off)
         {
             view.setVisibility(android.view.View.VISIBLE);
