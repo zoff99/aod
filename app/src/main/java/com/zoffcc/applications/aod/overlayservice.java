@@ -1276,10 +1276,22 @@ public class overlayservice extends AccessibilityService
         float d = getResources().getDisplayMetrics().density;
         // a subtle, sub-millimeter hop: just enough to hand the load to the
         // neighboring pixels (that is what prevents burn-in), small enough
-        // to be barely noticeable. The same small step for every style.
+        // to be barely noticeable. The same small step for every style; the
+        // camera ring also changes its size a little, see RingGap.
         float dx = SHIFTS[shiftIndex][0] * d;
         float dy = SHIFTS[shiftIndex][1] * d;
-        if (view != null) { briefDraw(800L); view.setShift(dx, dy); }
+        // a test shows the normal ring, so it can be fitted to the camera
+        int ringPosition = shiftIndex;
+        if (testMode)
+        {
+            ringPosition = 0;
+        }
+        if (view != null)
+        {
+            briefDraw(800L);
+            view.setShift(dx, dy);
+            view.setRingPosition(ringPosition);
+        }
         Dbg.log("overlay", "burn-in shift slot=" + shiftIndex + " dx=" + (int) dx
                 + " dy=" + (int) dy + " (next in " + Prefs.iconShiftMin(this) + " min)");
     }

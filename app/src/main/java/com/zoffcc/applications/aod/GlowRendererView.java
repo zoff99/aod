@@ -62,6 +62,7 @@ public class GlowRendererView extends View
     private int screenH = 2340;
     private float shiftX = 0f;
     private float shiftY = 0f;
+    private int ringPosition = 0;   // burn-in position of the ring, see RingGap
 
     private boolean blackout = false;
     /** Fade of the always-on items, 0..1 ("always-on visibility"). The black
@@ -180,6 +181,13 @@ public class GlowRendererView extends View
     {
         this.shiftX = x;
         this.shiftY = y;
+        invalidate();
+    }
+
+    /** Burn-in protection: the ring size changes with the position. */
+    public void setRingPosition(int position)
+    {
+        this.ringPosition = position;
         invalidate();
     }
 
@@ -632,7 +640,7 @@ public class GlowRendererView extends View
 
     private void drawRing(Canvas canvas, float t, float alpha)
     {
-        float pad = strokePx * 1.6f;
+        float pad = RingGap.px(strokePx, ringPosition);
         ringRect.set(camera.left - pad, camera.top - pad, camera.right + pad, camera.bottom + pad);
         float radius = Math.min(ringRect.width(), ringRect.height()) / 2f;
 

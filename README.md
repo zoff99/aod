@@ -82,6 +82,9 @@ handing the load to the neighbouring pixels, not by travelling far, so a
 sub-millimetre step is enough and stays almost invisible. Within one burst
 nothing slides around at all, so what you see stays calm; across repeated
 bursts the pixels differ. Switch *Move icons* off to pin them to one spot.
+The camera ring also gets slightly smaller or bigger with each move, by up to
+0.8 times its thickness: the hop alone is smaller than the line is thick, so
+a part of the ring would never get a rest.
 
 ## Features
 
