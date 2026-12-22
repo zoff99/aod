@@ -639,12 +639,13 @@ public class GlowRendererView extends View
         if (Prefs.ANIM_ROTATE.equals(anim))
         {
             ensureSweep();
-            canvas.save();
-            canvas.rotate(t * 360f, screenW / 2f, screenH / 2f);
+            // turn only the gradient: turning the canvas would tilt the frame
+            sweepMatrix.setRotate(t * 360f);
+            sweepMatrix.postTranslate(edgeRect.centerX(), edgeRect.centerY());
+            sweep.setLocalMatrix(sweepMatrix);
             paint.setShader(sweep);
             strokeGlowPath(canvas, alpha);
             paint.setShader(null);
-            canvas.restore();
         }
         else
         {
