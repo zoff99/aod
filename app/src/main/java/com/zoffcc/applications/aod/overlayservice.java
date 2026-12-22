@@ -289,6 +289,12 @@ public class overlayservice extends AccessibilityService
         ContextCompat.registerReceiver(this, screenReceiver, screen, ContextCompat.RECEIVER_EXPORTED);
         Dbg.log("overlay", "screen receiver registered (OFF/ON/USER_PRESENT)");
 
+        DisplayManager dm = (DisplayManager) getSystemService(DISPLAY_SERVICE);
+        if (dm != null)
+        {
+            dm.registerDisplayListener(displayListener, h);
+        }
+
         IntentFilter cmd = new IntentFilter();
         cmd.addAction(notificationobserver.ACTION_ITEMS);
         cmd.addAction(notificationobserver.ACTION_TEST);
@@ -317,6 +323,11 @@ public class overlayservice extends AccessibilityService
         h.removeCallbacksAndMessages(null);
         try { unregisterReceiver(screenReceiver); } catch (Exception ignored) {}
         try { unregisterReceiver(commandReceiver); } catch (Exception ignored) {}
+        DisplayManager dm = (DisplayManager) getSystemService(DISPLAY_SERVICE);
+        if (dm != null)
+        {
+            dm.unregisterDisplayListener(displayListener);
+        }
         try { if (prefs != null) { prefs.unregisterOnSharedPreferenceChangeListener(this); } }
         catch (Exception ignored) {}
         stopBurst(false, "serviceDestroy");
@@ -423,6 +434,60 @@ public class overlayservice extends AccessibilityService
                 if (view != null) { view.refreshClock(); }
                 armNextClock();
             }
+        }
+    };
+
+    // The screen on/off messages can come late or get lost. The display also
+    // reports its own changes, so use those to check that screenOn is right.
+    private final DisplayManager.DisplayListener displayListener = new DisplayManager.DisplayListener()
+    {
+        @Override
+        public void onDisplayAdded(int displayId)
+        {
+        }
+
+        @Override
+        public void onDisplayRemoved(int displayId)
+        {
+        }
+
+        @Override
+        public void onDisplayChanged(int displayId)
+        {
+            if (displayId != Display.DEFAULT_DISPLAY)
+            {
+                return;
+            }
+            // this is also called for brightness changes: usually all is fine
+            h.removeCallbacks(screenStateCheck);
+            if (deviceAwake() == screenOn)
+            {
+                return;
+            }
+            // give the normal message one second to arrive first
+            briefCpu(2500L);
+            h.postDelayed(screenStateCheck, 1000L);
+        }
+    };
+
+    /** If screenOn is still wrong, act as if the missing message had come. */
+    private final Runnable screenStateCheck = new Runnable()
+    {
+        @Override
+        public void run()
+        {
+            boolean awake = deviceAwake();
+            if (awake == screenOn)
+            {
+                return;
+            }
+            Dbg.log("overlay", "screen message missing, phone awake=" + awake);
+            String action = Intent.ACTION_SCREEN_OFF;
+            if (awake)
+            {
+                action = Intent.ACTION_SCREEN_ON;
+            }
+            screenReceiver.onReceive(overlayservice.this, new Intent(action));
         }
     };
 
