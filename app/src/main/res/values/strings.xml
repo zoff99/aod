@@ -173,6 +173,16 @@
 
     <string name="sec_cutout">Camera ring calibration</string>
 
+    <string name="sec_edge">Screen edge frame</string>
+    <string name="sec_edge_sum">Fits the frame of the \u201cScreen edge\u201d style to the edges and corners of your display. 0 is the automatic value. The thickness of the frame is \u201cLight thickness\u201d in the Light and color section.</string>
+    <string name="lbl_edge_x">Frame offset X: %1$d px</string>
+    <string name="lbl_edge_y">Frame offset Y: %1$d px</string>
+    <string name="lbl_edge_width">Frame width change: %1$d px</string>
+    <string name="lbl_edge_height">Frame height change: %1$d px</string>
+    <string name="lbl_edge_corner">Corner radius change: %1$d px</string>
+    <string name="btn_edge_reset">Reset frame</string>
+    <string name="edge_reset">Edge frame back to automatic</string>
+
     <string name="lbl_timeout">Light duration: %1$s</string>
     <string name="set_timeout_sum">How long one light lasts after the last notification, from 1 minute to 3 hours. The slider snaps to fixed steps, so a useful value is always one tap away. When the time is up the screen goes completely black until the next notification arrives. A longer time costs more battery.</string>
     <string name="dur_min">%1$d min</string>

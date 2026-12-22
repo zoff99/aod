@@ -742,6 +742,71 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- section: edge -->
+            <LinearLayout android:id="@+id/hdr_edge" style="@style/SectionHeader"
+                android:tag="edge">
+                <ImageView android:layout_width="28dp" android:layout_height="28dp"
+                    android:src="@drawable/ic_chevron" android:importantForAccessibility="no" />
+                <TextView style="@style/SectionTitle" android:text="@string/sec_edge" />
+                <TextView style="@style/SectionCount" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/body_edge" style="@style/SectionBody">
+                <LinearLayout style="@style/SettingRow" android:tag="info">
+                    <TextView style="@style/SettingSummary" android:text="@string/sec_edge_sum" />
+                </LinearLayout>
+                <LinearLayout style="@style/SettingRow" android:tag="row|frame position move left right">
+                    <TextView android:id="@+id/lbl_edge_x" style="@style/SliderLabel"
+                        android:labelFor="@+id/sb_edge_x" />
+                    <SeekBar android:id="@+id/sb_edge_x" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:minHeight="48dp"
+                        android:max="200"
+                        android:progressTint="@color/hc_accent" android:thumbTint="@color/hc_accent"
+                        android:secondaryProgressTint="@color/hc_border" />
+                </LinearLayout>
+                <LinearLayout style="@style/SettingRow" android:tag="row|frame position move up down">
+                    <TextView android:id="@+id/lbl_edge_y" style="@style/SliderLabel"
+                        android:labelFor="@+id/sb_edge_y" />
+                    <SeekBar android:id="@+id/sb_edge_y" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:minHeight="48dp"
+                        android:max="200"
+                        android:progressTint="@color/hc_accent" android:thumbTint="@color/hc_accent"
+                        android:secondaryProgressTint="@color/hc_border" />
+                </LinearLayout>
+                <LinearLayout style="@style/SettingRow" android:tag="row|frame size">
+                    <TextView android:id="@+id/lbl_edge_width" style="@style/SliderLabel"
+                        android:labelFor="@+id/sb_edge_width" />
+                    <SeekBar android:id="@+id/sb_edge_width" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:minHeight="48dp"
+                        android:max="200"
+                        android:progressTint="@color/hc_accent" android:thumbTint="@color/hc_accent"
+                        android:secondaryProgressTint="@color/hc_border" />
+                </LinearLayout>
+                <LinearLayout style="@style/SettingRow" android:tag="row|frame size">
+                    <TextView android:id="@+id/lbl_edge_height" style="@style/SliderLabel"
+                        android:labelFor="@+id/sb_edge_height" />
+                    <SeekBar android:id="@+id/sb_edge_height" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:minHeight="48dp"
+                        android:max="200"
+                        android:progressTint="@color/hc_accent" android:thumbTint="@color/hc_accent"
+                        android:secondaryProgressTint="@color/hc_border" />
+                </LinearLayout>
+                <LinearLayout style="@style/SettingRow" android:tag="row|frame round corners">
+                    <TextView android:id="@+id/lbl_edge_corner" style="@style/SliderLabel"
+                        android:labelFor="@+id/sb_edge_corner" />
+                    <SeekBar android:id="@+id/sb_edge_corner" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:minHeight="48dp"
+                        android:max="300"
+                        android:progressTint="@color/hc_accent" android:thumbTint="@color/hc_accent"
+                        android:secondaryProgressTint="@color/hc_border" />
+                </LinearLayout>
+                <LinearLayout style="@style/SettingRow" android:tag="row|reset defaults frame">
+                    <Button android:id="@+id/btn_edge_reset" style="@style/BtnSecondary"
+                        android:layout_width="match_parent" android:layout_marginTop="10dp"
+                        android:text="@string/btn_edge_reset" />
+                </LinearLayout>
+            </LinearLayout>
+
             <!-- section: backup -->
             <LinearLayout android:id="@+id/hdr_backup" style="@style/SectionHeader"
                 android:tag="backup">

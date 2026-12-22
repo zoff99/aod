@@ -779,8 +779,28 @@ public class MainActivity extends AppCompatActivity implements CustomListAdapter
         });
     }
 
+    /** The five sliders that fit the screen edge frame to the display. */
+    private void bindEdgeSliders()
+    {
+        bindEdgeSlider(R.id.sb_edge_x, R.id.lbl_edge_x, R.string.lbl_edge_x, Prefs.EDGE_OFFSET_X);
+        bindEdgeSlider(R.id.sb_edge_y, R.id.lbl_edge_y, R.string.lbl_edge_y, Prefs.EDGE_OFFSET_Y);
+        bindEdgeSlider(R.id.sb_edge_width, R.id.lbl_edge_width, R.string.lbl_edge_width, Prefs.EDGE_WIDTH);
+        bindEdgeSlider(R.id.sb_edge_height, R.id.lbl_edge_height, R.string.lbl_edge_height, Prefs.EDGE_HEIGHT);
+        bindEdgeSlider(R.id.sb_edge_corner, R.id.lbl_edge_corner, R.string.lbl_edge_corner, Prefs.EDGE_CORNER);
+    }
+
+    /** A seek bar starts at 0, but these settings start at -100. */
+    private void bindEdgeSlider(int id, int labelId, int formatRes, String key)
+    {
+        int value = prefs.getInt(key, SettingsSchema.defInt(key));
+        bindSlider(id, labelId, value + 100, formatRes,
+                p -> p - 100,
+                p -> prefs.edit().putInt(key, p - 100).apply());
+    }
+
     private void bindSliders()
     {
+        bindEdgeSliders();
         bindTimeoutRow();
         bindIconSizeRow();
         bindShiftMinRow();
@@ -1043,6 +1063,12 @@ public class MainActivity extends AppCompatActivity implements CustomListAdapter
             Dbg.log("ui", "icon position reset to defaults");
             Toast.makeText(this, R.string.icon_pos_reset, Toast.LENGTH_SHORT).show();
             recreate(); // refresh every slider, switch and spinner from the store
+        });
+        findViewById(R.id.btn_edge_reset).setOnClickListener(v ->
+        {
+            Prefs.resetEdgeFrame(this);
+            Toast.makeText(this, R.string.edge_reset, Toast.LENGTH_SHORT).show();
+            bindEdgeSliders();
         });
         findViewById(R.id.btn_select_apps).setOnClickListener(v ->
                 startActivity(new Intent(this, AppPickerActivity.class)));
