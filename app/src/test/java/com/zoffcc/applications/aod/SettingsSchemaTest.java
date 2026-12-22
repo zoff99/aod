@@ -95,6 +95,22 @@ public class SettingsSchemaTest
     }
 
     @Test
+    public void theEdgeFrameIsPartOfABackup()
+    {
+        String[] keys = {Prefs.EDGE_OFFSET_X, Prefs.EDGE_OFFSET_Y,
+                Prefs.EDGE_WIDTH, Prefs.EDGE_HEIGHT, Prefs.EDGE_CORNER};
+        for (String key : keys)
+        {
+            SettingsSchema.Field f = SettingsSchema.find(key);
+            assertNotNull("not exported: " + key, f);
+            assertEquals("0 is the automatic frame", 0, SettingsSchema.defInt(key));
+            assertEquals(-100, SettingsSchema.clamp(f, -99999));
+        }
+        assertEquals(100, SettingsSchema.clamp(SettingsSchema.find(Prefs.EDGE_WIDTH), 99999));
+        assertEquals(200, SettingsSchema.clamp(SettingsSchema.find(Prefs.EDGE_CORNER), 99999));
+    }
+
+    @Test
     public void aColorKeepsItsFullIntRange()
     {
         SettingsSchema.Field color = SettingsSchema.find(Prefs.COLOR);

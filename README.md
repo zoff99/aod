@@ -258,8 +258,9 @@ characters and non-ASCII text survive a round trip unchanged.
   (`brightness`, files before version 3) imports as the always-on visibility
   when the file has no new key, so an old backup restores the dimness the
   user had dialled in.
-- Exported: every setting, both app lists, the per-app colors and the camera
-  calibration (which is device specific -- re-detect it on another phone).
+- Exported: every setting, both app lists, the per-app colors, the camera
+  calibration and the screen edge frame (these two are device specific --
+  on another phone, re-detect the camera and adjust or reset the frame).
   Not exported: transient state such as which sections are folded, whether
   the accessibility service was seen on, and the picker's memory of packages
   that once notified.
