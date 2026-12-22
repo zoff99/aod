@@ -33,8 +33,7 @@
             android:textColor="@color/hc_text"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:maxLines="1"
-            android:ellipsize="end" />
+            android:hyphenationFrequency="none" />
 
         <TextView
             android:id="@+id/app_pkg"
@@ -42,8 +41,7 @@
             android:layout_height="wrap_content"
             android:textColor="@color/hc_text_dim"
             android:textSize="14sp"
-            android:maxLines="1"
-            android:ellipsize="end" />
+            android:hyphenationFrequency="none" />
     </LinearLayout>
 
     <View
