@@ -732,7 +732,13 @@ public class overlayservice extends AccessibilityService
     private void handleUnlock(String via)
     {
         Dbg.log("overlay", "handleUnlock via=" + via + " " + state());
-        screenOn = true;
+        // The unlock message can arrive late, when the phone is already off
+        // again. Then the screen must not count as on, or the black field
+        // would go away and stay away until the next screen event.
+        if (deviceAwake())
+        {
+            screenOn = true;
+        }
         lastUserPresentAt = SystemClock.elapsedRealtime();
         // A genuine unlock means a person is using the phone: the next dark
         // screen is a fresh start, so the awake panel may be tried again.
@@ -1692,6 +1698,17 @@ public class overlayservice extends AccessibilityService
     }
 
     // ---- system helpers ------------------------------------------------------------------
+
+    /** True while the phone is awake; false while it is off or dozing. */
+    private boolean deviceAwake()
+    {
+        PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
+        if (pm == null)
+        {
+            return true;
+        }
+        return pm.isInteractive();
+    }
 
     private int displayState()
     {
