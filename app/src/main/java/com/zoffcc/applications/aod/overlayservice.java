@@ -444,8 +444,19 @@ public class overlayservice extends AccessibilityService
                     {
                         takeoverActive = tak;
                         Dbg.log("overlay", "screen takeover " + (tak ? "ACTIVE -> step aside" : "ended -> re-evaluate"));
-                        if (tak) { stopBurst(false, "screenTakeover"); }
-                        else { reevaluate(); }
+                        if (tak)
+                        {
+                            stopBurst(false, "screenTakeover");
+                        }
+                        else
+                        {
+                            reevaluate();
+                            // reevaluate() only redraws when it starts a new
+                            // light. Always restore the overlay here, so the
+                            // black field comes back even with nothing to show.
+                            briefDraw(800L);
+                            syncOverlay();
+                        }
                     }
                     onItemsChanged();
                     break;
