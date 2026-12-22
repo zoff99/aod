@@ -115,6 +115,13 @@ public final class Prefs
     public static final String CUTOUT_OFF_Y = "cutout_off_y";
     public static final String CUTOUT_SCALE = "cutout_scale";       // percent, 100 = auto
 
+    // ---- screen edge frame: changes to the automatic frame, px, 0 = auto ---
+    public static final String EDGE_OFFSET_X = "edge_offset_x";
+    public static final String EDGE_OFFSET_Y = "edge_offset_y";
+    public static final String EDGE_WIDTH = "edge_width";
+    public static final String EDGE_HEIGHT = "edge_height";
+    public static final String EDGE_CORNER = "edge_corner";
+
     // ---- defaults --------------------------------------------------------
     public static final int DEFAULT_COLOR = 0xFF00E5FF;
     public static final String STYLE_RING = "ring";
@@ -259,6 +266,22 @@ public final class Prefs
     public static String clockDateFont(Context c) { return get(c).getString(CLOCK_DATE_FONT, SettingsSchema.defString(CLOCK_DATE_FONT)); }
     public static String clockDateAlign(Context c) { return get(c).getString(CLOCK_DATE_ALIGN, SettingsSchema.defString(CLOCK_DATE_ALIGN)); }
     public static int clockDateOffsetDp(Context c) { return get(c).getInt(CLOCK_DATE_OFFSET_DP, SettingsSchema.defInt(CLOCK_DATE_OFFSET_DP)); }
+
+    public static int edgeOffsetX(Context c) { return get(c).getInt(EDGE_OFFSET_X, SettingsSchema.defInt(EDGE_OFFSET_X)); }
+    public static int edgeOffsetY(Context c) { return get(c).getInt(EDGE_OFFSET_Y, SettingsSchema.defInt(EDGE_OFFSET_Y)); }
+    public static int edgeWidth(Context c) { return get(c).getInt(EDGE_WIDTH, SettingsSchema.defInt(EDGE_WIDTH)); }
+    public static int edgeHeight(Context c) { return get(c).getInt(EDGE_HEIGHT, SettingsSchema.defInt(EDGE_HEIGHT)); }
+    public static int edgeCorner(Context c) { return get(c).getInt(EDGE_CORNER, SettingsSchema.defInt(EDGE_CORNER)); }
+
+    /** Back to the automatic edge frame. The light thickness is kept. */
+    public static void resetEdgeFrame(Context c)
+    {
+        get(c).edit()
+                .remove(EDGE_OFFSET_X).remove(EDGE_OFFSET_Y)
+                .remove(EDGE_WIDTH).remove(EDGE_HEIGHT)
+                .remove(EDGE_CORNER)
+                .apply();
+    }
 
     /** Position and spacing only: colors, size, plate and the count settings
      *  are deliberately left alone by "reset position". */

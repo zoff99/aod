@@ -134,6 +134,10 @@ public final class SettingsSchema
             i(Prefs.CUTOUT_RES_W, 0, 20000, 0), i(Prefs.CUTOUT_RES_H, 0, 20000, 0),
             i(Prefs.CUTOUT_OFF_X, -100, 100, 0), i(Prefs.CUTOUT_OFF_Y, -100, 100, 0),
             i(Prefs.CUTOUT_SCALE, 50, 200, 100),
+            // screen edge frame (device specific, but part of a backup)
+            i(Prefs.EDGE_OFFSET_X, -100, 100, 0), i(Prefs.EDGE_OFFSET_Y, -100, 100, 0),
+            i(Prefs.EDGE_WIDTH, -100, 100, 0), i(Prefs.EDGE_HEIGHT, -100, 100, 0),
+            i(Prefs.EDGE_CORNER, -100, 200, 0),
     };
 
     /** Keys that exist in the store but are deliberately not part of a backup. */

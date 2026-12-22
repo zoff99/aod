@@ -1761,6 +1761,8 @@ public class overlayservice extends AccessibilityService
         Rect cam = CutoutLocator.cameraRect(this);
         Point size = CutoutLocator.realSize(this);
         briefDraw(800L);
+        view.setEdgeFrame(Prefs.edgeOffsetX(this), Prefs.edgeOffsetY(this),
+                Prefs.edgeWidth(this), Prefs.edgeHeight(this), Prefs.edgeCorner(this));
         view.setGeometry(cam, size);
         view.setBlackoutFull(Prefs.blackoutFull(this));
     }
