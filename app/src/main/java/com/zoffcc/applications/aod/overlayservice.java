@@ -1252,9 +1252,20 @@ public class overlayservice extends AccessibilityService
         h.postDelayed(clockRunnable, delay);
     }
 
-    /** True when the icons style is switched to "pinned to one spot". */
+    /** True while the edge frame is shown as a test, to adjust it. */
+    private boolean edgeTest()
+    {
+        return testMode && Prefs.STYLE_EDGE.equals(Prefs.style(this));
+    }
+
+    /** True when the light must stay on one spot: the icons style is switched
+     *  to "pinned to one spot", or the edge frame is being adjusted. */
     private boolean pinned()
     {
+        if (edgeTest())
+        {
+            return true;
+        }
         return Prefs.STYLE_ICONS.equals(Prefs.style(this)) && !Prefs.iconShift(this);
     }
 
@@ -1310,8 +1321,9 @@ public class overlayservice extends AccessibilityService
     private void syncAwakePanel()
     {
         long now = SystemClock.elapsedRealtime();
+        // not for an edge test: the black field would cover the sliders
         boolean want = lightActive && Prefs.awakePanel(this) && !canvasShown
-                && now >= awakeBackoffUntil;
+                && !edgeTest() && now >= awakeBackoffUntil;
         if (want != awakeHeld)
         {
             awakeHeld = want;

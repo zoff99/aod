@@ -74,6 +74,7 @@ public class MainActivity extends AppCompatActivity implements CustomListAdapter
     private DocumentImporter document_importer;
     private TextView status_text;
     private items_receiver itemsReceiver;
+    private long lastEdgePreview = 0L;
 
     @Override
     protected void onCreate(Bundle savedInstanceState)
@@ -789,13 +790,44 @@ public class MainActivity extends AppCompatActivity implements CustomListAdapter
         bindEdgeSlider(R.id.sb_edge_corner, R.id.lbl_edge_corner, R.string.lbl_edge_corner, Prefs.EDGE_CORNER);
     }
 
+    /**
+     * Light up the edge frame while it is being adjusted. The overlay already
+     * follows every change, so a new test light every two seconds is enough.
+     */
+    private void showEdgePreview()
+    {
+        if (!Prefs.STYLE_EDGE.equals(Prefs.style(this)))
+        {
+            return;
+        }
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (now - lastEdgePreview < 2000L)
+        {
+            return;
+        }
+        lastEdgePreview = now;
+        sendTestLight();
+    }
+
+    private void sendTestLight()
+    {
+        Intent i = new Intent(notificationobserver.ACTION_TEST);
+        i.setPackage(getPackageName());
+        i.putExtra("color", Prefs.color(this));
+        sendBroadcast(i);
+    }
+
     /** A seek bar starts at 0, but these settings start at -100. */
     private void bindEdgeSlider(int id, int labelId, int formatRes, String key)
     {
         int value = prefs.getInt(key, SettingsSchema.defInt(key));
         bindSlider(id, labelId, value + 100, formatRes,
                 p -> p - 100,
-                p -> prefs.edit().putInt(key, p - 100).apply());
+                p ->
+                {
+                    prefs.edit().putInt(key, p - 100).apply();
+                    showEdgePreview();
+                });
     }
 
     private void bindSliders()
@@ -1051,12 +1083,7 @@ public class MainActivity extends AppCompatActivity implements CustomListAdapter
 
     private void bindButtons()
     {
-        findViewById(R.id.btn_test).setOnClickListener(v -> {
-            Intent i = new Intent(notificationobserver.ACTION_TEST);
-            i.setPackage(getPackageName());
-            i.putExtra("color", Prefs.color(this));
-            sendBroadcast(i);
-        });
+        findViewById(R.id.btn_test).setOnClickListener(v -> sendTestLight());
         findViewById(R.id.btn_hide).setOnClickListener(v -> sendLocal(notificationobserver.ACTION_HIDE));
         findViewById(R.id.btn_icon_reset).setOnClickListener(v -> {
             Prefs.resetIconLayout(this);
@@ -1069,6 +1096,7 @@ public class MainActivity extends AppCompatActivity implements CustomListAdapter
             Prefs.resetEdgeFrame(this);
             Toast.makeText(this, R.string.edge_reset, Toast.LENGTH_SHORT).show();
             bindEdgeSliders();
+            showEdgePreview();
         });
         findViewById(R.id.btn_select_apps).setOnClickListener(v ->
                 startActivity(new Intent(this, AppPickerActivity.class)));

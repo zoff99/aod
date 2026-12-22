@@ -174,7 +174,7 @@
     <string name="sec_cutout">Camera ring calibration</string>
 
     <string name="sec_edge">Screen edge frame</string>
-    <string name="sec_edge_sum">Fits the frame of the \u201cScreen edge\u201d style to the edges and corners of your display. 0 is the automatic value. The thickness of the frame is \u201cLight thickness\u201d in the Light and color section.</string>
+    <string name="sec_edge_sum">Fits the frame of the \u201cScreen edge\u201d style to the edges and corners of your display. While you move a slider the frame lights up, if that style is selected. 0 is the automatic value. The thickness of the frame is \u201cLight thickness\u201d in the Light and color section.</string>
     <string name="lbl_edge_x">Frame offset X: %1$d px</string>
     <string name="lbl_edge_y">Frame offset Y: %1$d px</string>
     <string name="lbl_edge_width">Frame width change: %1$d px</string>
