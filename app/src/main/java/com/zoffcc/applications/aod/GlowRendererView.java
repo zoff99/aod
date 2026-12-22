@@ -40,6 +40,12 @@ public class GlowRendererView extends View
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint blackPaint = new Paint();
     private final Path edgePath = new Path();
+    // the user's adjustments of the edge frame in pixels, see EdgeFrame
+    private int edgeOffsetX = 0;
+    private int edgeOffsetY = 0;
+    private int edgeWidth = 0;
+    private int edgeHeight = 0;
+    private int edgeCorner = 0;
     private final RectF edgeRect = new RectF();
     private final RectF ringRect = new RectF();
 
@@ -154,6 +160,18 @@ public class GlowRendererView extends View
         this.screenH = screenSize.y;
         rebuildPaths();
         layoutIcons();
+        invalidate();
+    }
+
+    /** Adjust the edge frame, see EdgeFrame. All 0 is the automatic frame. */
+    public void setEdgeFrame(int offsetX, int offsetY, int width, int height, int corner)
+    {
+        edgeOffsetX = offsetX;
+        edgeOffsetY = offsetY;
+        edgeWidth = width;
+        edgeHeight = height;
+        edgeCorner = corner;
+        rebuildPaths();
         invalidate();
     }
 
@@ -498,10 +516,11 @@ public class GlowRendererView extends View
     private void rebuildPaths()
     {
         float inset = strokePx * 1.5f + 2f;
-        edgeRect.set(inset, inset, screenW - inset, screenH - inset);
-        float corner = Math.min(screenW, screenH) * 0.06f;
+        EdgeFrame frame = EdgeFrame.of(screenW, screenH, inset,
+                edgeOffsetX, edgeOffsetY, edgeWidth, edgeHeight, edgeCorner);
+        edgeRect.set(frame.left, frame.top, frame.right, frame.bottom);
         edgePath.reset();
-        edgePath.addRoundRect(edgeRect, corner, corner, Path.Direction.CW);
+        edgePath.addRoundRect(edgeRect, frame.corner, frame.corner, Path.Direction.CW);
     }
 
     // ---- frame loop ---------------------------------------------------------
