@@ -137,12 +137,14 @@ bursts the pixels differ. Switch *Move icons* off to pin them to one spot.
 - Persistent notifications: ignore all, allow calls, allow calls + selected
   apps, or allow all; optional dismiss-on-unlock
 - Camera-ring calibration: automatic cutout detection + manual offset/size
+- Screen edge frame: adjustable position, width, height and corner radius,
+  with a live preview while you move a slider and a button to reset it
 - Always-on visibility: fade the light, icons and clock from 0% (hidden)
   to 100% (normal drawing), independent of the panel brightness
 - Light duration on a snapped slider: 1, 2, 5, 10, 15, 20, 30, 45 min,
   1 h, 1.5 h, 2 h, 3 h -- twelve stops, each one a tick mark, no odd
   second counts; visibility percentage and thickness stay free sliders
-- Settings in nine foldable sections with a small search line on top
+- Settings in twelve foldable sections with a small search line on top
 - Settings backup: export and import as readable JSON (SAF folder/file
   picker, no storage permission)
 - Test button, live debug log, boot persistence
@@ -152,7 +154,8 @@ bursts the pixels differ. Switch *Move icons* off to pin them to one spot.
 The screen is a short list of named sections instead of one long column:
 **Basics**, **Light and color**, **Duration and battery**, **App icons**,
 **Icon position and layout**, **Notification counts**, **Clock above the icons**,
-**When to light up**, **Camera ring calibration**, **Advanced and testing**.
+**When to light up**, **Camera ring calibration**, **Screen edge frame**,
+**Backup and restore**, **Advanced and testing**.
 Tap a header to fold or unfold it; the chevron and the number of settings in
 that section show its state. Only *Basics* is open on a fresh install, and
 every section remembers how you left it, so the screen stays as short as you
