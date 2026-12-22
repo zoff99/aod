@@ -411,7 +411,7 @@ public class notificationobserver extends NotificationListenerService
         int color = def;
         try
         {
-            Drawable icon = getPackageManager().getApplicationIcon(pkg);
+            Drawable icon = getPackageManager().getApplicationIcon(AppLookup.find(this, pkg));
             color = ColorUtil.dominantColor(icon, def);
         }
         catch (Exception ignored) {}

@@ -93,7 +93,7 @@ public final class AppIconCache
         Bitmap raw = null;
         try
         {
-            android.content.res.Resources res = c.getPackageManager().getResourcesForApplication(pkg);
+            android.content.res.Resources res = c.getPackageManager().getResourcesForApplication(AppLookup.find(c, pkg));
             Drawable d = res.getDrawable(resId, null);
             if (d == null) { return null; }
 
@@ -169,7 +169,7 @@ public final class AppIconCache
         try
         {
             PackageManager pm = c.getPackageManager();
-            Drawable d = pm.getApplicationIcon(pkg);
+            Drawable d = pm.getApplicationIcon(AppLookup.find(c, pkg));
             if (d == null) { return null; }
 
             raw = Bitmap.createBitmap(work, work, Bitmap.Config.ARGB_8888);
