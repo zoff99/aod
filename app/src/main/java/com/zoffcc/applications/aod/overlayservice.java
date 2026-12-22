@@ -1712,6 +1712,8 @@ public class overlayservice extends AccessibilityService
             }
             // no status-bar symbol (or it could not be loaded): the app icon
             if (b == null) { b = AppIconCache.get(this, pkg, tint, cfg.sizePx); }
+            // no icon at all: a plain one, so the notification is not missed
+            if (b == null) { b = AppIconCache.getDefault(this, tint, cfg.sizePx); }
             if (b != null)
             {
                 list.add(b);
