@@ -214,6 +214,9 @@ dismissed), the light returns per your settings. Ongoing in-call
 notifications do not hide the overlay. This works for any app's incoming
 call, even one excluded by the app filter, and needs no extra permission:
 only the presence of the `fullScreenIntent` is checked, never its content.
+Some apps use a `fullScreenIntent` for a normal message as well, which keeps the
+overlay hidden until you swipe it away. Switch on *Hide only briefly for
+swipeable notifications* (off by default) to limit that to one minute.
 
 ## Settings backup
 

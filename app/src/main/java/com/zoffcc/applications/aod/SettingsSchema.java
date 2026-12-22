@@ -84,6 +84,7 @@ public final class SettingsSchema
                     PersistentPolicy.NONE, PersistentPolicy.CALLS,
                     PersistentPolicy.CALLS_APPS, PersistentPolicy.ALL),
             set(Prefs.PERSISTENT_APPS),
+            b(Prefs.TAKEOVER_LIMIT, false),
             // app filter
             s(Prefs.FILTER_MODE, "all", "all", "selected"),
             set(Prefs.FILTER_APPS),

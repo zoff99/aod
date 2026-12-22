@@ -261,6 +261,60 @@ public class notificationobserver extends NotificationListenerService
         return template != null && template.contains("CallStyle");
     }
 
+    /** Does this notification own the screen right now? See TakeoverGate. */
+    private boolean ownsScreen(StatusBarNotification sbn)
+    {
+        Notification n = sbn.getNotification();
+        if (n == null || n.fullScreenIntent == null)
+        {
+            return false;
+        }
+        boolean service = (n.flags & Notification.FLAG_FOREGROUND_SERVICE) != 0;
+        boolean clearable = sbn.isClearable() && !service;
+        // off by default: then every such notification counts as a call
+        boolean limited = clearable && Prefs.takeoverLimit(this);
+        long ageMs = System.currentTimeMillis() - sbn.getPostTime();
+        long remainingMs = TakeoverGate.remainingMs(limited, ageMs);
+        if (remainingMs <= 0L)
+        {
+            return false;
+        }
+        if (limited)
+        {
+            scheduleTakeoverEnd(remainingMs);
+        }
+        return true;
+    }
+
+    /** Check all notifications again when the time is over. This has to be an
+     *  alarm: a Handler timer stands still while the phone sleeps. */
+    private void scheduleTakeoverEnd(long remainingMs)
+    {
+        try
+        {
+            Intent i = new Intent(this, autostart_service.class);
+            i.setAction(ACTION_REEVAL);
+            PendingIntent pi = PendingIntent.getBroadcast(this, 78, i,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            android.app.AlarmManager am = (android.app.AlarmManager) getSystemService(ALARM_SERVICE);
+            // half a second more, so the time is really over by then
+            long when = SystemClock.elapsedRealtime() + remainingMs + 500L;
+            boolean exact = android.os.Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms();
+            if (exact)
+            {
+                am.setExactAndAllowWhileIdle(android.app.AlarmManager.ELAPSED_REALTIME_WAKEUP, when, pi);
+            }
+            else
+            {
+                am.setAndAllowWhileIdle(android.app.AlarmManager.ELAPSED_REALTIME_WAKEUP, when, pi);
+            }
+        }
+        catch (Exception e)
+        {
+            Log.w(TAG, "takeover alarm: " + e);
+        }
+    }
+
     /** @return true when the map changed. */
     private boolean consider(StatusBarNotification sbn)
     {
@@ -272,9 +326,15 @@ public class notificationobserver extends NotificationListenerService
             // A screen-takeover notification (incoming call, alarm) owns the
             // screen regardless of the app filters: remember it before any
             // filtering so the overlay steps aside even for an excluded app.
-            Notification posted = sbn.getNotification();
-            boolean takeoverChanged = (posted != null && posted.fullScreenIntent != null)
-                    ? takeover.add(sbn.getKey()) : takeover.remove(sbn.getKey());
+            boolean takeoverChanged;
+            if (ownsScreen(sbn))
+            {
+                takeoverChanged = takeover.add(sbn.getKey());
+            }
+            else
+            {
+                takeoverChanged = takeover.remove(sbn.getKey());
+            }
             if (takeoverChanged)
             {
                 Dbg.log("observer", "screen takeover " + (takeover.active() ? "ACTIVE" : "ended")

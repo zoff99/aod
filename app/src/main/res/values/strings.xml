@@ -168,6 +168,8 @@
         <item>Calls + selected apps</item>
         <item>Everything</item>
     </string-array>
+    <string name="set_takeover_limit">Hide only briefly for swipeable notifications</string>
+    <string name="set_takeover_limit_sum">AoD hides itself for incoming calls and alarms. Some apps mark a normal message the same way, and then AoD stays hidden until you swipe that message away. Turn this on to hide for one minute at most in that case. Real calls and alarms normally cannot be swiped away and are not affected.</string>
     <string name="btn_persistent_apps">Choose always-allowed apps\u2026</string>
     <string name="set_filter">Apps</string>
 

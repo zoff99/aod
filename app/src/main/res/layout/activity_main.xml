@@ -684,6 +684,12 @@
                         android:layout_width="match_parent" android:layout_marginTop="10dp"
                         android:text="@string/btn_persistent_apps" />
                 </LinearLayout>
+                <LinearLayout style="@style/SettingRow" android:tag="row|full screen call message swipe hidden system always-on">
+                    <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_takeover_limit" style="@style/SettingSwitch"
+                        app:thumbTint="@color/switch_thumb" app:trackTint="@color/switch_track"
+                        android:text="@string/set_takeover_limit" />
+                    <TextView style="@style/SettingSummary" android:text="@string/set_takeover_limit_sum" />
+                </LinearLayout>
                 <LinearLayout style="@style/SettingRow" android:tag="row|apps filter all selected">
                     <TextView style="@style/SliderLabel" android:text="@string/set_filter"
                         android:labelFor="@+id/sp_filter" />

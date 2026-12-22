@@ -111,6 +111,13 @@ public class SettingsSchemaTest
     }
 
     @Test
+    public void theTakeoverLimitIsPartOfABackupAndOffByDefault()
+    {
+        assertNotNull("not exported", SettingsSchema.find(Prefs.TAKEOVER_LIMIT));
+        assertFalse(SettingsSchema.defBool(Prefs.TAKEOVER_LIMIT));
+    }
+
+    @Test
     public void aColorKeepsItsFullIntRange()
     {
         SettingsSchema.Field color = SettingsSchema.find(Prefs.COLOR);

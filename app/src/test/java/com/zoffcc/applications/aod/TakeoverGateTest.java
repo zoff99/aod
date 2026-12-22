@@ -2,6 +2,7 @@ package com.zoffcc.applications.aod;
 
 import org.junit.Test;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
@@ -67,6 +68,25 @@ public class TakeoverGateTest
         g.clear();
         assertFalse(g.active());
         assertTrue(g.add("call-3"));        // fresh start after reload
+    }
+
+    @Test
+    public void withoutALimitItOwnsTheScreenAsLongAsItLasts()
+    {
+        assertTrue(TakeoverGate.remainingMs(false, 0L) > 0L);
+        assertTrue(TakeoverGate.remainingMs(false, 3600000L) > 0L);
+        assertTrue(TakeoverGate.remainingMs(false, -5L) > 0L);
+    }
+
+    @Test
+    public void withTheLimitItOwnsTheScreenOnlyForAMinute()
+    {
+        assertEquals(60000L, TakeoverGate.remainingMs(true, 0L));
+        assertEquals(1L, TakeoverGate.remainingMs(true, 59999L));
+        assertEquals(0L, TakeoverGate.remainingMs(true, 60000L));
+        assertEquals(0L, TakeoverGate.remainingMs(true, 86400000L));
+        // posted "in the future": the clock was changed, do not wait forever
+        assertEquals(0L, TakeoverGate.remainingMs(true, -86400000L));
     }
 
     @Test

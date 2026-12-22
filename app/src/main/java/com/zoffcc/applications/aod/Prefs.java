@@ -53,6 +53,7 @@ public final class Prefs
     public static final String IGNORE_PERSISTENT = "ignore_persistent"; // legacy switch, migrated
     public static final String PERSISTENT_MODE = "persistent_mode";   // see PersistentPolicy
     public static final String PERSISTENT_APPS = "persistent_apps";   // always-allow package names
+    public static final String TAKEOVER_LIMIT = "takeover_limit";     // see TakeoverGate
 
     // ---- app filter -----------------------------------------------------
     public static final String FILTER_MODE = "filter_mode";         // all | selected
@@ -304,6 +305,7 @@ public final class Prefs
     public static boolean night(Context c) { return get(c).getBoolean(NIGHT, SettingsSchema.defBool(NIGHT)); }
     public static int nightStart(Context c) { return get(c).getInt(NIGHT_START, SettingsSchema.defInt(NIGHT_START)); }
     public static int nightEnd(Context c) { return get(c).getInt(NIGHT_END, SettingsSchema.defInt(NIGHT_END)); }
+    public static boolean takeoverLimit(Context c) { return get(c).getBoolean(TAKEOVER_LIMIT, SettingsSchema.defBool(TAKEOVER_LIMIT)); }
     public static boolean respectDnd(Context c) { return get(c).getBoolean(RESPECT_DND, SettingsSchema.defBool(RESPECT_DND)); }
     public static boolean batteryLight(Context c) { return get(c).getBoolean(BATTERY_LIGHT, SettingsSchema.defBool(BATTERY_LIGHT)); }
     /**

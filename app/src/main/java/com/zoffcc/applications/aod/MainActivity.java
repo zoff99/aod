@@ -305,8 +305,21 @@ public class MainActivity extends AppCompatActivity implements CustomListAdapter
         sw.setOnCheckedChangeListener((b, checked) -> prefs.edit().putBoolean(key, checked).apply());
     }
 
+    /** The listener has to look at all notifications again after a change. */
+    private void bindTakeoverLimitSwitch()
+    {
+        SwitchCompat sw = findViewById(R.id.sw_takeover_limit);
+        sw.setChecked(Prefs.takeoverLimit(this));
+        sw.setOnCheckedChangeListener((b, checked) ->
+        {
+            prefs.edit().putBoolean(Prefs.TAKEOVER_LIMIT, checked).apply();
+            sendLocal(notificationobserver.ACTION_REEVAL);
+        });
+    }
+
     private void bindSwitches()
     {
+        bindTakeoverLimitSwitch();
         bindSwitch(R.id.sw_enabled, Prefs.ENABLED);
         bindSwitch(R.id.sw_aod_light, Prefs.AOD_LIGHT);
         bindSwitch(R.id.sw_screen_on_light, Prefs.SCREEN_ON_LIGHT);
