@@ -458,7 +458,7 @@ public class overlayservice extends AccessibilityService
             {
                 return;
             }
-            // this is also called for brightness changes: usually all is fine
+            // also called for refresh rate changes: usually all is fine
             h.removeCallbacks(screenStateCheck);
             if (deviceAwake() == screenOn)
             {
