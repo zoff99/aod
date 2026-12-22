@@ -283,7 +283,10 @@ public class overlayservice extends AccessibilityService
         screen.addAction(Intent.ACTION_TIME_CHANGED);
         screen.addAction(Intent.ACTION_TIMEZONE_CHANGED);
         screen.addAction(Intent.ACTION_LOCALE_CHANGED);
-        ContextCompat.registerReceiver(this, screenReceiver, screen, ContextCompat.RECEIVER_NOT_EXPORTED);
+        // USER_PRESENT is sent by the system UI, which counts as another app: a
+        // non-exported receiver never gets it. Exporting is safe here, because
+        // only the system is allowed to send the actions in this filter.
+        ContextCompat.registerReceiver(this, screenReceiver, screen, ContextCompat.RECEIVER_EXPORTED);
         Dbg.log("overlay", "screen receiver registered (OFF/ON/USER_PRESENT)");
 
         IntentFilter cmd = new IntentFilter();
