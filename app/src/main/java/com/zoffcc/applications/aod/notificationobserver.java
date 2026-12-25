@@ -395,6 +395,7 @@ public class notificationobserver extends NotificationListenerService
             NotificationItem item = new NotificationItem();
             item.pkg = pkg;
             item.key = sbn.getKey();
+            item.id = sbn.getId();
             item.postTime = sbn.getPostTime();
             item.number = Math.max(0, n.number);
             // Two more numbers, never content: which status-bar symbol the
@@ -406,7 +407,8 @@ public class notificationobserver extends NotificationListenerService
                     && small.getType() == android.graphics.drawable.Icon.TYPE_RESOURCE)
                     ? small.getResId() : 0;
             item.accent = n.color;
-            item.color = resolveColor(pkg);
+            ThreemaColors.remember(this, pkg, item.id, item.postTime);
+            item.color = resolveColor(pkg, item.id);
 
             synchronized (items)
             {
@@ -457,8 +459,13 @@ public class notificationobserver extends NotificationListenerService
         return out;
     }
 
-    private int resolveColor(String pkg)
+    private int resolveColor(String pkg, int notificationId)
     {
+        int chatColor = ThreemaColors.colorFor(this, pkg, notificationId);
+        if (chatColor != android.graphics.Color.TRANSPARENT)
+        {
+            return chatColor;
+        }
         int override = Prefs.appColor(this, pkg);
         if (override != android.graphics.Color.TRANSPARENT) { return override; }
 

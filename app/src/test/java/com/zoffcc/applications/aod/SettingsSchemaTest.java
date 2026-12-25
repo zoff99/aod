@@ -125,6 +125,15 @@ public class SettingsSchemaTest
     }
 
     @Test
+    public void theAppQuirksArePartOfABackupAndOffByDefault()
+    {
+        assertNotNull("not exported", SettingsSchema.find(Prefs.QUIRK_THREEMA_COLORS));
+        assertFalse(SettingsSchema.defBool(Prefs.QUIRK_THREEMA_COLORS));
+        assertNotNull("not exported", SettingsSchema.find(Prefs.QUIRK_THREEMA_CHAT_COLORS));
+        assertTrue(SettingsSchema.isStateKey(Prefs.QUIRK_THREEMA_SEEN));
+    }
+
+    @Test
     public void aColorKeepsItsFullIntRange()
     {
         SettingsSchema.Field color = SettingsSchema.find(Prefs.COLOR);

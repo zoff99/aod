@@ -13,6 +13,7 @@ package com.zoffcc.applications.aod;
  *   ignore_persistent  the legacy switch, superseded by persistent_mode
  *   brightness       the legacy own-brightness percentage, superseded by
  *                    aod_visibility (its value migrates once, on read)
+ *   quirk_threema_seen  the last chats; those with a color are exported
  *   sec_open_*       which settings sections are folded
  */
 public final class SettingsSchema
@@ -91,6 +92,8 @@ public final class SettingsSchema
             s(Prefs.PICKER_FILTER, Prefs.PICKER_ALL,
                     Prefs.PICKER_ALL, Prefs.PICKER_SELECTED, Prefs.PICKER_UNSELECTED),
             s(Prefs.APP_COLORS, ""),
+            // app quirks
+            b(Prefs.QUIRK_THREEMA_COLORS, false), s(Prefs.QUIRK_THREEMA_CHAT_COLORS, ""),
             // icons
             s(Prefs.ICON_SOURCE, Prefs.ICON_SRC_NOTIFICATION,
                     Prefs.ICON_SRC_APP, Prefs.ICON_SRC_NOTIFICATION),
@@ -144,7 +147,8 @@ public final class SettingsSchema
 
     /** Keys that exist in the store but are deliberately not part of a backup. */
     public static final String[] NOT_EXPORTED = {
-            Prefs.ACCESS_SEEN, Prefs.SEEN_PKGS, Prefs.IGNORE_PERSISTENT, Prefs.BRIGHTNESS
+            Prefs.ACCESS_SEEN, Prefs.SEEN_PKGS, Prefs.IGNORE_PERSISTENT, Prefs.BRIGHTNESS,
+            Prefs.QUIRK_THREEMA_SEEN
     };
 
     /**

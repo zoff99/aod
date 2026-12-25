@@ -22,6 +22,8 @@ public final class NotificationItem implements Parcelable
     /** Notification.number: what the app says this notification stands for
      *  (e.g. unread messages). 0 when the app does not publish a counter. */
     public int number = 0;
+    /** The number the app gave this notification. See ThreemaChat. */
+    public int id = 0;
     /** Resource id of the small status-bar symbol the app posted, in that
      *  app's own resources. 0 when it has none, or when it posted a bitmap or
      *  URI icon instead - those are never loaded. A number, not content. */
@@ -42,6 +44,7 @@ public final class NotificationItem implements Parcelable
         number = in.readInt();
         iconRes = in.readInt();
         accent = in.readInt();
+        id = in.readInt();
     }
 
     @Override
@@ -55,6 +58,7 @@ public final class NotificationItem implements Parcelable
         dest.writeInt(number);
         dest.writeInt(iconRes);
         dest.writeInt(accent);
+        dest.writeInt(id);
     }
 
     @Override

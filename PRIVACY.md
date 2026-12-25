@@ -43,6 +43,7 @@ Everything it takes from a notification is metadata:
 |---|---|
 | `StatusBarNotification.getPackageName()` | which app posted; icon, color, filter |
 | `StatusBarNotification.getKey()` | identity, so a dismissal removes the right icon |
+| `StatusBarNotification.getId()` | the number the app gave the notification; only used by an app quirk to tell chats apart |
 | `StatusBarNotification.getPostTime()` | ordering, newest first |
 | `StatusBarNotification.isClearable()` | persistent-notification policy |
 | `Notification.category` | the fixed category string an app sets, e.g. `call`; used to let calls through |
@@ -56,7 +57,8 @@ Everything it takes from a notification is metadata:
 | `extras.getString("android.template")` | the style **class name**, e.g. `android.app.Notification$MediaStyle` or `$CallStyle`; compared inline, never kept |
 
 The settings backup contains configuration only: switches, numbers, style
-names, the two app lists (package names) and the per-app colors. There is no
+names, the two app lists (package names), the per-app colors and, for the
+Threema quirk, the numbers of the chats you gave a color. There is no
 notification content in it, for the simple reason that the app never has
 any. Export and import use the Storage Access Framework, so no storage
 permission is requested and the app can only touch the folder or file you
@@ -72,7 +74,7 @@ requested from it, and no key outside that list is ever named in the code.
 
 Everything downstream — the overlay service, the renderer, the settings
 screen, the fallback canvas — receives only `NotificationItem`: package,
-key, post time, color, a battery-event flag and a number. It has no field
+key, id, post time, color, a battery-event flag and a number. It has no field
 that could hold text.
 
 Logs (`adb logcat -s AODDBG`) print package names, keys, counters and state

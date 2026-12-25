@@ -62,6 +62,11 @@ public final class Prefs
     public static final String PICKER_FILTER = "picker_filter";      // all | selected | unselected
     public static final String APP_COLORS = "app_colors";           // "pkg=#AARRGGBB;..." overrides
 
+    // ---- app quirks: special handling for single apps ----------------------
+    public static final String QUIRK_THREEMA_COLORS = "quirk_threema_colors";   // on | off
+    public static final String QUIRK_THREEMA_CHAT_COLORS = "quirk_threema_chat_colors"; // "pkg/number=#AARRGGBB;..."
+    public static final String QUIRK_THREEMA_SEEN = "quirk_threema_seen";       // "pkg/number=time;..." last chats
+
     // ---- app icons on the always-on screen -------------------------------
     public static final String ICON_SOURCE = "icon_source";         // app | notification artwork
     public static final String ICON_TINT = "icon_tint";             // color | white | black

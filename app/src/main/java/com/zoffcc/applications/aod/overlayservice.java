@@ -1750,14 +1750,23 @@ public class overlayservice extends AccessibilityService
     /**
      * The color to fill a status-bar symbol with, best guess first:
      *
-     *  1. the color the user picked for that app (long press in the picker),
-     *  2. Notification.color - the accent the app itself chose for its own
+     *  1. the color the user picked for that chat (see ThreemaColors),
+     *  2. the color the user picked for that app (long press in the picker),
+     *  3. Notification.color - the accent the app itself chose for its own
      *     notification icon, when it is a real color and not white/grey/black,
-     *  3. the dominant color of that app's launcher icon (already resolved by
+     *  4. the dominant color of that app's launcher icon (already resolved by
      *     the observer into NotificationItem.color), or the global color.
      */
     private int iconColorFor(String pkg, NotificationItem item)
     {
+        if (item != null)
+        {
+            int chatColor = ThreemaColors.colorFor(this, pkg, item.id);
+            if (chatColor != android.graphics.Color.TRANSPARENT)
+            {
+                return chatColor;
+            }
+        }
         int override = Prefs.appColor(this, pkg);
         if (override != android.graphics.Color.TRANSPARENT) { return override; }
         if (item != null && usableAccent(item.accent)) { return item.accent; }
@@ -1909,6 +1918,11 @@ public class overlayservice extends AccessibilityService
     @Override
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key)
     {
+        if (Prefs.QUIRK_THREEMA_SEEN.equals(key))
+        {
+            // only a list for the settings screen: nothing to draw again
+            return;
+        }
         Dbg.log("overlay", "pref changed: " + key);
         if (Prefs.ENABLED.equals(key))
         {
