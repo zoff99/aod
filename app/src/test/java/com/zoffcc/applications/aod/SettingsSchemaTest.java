@@ -118,10 +118,10 @@ public class SettingsSchemaTest
     }
 
     @Test
-    public void oneIconPerNotificationIsPartOfABackupAndOffByDefault()
+    public void oneIconPerNotificationIsPartOfABackupAndOnByDefault()
     {
         assertNotNull("not exported", SettingsSchema.find(Prefs.ICON_PER_NOTIFICATION));
-        assertFalse(SettingsSchema.defBool(Prefs.ICON_PER_NOTIFICATION));
+        assertTrue(SettingsSchema.defBool(Prefs.ICON_PER_NOTIFICATION));
     }
 
     @Test

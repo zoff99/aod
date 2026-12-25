@@ -64,9 +64,9 @@ public final class IconMath
     }
 
     /**
-     * Notifications with the same group name share one icon. Normally that is
-     * the package name (one icon per app); otherwise the system key, which is
-     * different for every notification.
+     * Notifications with the same group name share one icon. That is the system
+     * key, which is different for every notification, or the package name (one
+     * icon per app) when the setting is off.
      */
     public static String iconGroup(String pkg, String key, boolean perNotification)
     {

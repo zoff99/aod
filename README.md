@@ -89,8 +89,8 @@ a part of the ring would never get a rest.
 ## Features
 
 - Styles: camera ring, screen edge glow, status-bar LED dot, or app icons
-- App icons: one icon per app with a notification (or, as an option, one per
-  notification, each with its own color and number), in centered rows below
+- App icons: one icon per notification, each with its own color and number
+  (or, as an option, one icon per app), in centered rows below
   the camera; original colors, white or black; size 5-96 dp (default 40 dp); optional
   background plate; a subtle burn-in move every 1/2/10/20 minutes (default 10).
   Completely still -- no

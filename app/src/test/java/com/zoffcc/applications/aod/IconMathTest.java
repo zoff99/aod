@@ -169,7 +169,7 @@ public class IconMathTest
     // ---- which notifications share an icon --------------------------------
 
     @Test
-    public void normallyAllNotificationsOfAnAppShareOneIcon()
+    public void perAppAllNotificationsShareOneIcon()
     {
         assertEquals("sms", IconMath.iconGroup("sms", "key-a", false));
         assertEquals("sms", IconMath.iconGroup("sms", "key-b", false));
