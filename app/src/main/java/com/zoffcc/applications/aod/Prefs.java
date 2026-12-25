@@ -80,6 +80,7 @@ public final class Prefs
     public static final String ICON_GAP_DP = "icon_gap_dp";         // 0..64 dp between icons
     public static final String ICON_ROW_GAP_DP = "icon_row_gap_dp"; // 0..96 dp between rows
     public static final String ICON_MAX = "icon_max";               // 1..24 icons at most
+    public static final String ICON_PER_NOTIFICATION = "icon_per_notification"; // off = one per app
     public static final String ICON_CLIP = "icon_clip";             // stay inside the black field
 
     // ---- per-app notification count under the icon ------------------------
@@ -238,6 +239,7 @@ public final class Prefs
     public static int iconPerRow(Context c) { return get(c).getInt(ICON_PER_ROW, SettingsSchema.defInt(ICON_PER_ROW)); }
     public static int iconGapDp(Context c) { return get(c).getInt(ICON_GAP_DP, SettingsSchema.defInt(ICON_GAP_DP)); }
     public static int iconRowGapDp(Context c) { return get(c).getInt(ICON_ROW_GAP_DP, SettingsSchema.defInt(ICON_ROW_GAP_DP)); }
+    public static boolean iconPerNotification(Context c) { return get(c).getBoolean(ICON_PER_NOTIFICATION, SettingsSchema.defBool(ICON_PER_NOTIFICATION)); }
     public static int iconMax(Context c) { return get(c).getInt(ICON_MAX, SettingsSchema.defInt(ICON_MAX)); }
     public static boolean iconClip(Context c) { return get(c).getBoolean(ICON_CLIP, SettingsSchema.defBool(ICON_CLIP)); }
 

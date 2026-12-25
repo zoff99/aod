@@ -84,6 +84,8 @@
     <string name="sec_icons_sum">Used when the style above is set to \u201cApp icons\u201d. The icons of the apps that have a notification are shown on the black screen instead of a ring, edge or dot. They are completely still: nothing pulses, flashes or blinks, and the screen is redrawn only when the icons move. With no notification the screen stays completely black. The icons belong to the dark always-on screen; while the phone is awake on the lock screen its own clock is left alone.</string>
     <string name="set_icon_source">Which icon to show</string>
     <string name="set_icon_source_sum">App icon is the colourful picture you tap on the home screen: familiar, but busy at small sizes. Notification icon is the small symbol the app itself puts in the status bar \u2014 a flat, simple shape made to stay readable when tiny, so all icons look like one family. With \u201cOriginal colors\u201d, a notification symbol is filled with the color that app chose for its own notifications; if it chose none, the color is taken from its app icon, and a very dark color is brightened so it stays visible on black. White and black work the same for both. If an app has no status-bar symbol, its app icon is used instead. A few apps use a plain generic symbol, so those can look alike.</string>
+    <string name="set_icon_per_notification">One icon per notification</string>
+    <string name="set_icon_per_notification_sum">Off: all notifications of an app share one icon. On: each notification gets its own icon, with its own color and number if the app sets them. Two chats in the same app are then two icons.</string>
     <string name="set_icon_tint">Icon color</string>
     <string name="set_icon_tint_sum">Original colors keeps an app icon as it is, and fills a notification symbol with that app\u2019s own color. White turns each icon into a light monochrome glyph, which is the calmest look on a black screen. Black is the inverted form and is always drawn on a light plate so it stays visible.</string>
     <string name="lbl_icon_size">Icon size: %1$d dp</string>
@@ -112,7 +114,7 @@
     <string name="lbl_icon_row_gap">Space between rows: %1$d dp</string>
     <string name="set_icon_gaps_sum">Empty space between neighbours. Bigger gaps are easier to tell apart at a glance; 0 packs the icons tightly next to each other.</string>
     <string name="lbl_icon_max">Show at most %1$d icons</string>
-    <string name="set_icon_max_sum">One icon per app, newest app first. Apps beyond this limit are not drawn, which keeps a busy notification list from filling the whole screen.</string>
+    <string name="set_icon_max_sum">Newest first. Icons beyond this limit are not drawn, which keeps a busy notification list from filling the whole screen.</string>
     <string name="set_icon_last_row">Center the last, shorter row</string>
     <string name="set_icon_last_row_sum">When the last row has fewer icons than the others: on centers that row on its own, off lines it up with the column above it. Only has an effect while horizontal centering is on.</string>
     <string name="set_icon_clip">Keep icons inside the black area</string>

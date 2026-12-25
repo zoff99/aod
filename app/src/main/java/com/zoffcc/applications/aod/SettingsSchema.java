@@ -107,6 +107,7 @@ public final class SettingsSchema
             i(Prefs.ICON_PER_ROW, 0, 8, 0), i(Prefs.ICON_GAP_DP, 0, 64, 12),
             i(Prefs.ICON_ROW_GAP_DP, 0, 96, 12),
             i(Prefs.ICON_MAX, 1, 24, 12), b(Prefs.ICON_CLIP, true),
+            b(Prefs.ICON_PER_NOTIFICATION, false),
             // counters
             b(Prefs.ICON_COUNT, true), b(Prefs.ICON_COUNT_ALWAYS, false),
             i(Prefs.ICON_COUNT_SIZE_DP, 10, 28, 13),

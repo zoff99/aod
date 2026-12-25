@@ -64,6 +64,20 @@ public final class IconMath
     }
 
     /**
+     * Notifications with the same group name share one icon. Normally that is
+     * the package name (one icon per app); otherwise the system key, which is
+     * different for every notification.
+     */
+    public static String iconGroup(String pkg, String key, boolean perNotification)
+    {
+        if (perNotification && key != null && !key.isEmpty())
+        {
+            return key;
+        }
+        return pkg;
+    }
+
+    /**
      * Combine the counter of a new notification with what the app already
      * reported: the highest value, or the sum when "Add up" is switched on.
      */

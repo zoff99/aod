@@ -118,6 +118,13 @@ public class SettingsSchemaTest
     }
 
     @Test
+    public void oneIconPerNotificationIsPartOfABackupAndOffByDefault()
+    {
+        assertNotNull("not exported", SettingsSchema.find(Prefs.ICON_PER_NOTIFICATION));
+        assertFalse(SettingsSchema.defBool(Prefs.ICON_PER_NOTIFICATION));
+    }
+
+    @Test
     public void aColorKeepsItsFullIntRange()
     {
         SettingsSchema.Field color = SettingsSchema.find(Prefs.COLOR);

@@ -166,6 +166,25 @@ public class IconMathTest
         assertEquals(0, IconMath.shownCount(0, 0, 0, true));
     }
 
+    // ---- which notifications share an icon --------------------------------
+
+    @Test
+    public void normallyAllNotificationsOfAnAppShareOneIcon()
+    {
+        assertEquals("sms", IconMath.iconGroup("sms", "key-a", false));
+        assertEquals("sms", IconMath.iconGroup("sms", "key-b", false));
+    }
+
+    @Test
+    public void perNotificationEachOneHasItsOwnIcon()
+    {
+        assertEquals("key-a", IconMath.iconGroup("sms", "key-a", true));
+        assertEquals("key-b", IconMath.iconGroup("sms", "key-b", true));
+        // without a key it falls back to the app
+        assertEquals("sms", IconMath.iconGroup("sms", "", true));
+        assertEquals("sms", IconMath.iconGroup("sms", null, true));
+    }
+
     // ---- logging tags -----------------------------------------------------
 
     @Test

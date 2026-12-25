@@ -1657,13 +1657,15 @@ public class overlayservice extends AccessibilityService
         IconLayout cfg = IconLayout.from(this);
         cfg.overUi = testMode;
 
-        // One entry per app, newest app first. Per app we track how many
+        // One entry per app, newest app first -- or one per notification, when
+        // that setting is on; see IconMath.iconGroup. Per entry we track how many
         // notifications it has and what its own counter (Notification.number)
         // says; LinkedHashMap keeps the arrival order.
         java.util.LinkedHashMap<String, Integer> perApp = new java.util.LinkedHashMap<>();
         java.util.LinkedHashMap<String, Integer> own = new java.util.LinkedHashMap<>();
         // newest notification per app: it decides which symbol is drawn
         java.util.LinkedHashMap<String, NotificationItem> first = new java.util.LinkedHashMap<>();
+        boolean perNotification = Prefs.iconPerNotification(this);
         boolean fromApp = Prefs.iconCountFromApp(this);
         boolean add = Prefs.iconCountAdd(this);
         if (testMode)
@@ -1678,13 +1680,14 @@ public class overlayservice extends AccessibilityService
             for (NotificationItem n : items)
             {
                 if (n.batteryEvent || n.pkg == null || n.pkg.isEmpty()) { continue; }
-                if (!first.containsKey(n.pkg)) { first.put(n.pkg, n); }
-                Integer have = perApp.get(n.pkg);
-                perApp.put(n.pkg, have == null ? 1 : have + 1);
-                Integer num = own.get(n.pkg);
+                String group = IconMath.iconGroup(n.pkg, n.key, perNotification);
+                if (!first.containsKey(group)) { first.put(group, n); }
+                Integer have = perApp.get(group);
+                perApp.put(group, have == null ? 1 : have + 1);
+                Integer num = own.get(group);
                 int value = Math.max(0, n.number);
-                if (num == null) { own.put(n.pkg, value); }
-                else { own.put(n.pkg, IconMath.mergeOwn(num, value, add)); }
+                if (num == null) { own.put(group, value); }
+                else { own.put(group, IconMath.mergeOwn(num, value, add)); }
             }
         }
 
@@ -1696,8 +1699,14 @@ public class overlayservice extends AccessibilityService
         StringBuilder symbols = new StringBuilder();
         for (java.util.Map.Entry<String, Integer> e : perApp.entrySet())
         {
-            String pkg = e.getKey();
-            NotificationItem item = first.get(pkg);
+            String group = e.getKey();
+            NotificationItem item = first.get(group);
+            // the test light has no notification: there the group is our package
+            String pkg = group;
+            if (item != null)
+            {
+                pkg = item.pkg;
+            }
             android.graphics.Bitmap b = null;
             if (notifIcons && item != null && item.iconRes != 0)
             {
@@ -1717,9 +1726,9 @@ public class overlayservice extends AccessibilityService
             if (b != null)
             {
                 list.add(b);
-                counts.add(shownCount(pkg, e.getValue(), own.get(pkg), fromApp));
+                counts.add(shownCount(pkg, e.getValue(), own.get(group), fromApp));
                 if (numbers.length() > 0) { numbers.append(','); }
-                numbers.append(e.getValue()).append('/').append(own.get(pkg));
+                numbers.append(e.getValue()).append('/').append(own.get(group));
             }
             if (list.size() >= cfg.maxIcons) { break; }
         }
@@ -1777,6 +1786,11 @@ public class overlayservice extends AccessibilityService
     private int shownCount(String pkg, int notifications, Integer ownCounter, boolean fromApp)
     {
         Integer summary = appNumbers.get(pkg);
+        if (Prefs.iconPerNotification(this))
+        {
+            // the summary counts the whole app, not this one notification
+            summary = null;
+        }
         return IconMath.shownCount(notifications, ownCounter == null ? 0 : ownCounter,
                 summary == null ? 0 : summary, fromApp);
     }

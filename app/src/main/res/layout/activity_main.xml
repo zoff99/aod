@@ -361,6 +361,12 @@
                     </LinearLayout>
                     <TextView style="@style/SettingSummary" android:text="@string/set_icon_size_sum" />
                 </LinearLayout>
+                <LinearLayout style="@style/SettingRow" android:tag="row|separate several messages same app contact chat">
+                    <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_icon_per_notification" style="@style/SettingSwitch"
+                        app:thumbTint="@color/switch_thumb" app:trackTint="@color/switch_track"
+                        android:text="@string/set_icon_per_notification" />
+                    <TextView style="@style/SettingSummary" android:text="@string/set_icon_per_notification_sum" />
+                </LinearLayout>
                 <LinearLayout style="@style/SettingRow" android:tag="row|background plate rounded">
                     <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_icon_plate" style="@style/SettingSwitch"
                         app:thumbTint="@color/switch_thumb" app:trackTint="@color/switch_track"
