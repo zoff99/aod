@@ -38,6 +38,15 @@
     <string name="sec_time_sum">How long one light lasts, and the settings that trade visibility and smoothness against battery.</string>
     <string name="sec_when">When to light up</string>
     <string name="sec_when_sum">Which apps may light up, and the times and phone states in which the light stays off.</string>
+    <string name="sec_quirks">Special app settings</string>
+    <string name="sec_quirks_sum">Extra settings that are made for one certain app. All of them are off until you turn them on.</string>
+    <string name="set_threema_colors">Threema: own color for each chat</string>
+    <string name="set_threema_colors_sum">Threema gives all its chats the same color. Turn this on to pick a color for each chat below. AoD never reads names or messages, so a chat is shown as a number, which stays the same. To find a chat, look at the time of its last message. For icons, use \u201cNotification icon\u201d with \u201cOriginal colors\u201d in the App icons section.</string>
+    <string name="threema_chats">Last 20 chats, tap to pick a color</string>
+    <string name="threema_chats_empty">No chat yet. It appears here with its next message.</string>
+    <string name="threema_chat_line">%1$s\n%2$s</string>
+    <string name="threema_chat_old">Not one of the last 20 chats</string>
+    <string name="threema_chat_dialog">Color for chat %1$s</string>
     <string name="sec_backup">Backup and restore</string>
     <string name="sec_backup_sum">Save every setting to a plain text file you can read and edit, and put it back later or on another phone.</string>
     <string name="btn_export_settings">Export settings\u2026</string>

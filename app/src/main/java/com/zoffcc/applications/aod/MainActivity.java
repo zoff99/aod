@@ -109,6 +109,7 @@ public class MainActivity extends AppCompatActivity implements CustomListAdapter
         prefs.edit().remove("preview").apply();
 
         bindSwitches();
+        bindThreemaColors();
         bindVisibilityRow();
         bindSpinners();
         bindPersistentRow();
@@ -1135,6 +1136,28 @@ public class MainActivity extends AppCompatActivity implements CustomListAdapter
         });
     }
 
+    // ---- app quirks ------------------------------------------------------------
+
+    private void bindThreemaColors()
+    {
+        SwitchCompat sw = findViewById(R.id.sw_threema_colors);
+        sw.setChecked(ThreemaColors.enabled(this));
+        sw.setOnCheckedChangeListener((button, checked) ->
+        {
+            prefs.edit().putBoolean(Prefs.QUIRK_THREEMA_COLORS, checked).apply();
+            refreshThreemaChats();
+            // the observer looks at the waiting notifications again, so their
+            // chats appear in the list and the colors change right away
+            sendLocal(notificationobserver.ACTION_REEVAL);
+        });
+        refreshThreemaChats();
+    }
+
+    private void refreshThreemaChats()
+    {
+        ThreemaChatList.refresh(this, () -> sendLocal(notificationobserver.ACTION_REEVAL));
+    }
+
     // ---- per-app colors ------------------------------------------------------
 
     @Override
@@ -1162,6 +1185,7 @@ public class MainActivity extends AppCompatActivity implements CustomListAdapter
             ArrayList<NotificationItem> list =
                     intent.getParcelableArrayListExtra(notificationobserver.EXTRA_ITEMS);
             refreshItems(list);
+            refreshThreemaChats();
         }
     }
 

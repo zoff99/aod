@@ -128,6 +128,7 @@ a part of the ring would never get a rest.
 - ECO mode (reduced frame rate) and interval mode (on/off cycling)
 - Per-app colors (long-press an app icon in the strip), auto color from
   the app icon, or one global color
+- Special app settings: an own color for each Threema chat (off by default)
 - Double tap to wake (on the fallback canvas)
 - Charging / battery-full / low-battery light
 - Night quiet hours, Do-Not-Disturb respect (on by default)
@@ -148,7 +149,7 @@ a part of the ring would never get a rest.
 - Light duration on a snapped slider: 1, 2, 5, 10, 15, 20, 30, 45 min,
   1 h, 1.5 h, 2 h, 3 h -- twelve stops, each one a tick mark, no odd
   second counts; visibility percentage and thickness stay free sliders
-- Settings in twelve foldable sections with a small search line on top
+- Settings in thirteen foldable sections with a small search line on top
 - Settings backup: export and import as readable JSON (SAF folder/file
   picker, no storage permission)
 - Test button, live debug log, boot persistence
@@ -158,8 +159,8 @@ a part of the ring would never get a rest.
 The screen is a short list of named sections instead of one long column:
 **Basics**, **Light and color**, **Duration and battery**, **App icons**,
 **Icon position and layout**, **Notification counts**, **Clock above the icons**,
-**When to light up**, **Camera ring calibration**, **Screen edge frame**,
-**Backup and restore**, **Advanced and testing**.
+**When to light up**, **Special app settings**, **Camera ring calibration**,
+**Screen edge frame**, **Backup and restore**, **Advanced and testing**.
 Tap a header to fold or unfold it; the chevron and the number of settings in
 that section show its state. Only *Basics* is open on a fresh install, and
 every section remembers how you left it, so the screen stays as short as you
@@ -219,6 +220,18 @@ Some apps use a `fullScreenIntent` for a normal message as well, which keeps the
 overlay hidden until you swipe it away. Switch on *Hide only briefly for
 swipeable notifications* (off by default) to limit that to one minute.
 
+## Special app settings
+
+Extra handling for single apps. Each one has its own switch, is off by default
+and is part of the settings backup.
+
+**Threema: own color for each chat.** Threema gives all its chats the same
+color, but the number (id) of a notification is always the same for the same
+chat ([NotificationIDs.kt](https://github.com/threema-ch/threema-android)).
+The settings screen lists the last 20 chats by that number, with the time of
+the last message, and you pick a color for each. A chat color wins over the
+color of the app. While the switch is off, no chat numbers are stored.
+
 ## Settings backup
 
 *Backup and restore* writes `aod-settings.json` into a folder you pick once,
@@ -265,12 +278,13 @@ characters and non-ASCII text survive a round trip unchanged.
   (`brightness`, files before version 3) imports as the always-on visibility
   when the file has no new key, so an old backup restores the dimness the
   user had dialled in.
-- Exported: every setting, both app lists, the per-app colors, the camera
+- Exported: every setting, both app lists, the per-app colors, the special
+  app settings with their chat colors, the camera
   calibration and the screen edge frame (these two are device specific --
   on another phone, re-detect the camera and adjust or reset the frame).
   Not exported: transient state such as which sections are folded, whether
   the accessibility service was seen on, and the picker's memory of packages
-  that once notified.
+  that once notified, and the list of the last Threema chats.
 - Import asks first, then refreshes the screen and re-evaluates the light.
 
 ## What the number under an icon counts
