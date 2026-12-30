@@ -1,0 +1,316 @@
+<resources>
+    <string name="yes">是</string>
+    <string name="no">否</string>
+    <string name="overlay_service_description">在锁屏上方绘制通知灯。绝不读取屏幕内容、通知标题或消息文字。</string>
+    <string name="notification_listener_service">通知使用权</string>
+    <string name="notification_listener_service_explanation">要把通知显示为灯光，应用需要通知使用权。它只知道哪个应用在何时发出通知，以及该应用提供的计数 — 绝不读取标题或消息文字。现在开启吗？</string>
+    <string name="accessibility_service">无障碍</string>
+    <string name="accessibility_service_explanation">灯光以无障碍悬浮层的方式绘制，因此需要开启本应用的无障碍服务。这也让它能在锁屏和息屏显示上绘制。它不会读取或控制屏幕上的内容。现在开启吗？</string>
+    <string name="battery_exemption">电池优化</string>
+    <string name="battery_exemption_explanation">为了让灯光在手机休眠时稳定工作，请将本应用排除在电池优化之外。否则 Android 可能在后台停止应用，灯光将不再出现。现在排除吗？</string>
+
+    <string name="btn_notif_access">通知</string>
+    <string name="btn_accessibility">无障碍</string>
+    <string name="btn_battery">电池</string>
+    <string name="btn_auto_enable">自动开启无障碍（已授予 ADB 权限）</string>
+    <string name="btn_select_apps">选择应用…</string>
+    <string name="btn_detect_cutout">检测摄像头开孔</string>
+    <string name="btn_test">测试灯光</string>
+    <string name="btn_hide">隐藏</string>
+
+    <!-- Settings screen: compact search field and foldable sections -->
+    <string name="settings_search_hint">搜索设置…</string>
+    <string name="settings_search_clear">清除搜索</string>
+    <string name="settings_no_match">没有匹配的设置。请试一个简短的词，例如可见度、数量或夜间。</string>
+    <string name="sec_open_hint">%1$s，已收起。点按展开。</string>
+    <string name="sec_close_hint">%1$s，已展开。点按收起。</string>
+    <plurals name="sec_settings_count">
+        <item quantity="other">%1$d 项设置</item>
+    </plurals>
+
+    <string name="sec_basics">基本</string>
+    <string name="sec_basics_sum">总开关，以及灯光可以出现的时机。</string>
+    <string name="sec_look">灯光与颜色</string>
+    <string name="sec_look_sum">灯光的外观：形状、动态、颜色，以及屏幕有多少部分被涂黑。</string>
+    <string name="sec_time">时长与电池</string>
+    <string name="sec_time_sum">每次亮灯持续多久，以及在可见度、流畅度与耗电之间取舍的设置。</string>
+    <string name="sec_when">何时亮灯</string>
+    <string name="sec_when_sum">哪些应用可以亮灯，以及在哪些时间和状态下保持熄灭。</string>
+    <string name="sec_quirks">特定应用的设置</string>
+    <string name="sec_quirks_sum">专为某个应用制作的额外设置。在你开启之前全部关闭。</string>
+    <string name="set_threema_colors">Threema：每个聊天使用单独颜色</string>
+    <string name="set_threema_colors_sum">Threema 的所有聊天都是同一种颜色。开启后可在下方为每个聊天选择颜色。AoD 绝不读取名称或消息，因此聊天显示为一个固定不变的编号。要找到某个聊天，请看它最后一条消息的时间。图标请在“应用图标”部分选择“通知图标”和“原始颜色”。</string>
+    <string name="threema_chats">最近 20 个聊天，点按选择颜色</string>
+    <string name="threema_chats_empty">还没有聊天。收到下一条消息时会出现在这里。</string>
+    <string name="threema_chat_old">不在最近 20 个聊天之内</string>
+    <string name="threema_chat_dialog">聊天 %1$s 的颜色</string>
+    <string name="sec_backup">备份与恢复</string>
+    <string name="sec_backup_sum">把所有设置保存到一个可阅读、可编辑的纯文本文件，以后或在另一部手机上再恢复。</string>
+    <string name="btn_export_settings">导出设置…</string>
+    <string name="set_export_sum">将 aod-settings.json 写入你选定一次的文件夹。内容是 UTF-8 编码的 JSON 文本：任何编辑器都能打开，引号、反斜杠和其他特殊字符都会原样保留。所有设置都会写入，包括你从未改过的，因此文件是完整的。其中包含你的设置、两个应用列表和各应用的颜色 -- 绝不包含通知内容，因为应用根本没有这些内容。再次导出会替换该文件；长按按钮可选择其他文件夹。摄像头校准是在这部手机上测量的，换手机后请重新运行“检测摄像头开孔”。屏幕边缘框也是按这部手机调整的：换手机后请重新调整或重置。</string>
+    <string name="btn_import_settings">导入设置…</string>
+    <string name="set_import_sum">读取你选择的设置文件，并在确认后替换其中包含的设置。每个值都会按滑块的范围检查。此版本已没有的设置会被忽略，其余照常导入，因此较新版本的文件也能使用。文件中没有的设置保持当前值。屏幕会立即刷新，灯光随即使用新设置。</string>
+    <string name="export_ok">设置已导出</string>
+    <string name="export_failed">导出失败：%1$s</string>
+    <string name="import_done">已导入 %1$d 项设置，跳过 %2$d 项，忽略 %3$d 项</string>
+    <string name="import_failed">导入失败：%1$s</string>
+    <string name="import_confirm_title">替换你的设置？</string>
+    <string name="import_confirm_text">文件会替换其中包含的设置；当前的设置不会保留。如果想保留退路，请先导出。</string>
+    <!-- reasons, shown after "Export failed:" or "Import failed:" -->
+    <string name="err_open_folder_picker">无法打开文件夹选择器：%1$s</string>
+    <string name="err_folder_cancelled">未选择文件夹</string>
+    <string name="err_folder_invalid">所选文件夹无效</string>
+    <string name="err_no_file_created">未创建文件</string>
+    <string name="err_open_file_picker">无法打开文件选择器：%1$s</string>
+    <string name="err_file_cancelled">未选择文件</string>
+    <string name="err_file_invalid">所选文件无效</string>
+    <string name="err_file_unreadable">无法读取所选文件</string>
+    <string name="err_not_json">不是 JSON 设置文件</string>
+    <string name="err_not_aod_settings">不是 AoD 设置文件</string>
+    <string name="err_no_version">文件中没有设置版本</string>
+    <string name="err_no_settings">文件中没有设置</string>
+    <string name="import_too_large">该文件太大，不可能是设置备份</string>
+    <string name="sec_advanced">高级与测试</string>
+    <string name="sec_advanced_sum">适用于没有息屏显示的手机，另有测试灯光和调试日志。</string>
+
+    <string name="set_enabled">启用（总开关）</string>
+    <string name="set_aod_light">屏幕关闭 / 息屏时亮灯</string>
+    <string name="set_aod_light_sum">主要的息屏灯光：在屏幕关闭或手机处于自带息屏显示时亮起，持续下方设定的时长。使用手机时收到的通知会先保存，下次屏幕关闭时显示。</string>
+    <string name="set_blackout_full">将整个屏幕涂黑</string>
+    <string name="set_blackout_full_sum">默认开启：整个屏幕被黑色覆盖，手机自带的息屏内容完全不会透出。关闭后只覆盖上方三分之二，下方三分之一保持手机原本的显示。触摸始终可以穿透，因此指纹传感器和下方的快捷方式仍可使用 — 只是看不见。适用于所有样式。</string>
+    <string name="set_screen_on_light">锁屏时亮灯（屏幕已点亮）</string>
+    <string name="set_screen_on_light_sum">唤醒手机但仍处于锁定状态时（例如按一次电源键后），灯光保持可见。点亮屏幕不等于解锁：灯光会一直保持，直到你解锁手机或亮灯时长结束。</string>
+    <string name="set_double_tap">双击唤醒</string>
+    <string name="set_double_tap_sum">在任意位置快速点按两次可唤醒手机。仅在下方的备用黑屏上有效，因为只有它能接收触摸。</string>
+    <string name="set_clear_unlock">解锁时清除通知</string>
+    <string name="set_relight_relock">再次锁定后重新亮灯</string>
+    <string name="set_canvas_fallback">备用黑屏（无息屏显示的手机）</string>
+    <string name="set_canvas_fallback_sum">如果你的手机自带息屏显示，请保持关闭。它只适用于屏幕关闭时什么都不显示的手机：会打开一个很暗的黑色画面，让灯光有地方显示。该画面会让屏幕保持唤醒，与下方的“为黑屏保持屏幕唤醒”一样；如果是为了亮度，请使用那个开关。电源键仍可关闭屏幕。两者都关闭时，灯光和黑色背景的绘制不会唤醒任何东西。</string>
+    <string name="set_relight_relock_sum">解锁手机会隐藏灯光。开启后，关闭屏幕或再次锁定手机时，未清除的通知会重新亮灯。已清除的通知不会再亮。</string>
+
+    <string name="set_color">灯光颜色</string>
+    <string name="set_style">样式</string>
+    <string name="set_anim">动画</string>
+    <string name="set_auto_color">自动取应用图标的颜色</string>
+    <string name="set_eco">省电模式（减少帧数）</string>
+    <string name="set_eco_sum">灯光变化时减少每秒重绘次数。动画略不流畅，但手机的负担明显减小。对静止的应用图标没有影响。</string>
+    <string name="set_interval">间歇模式（循环亮灭）</string>
+    <string name="set_interval_sum">让整个灯光缓慢地亮起和熄灭，而不是一直亮着：下面两个数字是亮和灭的秒数。在无法自行调暗的屏幕上可省电。上方的亮灯时长到了仍会结束。</string>
+    <string name="set_interval_on">亮(秒)</string>
+    <string name="set_interval_off">灭(秒)</string>
+
+    <string name="sec_icons">应用图标</string>
+    <string name="sec_icons_sum">在上方样式设为“应用图标”时使用。黑屏上显示有通知的应用图标，而不是圆环、边缘或圆点。图标完全静止：没有任何脉动或闪烁，只有图标移动时才重绘屏幕。没有通知时屏幕保持全黑。图标属于黑色的息屏画面；手机在锁屏上被唤醒时，锁屏自己的时钟不受影响。</string>
+    <string name="set_icon_source">显示哪种图标</string>
+    <string name="set_icon_source_sum">应用图标是你在主屏幕上点按的彩色图片：熟悉，但缩小后显得杂乱。通知图标是应用自己放在状态栏里的小符号 — 扁平简单，很小也能看清，因此所有图标风格统一。选择“原始颜色”时，通知符号会填充该应用为通知选择的颜色；如果没有选择，则取自应用图标，过暗的颜色会调亮，以便在黑色上可见。白色和黑色对两者效果相同。如果应用没有状态栏符号，则使用应用图标。少数应用使用通用符号，因此可能看起来相似。</string>
+    <string name="set_icon_per_notification">每条通知一个图标</string>
+    <string name="set_icon_per_notification_sum">关闭：同一应用的所有通知共用一个图标。开启：每条通知有自己的图标；如果应用提供，还有自己的颜色和数字。同一应用中的两个聊天就是两个图标。</string>
+    <string name="set_icon_tint">图标颜色</string>
+    <string name="set_icon_tint_sum">“原始颜色”保持应用图标不变，并用该应用的颜色填充通知符号。“白色”把每个图标变成浅色的单色符号，在黑屏上最为柔和。“黑色”是反色形式，始终绘制在浅色底板上，以保持可见。</string>
+    <string name="lbl_icon_size">图标大小：%1$d dp</string>
+    <string name="set_icon_size_sum">每个应用图标的大小，从 5 dp（极小、不显眼）到 96 dp（隔着房间也能看清）。滑块停在固定的合适大小上；默认 40 dp。</string>
+    <string name="set_icon_plate">图标背后的底板</string>
+    <string name="set_icon_plate_sum">在每个图标后面绘制圆角底板，让透明或复杂的图标更突出。黑色图标始终有浅色底板，与此开关无关。</string>
+    <string name="set_icon_shift">缓慢移动图标（防烧屏）</string>
+    <string name="set_icon_shift_sum">静止的画面可能在 OLED 屏幕上留下烧屏。开启后，整个图标块（包括上方的时钟）会偶尔轻微移动一下，每次亮起的位置也略有不同，这样没有像素会长时间点亮。移动距离远小于一毫米 — 刚好把负担分给相邻像素，几乎察觉不到。频率由紧接着的滑块“防烧屏移动间隔”设定（默认 10 分钟）。时钟每分钟刷新不会移动任何东西 — 只有这一步会。关闭后图标固定在一处。</string>
+    <string name="lbl_shift_min">防烧屏移动间隔：%1$d 分钟</string>
+    <string name="set_shift_min_sum">息屏画面亮着时，上述移动多久发生一次。滑块有 4 个选项：1、2、10 或 20 分钟；默认 10 分钟，几乎适合所有人。间隔短，损耗会分摊到更多像素，但手机被唤醒得稍频繁，会多耗一点电；间隔长则省去这些唤醒。移动距离始终同样微小。适用于所有样式；应用图标只有在上方“缓慢移动图标”开启时才移动。</string>
+
+    <string name="sec_icon_pos">图标位置与布局</string>
+    <string name="sec_icon_pos_sum">图标在黑屏上的位置。图标按行排列；这些设置决定图标块从哪里开始、图标之间的距离以及每行的数量。全部只适用于息屏画面，图标绝不会超出屏幕：过大的偏移会停在边缘。</string>
+    <string name="set_icon_center_h">图标水平居中</string>
+    <string name="set_icon_center_h_sum">开启：每一行都在屏幕上居中，看起来最协调。关闭：各行从左边缘开始，下方的水平偏移决定与边缘的距离。</string>
+    <string name="lbl_icon_offset_x">水平偏移：%1$d dp</string>
+    <string name="set_icon_offset_x_sum">将整个图标块向左（负数）或向右（正数）移动。居中开启时 0 表示正中，关闭时 0 表示左边缘。</string>
+    <string name="set_icon_y_anchor">垂直起点</string>
+    <string name="set_icon_y_anchor_sum">垂直偏移从哪里开始计算。“摄像头下方”让内容避开摄像头和状态栏。“屏幕顶部”从最上方计算，0 即把最上面的内容放在上边缘。“屏幕底部”从下边缘向上计算，直到最后一行图标的底部。</string>
+    <string name="lbl_icon_offset_y">所有息屏内容的垂直偏移：%1$d dp</string>
+    <string name="set_icon_offset_y_sum">整组息屏内容的高低，从“图标位置与布局”部分的“垂直起点”计算。图标和时钟会一起移动。时钟开启时，时钟第一行从此距离开始，图标在其下方；时钟关闭时，图标从这里开始。数值越大越靠下，但以屏幕底部为起点时则越靠上。</string>
+    <string name="lbl_icon_per_row">每行图标：%1$d（0 = 占满宽度）</string>
+    <string name="set_icon_per_row_sum">0 表示一行放下屏幕宽度所允许的尽可能多的图标。固定数字使形状可预期：1 是竖列，2 或 3 是窄块。其余图标换到下一行。</string>
+    <string name="lbl_icon_gap">图标间距：%1$d dp</string>
+    <string name="lbl_icon_row_gap">行间距：%1$d dp</string>
+    <string name="set_icon_gaps_sum">相邻图标之间的空隙。间距大更容易一眼区分；0 表示图标紧挨在一起。</string>
+    <string name="lbl_icon_max">最多显示 %1$d 个图标</string>
+    <string name="set_icon_max_sum">最新的在前。超出此数量的图标不会绘制，以免大量通知占满整个屏幕。</string>
+    <string name="set_icon_last_row">最后较短的一行居中</string>
+    <string name="set_icon_last_row_sum">当最后一行的图标比其他行少时：开启则该行单独居中，关闭则与上方的列对齐。仅在水平居中开启时有效。</string>
+    <string name="set_icon_clip">图标保持在黑色区域内</string>
+    <string name="set_icon_clip_sum">开启：会超出涂黑部分的行将被省略，这样不会在特意留出的区域上绘制。关闭：图标可以使用整个屏幕，包括下方 — 如果你特意把图标移到下面，这会很有用。</string>
+    <string name="btn_icon_reset">重置位置</string>
+    <string name="icon_pos_reset">图标位置已恢复默认</string>
+
+    <string name="sec_icon_count">通知数量</string>
+    <string name="sec_icon_count_sum">在每个应用图标下方用数字显示有多少条通知在等待。数字属于同一幅静止画面：不会闪烁，并随图标一起移动。</string>
+    <string name="set_icon_count">显示通知数量</string>
+    <string name="set_icon_count_sum">在每个应用图标下方显示数量。只有一条通知时不显示数字，除非开启下方的开关，这样画面保持清爽。超过 99 显示为“99+”。数字的位置已预留，各行不会遮住它。计算的是通知而不是消息：把五条消息合并成一条通知的应用显示 1；用相同标签再次发出的通知会替换原来的，而不是增加一条。</string>
+    <string name="set_icon_count_source">计算什么</string>
+    <string name="set_icon_count_source_sum">“通知”计算应用发出了多少条通知。“应用自己的计数”使用应用自己提供的数字，对聊天应用来说通常是未读消息数 — 因此合并为一条通知的五条消息会显示 5 而不是 1。应用是自愿提供的：如果没有提供计数或为 0，则使用通知数量。显示的数字不会小于通知数量，所以总是写 1 的应用也无法掩盖有三条在等待。应用汇总通知的计数也会读取，因为总数往往只在那里出现。</string>
+    <string name="set_icon_count_add">将多条通知的计数相加</string>
+    <string name="set_icon_count_add_sum">只有当应用有多条通知且每条都带计数时才有意义。关闭时取最大的计数，适合在每条通知中重复总数的应用。开启时相加，适合按对话计数的应用。如果数字看起来翻倍了，请关闭；如果太小，请开启。</string>
+    <string name="set_icon_count_always">数量为 1 时也显示</string>
+    <string name="set_icon_count_always_sum">开启：每个图标都有数字，即使应用只有一条通知。关闭：从两条通知开始显示数字。</string>
+    <string name="lbl_icon_count_size">数字大小：%1$d dp</string>
+    <string name="set_icon_count_badge">数字背后的圆角底</string>
+    <string name="set_icon_count_badge_sum">把数字绘制在小的深色圆角底上，而不是直接画在黑屏上。在明亮图标旁更容易看清；图标块也会略高一些。</string>
+
+    <string name="sec_clock">图标上方的时钟</string>
+    <string name="sec_clock_sum">在“应用图标”样式下，于图标上方显示当前时间和/或日期。和图标一样，时钟只在显示通知时可见；没有通知时屏幕保持全黑。时间遵循手机的 12/24 小时制设置，日期使用手机的语言（星期、日、月）。每一行都有自己的大小、字体和位置。时钟随图标一起移动以防烧屏，每分钟重绘一次。</string>
+    <string name="set_clock_mode">显示时间和/或日期</string>
+    <string name="set_clock_mode_sum">图标上方显示什么：无（屏幕保持原样）、时间、时间及其下方的日期，或仅日期。默认：无。</string>
+    <string name="lbl_clock_time_size">时间大小：%1$d dp</string>
+    <string name="set_clock_time_size_sum">时间的显示大小，从 8 到 100 dp。</string>
+    <string name="set_clock_time_font">时间字体</string>
+    <string name="set_clock_time_font_sum">时间使用的字体：系统字体以及五种内置的自由字体（许可证位于 assets/fonts）。不会下载任何内容。</string>
+    <string name="set_clock_time_align">时间的水平位置</string>
+    <string name="set_clock_time_align_sum">时间在屏幕宽度上的位置：靠左、居中或靠右。它在图标上方的高度由下一项设置决定。</string>
+    <string name="lbl_clock_time_offset">时间在图标上方：%1$d dp</string>
+    <string name="set_clock_time_offset_sum">时间底部与图标块顶部之间的距离，从 0 到 400 dp。如果图标靠近上边缘，时间会下移以留在屏幕内。</string>
+    <string name="lbl_clock_date_size">日期大小：%1$d dp</string>
+    <string name="set_clock_date_size_sum">日期的显示大小，从 8 到 72 dp。</string>
+    <string name="set_clock_date_font">日期字体</string>
+    <string name="set_clock_date_font_sum">日期使用的字体：系统字体以及五种内置的自由字体（许可证位于 assets/fonts）。不会下载任何内容。</string>
+    <string name="set_clock_date_align">日期的水平位置</string>
+    <string name="set_clock_date_align_sum">日期在屏幕宽度上的位置：靠左、居中或靠右。它在图标上方的高度由下一项设置决定。</string>
+    <string name="lbl_clock_date_offset">日期在图标上方：%1$d dp</string>
+    <string name="set_clock_date_offset_sum">日期底部与图标块顶部之间的距离，从 0 到 400 dp。时间和日期都开启时，请给时间更大的距离，让日期位于时间和图标之间。</string>
+
+    <string name="set_night">夜间安静时段</string>
+    <string name="set_night_start">从</string>
+    <string name="set_night_end">到</string>
+    <string name="set_dnd">遵循勿扰模式</string>
+    <string name="set_battery_light">充电 / 充满 / 低电量灯光</string>
+    <string name="set_persistent">常驻通知</string>
+    <string name="set_persistent_sum">无法滑动清除的进行中通知：播放器、下载、导航 -- 以及通话。被标记为通话、会占据屏幕（如来电）或使用系统通话布局的，都算作通话。AOSP 电话应用只标记来电，因此其进行中的通话由下方的应用列表处理，你的电话应用已在其中。该列表用于“通话 + 所选应用”选项。上方的应用筛选仍然有效：在那里排除的应用绝不会亮灯。</string>
+    <string-array name="persistent_mode_entries">
+        <item>全部忽略</item>
+        <item>仅通话</item>
+        <item>通话 + 所选应用</item>
+        <item>全部</item>
+    </string-array>
+    <string name="set_takeover_limit">对可滑动清除的通知只短暂隐藏</string>
+    <string name="set_takeover_limit_sum">来电和闹钟时 AoD 会自动隐藏。有些应用对普通消息也作同样标记，AoD 就会一直隐藏，直到你滑动清除该消息。开启后，这种情况下最多隐藏一分钟。真正的来电和闹钟通常无法滑动清除，因此不受影响。</string>
+    <string name="btn_persistent_apps">选择始终允许的应用…</string>
+    <string name="set_filter">应用</string>
+
+    <string name="sec_cutout">摄像头圆环校准</string>
+
+    <string name="sec_edge">屏幕边缘框</string>
+    <string name="sec_edge_sum">使“屏幕边缘”样式的边框贴合屏幕的边缘和圆角。如果选择了该样式，移动滑块时边框会亮起。0 为自动值。边框粗细即“灯光与颜色”部分的“灯光粗细”。</string>
+    <string name="lbl_edge_x">边框偏移 X：%1$d px</string>
+    <string name="lbl_edge_y">边框偏移 Y：%1$d px</string>
+    <string name="lbl_edge_width">边框宽度调整：%1$d px</string>
+    <string name="lbl_edge_height">边框高度调整：%1$d px</string>
+    <string name="lbl_edge_corner">圆角半径调整：%1$d px</string>
+    <string name="btn_edge_reset">重置边框</string>
+    <string name="edge_reset">边缘框已恢复自动</string>
+
+    <string name="lbl_timeout">亮灯时长：%1$s</string>
+    <string name="set_timeout_sum">最后一条通知之后灯光持续多久，从 1 分钟到 3 小时。滑块停在固定的档位上，因此很容易选到合适的值。时间到后屏幕全黑，直到下一条通知到来。时间越长越耗电。</string>
+    <string name="dur_min">%1$d 分钟</string>
+    <string name="dur_h">%1$d 小时</string>
+    <string name="dur_h_min">%1$d 小时 %2$d 分钟</string>
+    <string name="lbl_visibility">息屏可见度：%1$d%%</string>
+    <string name="set_awake_panel">为黑屏保持屏幕唤醒</string>
+    <string name="set_awake_panel_sum">默认关闭，也最好保持关闭：此时屏幕处于低功耗状态，最为省电，电源键也绝不会受到干扰。开启：亮灯期间，黑屏会请求屏幕保持唤醒，而不进入低功耗状态。唤醒的屏幕使用正常亮度 — 即手机自己的设置，包括亮度滑块。这会更耗电：低功耗的屏幕自行刷新并让手机休眠，而唤醒的屏幕会让显示输出一直运行。亮灯时长到了仍会结束，电源键仍可关闭屏幕，没有通知时不会唤醒任何东西。有些手机拒绝保持唤醒；应用会发现这一点并立即放弃，让屏幕保持一段时间的低功耗，而不是与之对抗。按下电源键后屏幕也会短暂保持低功耗，因此电源键始终优先。关闭：屏幕处于低功耗状态，省电得多，但手机会使用自己固定的息屏亮度。在 LCD 屏幕上通常关闭更好。</string>
+    <string name="set_visibility_sum" formatted="false">息屏内容的明显程度：灯光、应用图标和时钟。屏幕处于低功耗状态时，亮度由手机自行决定，应用无法可靠地更改 — 因此这里调淡的是内容本身，而不是屏幕。100% 按息屏画面的亮度正常显示；数值越低越淡；0% 则完全隐藏。黑色背景始终保留，因此系统时钟仍被遮住。这在所有手机上效果相同，绝不更改亮度滑块或自适应亮度，较低的数值也更能防止烧屏。</string>
+    <string name="lbl_stroke">灯光粗细：%1$d dp</string>
+    <string name="lbl_speed">动画周期：%1$d 毫秒</string>
+    <string name="lbl_cutout_x">圆环偏移 X：%1$d px</string>
+    <string name="lbl_cutout_y">圆环偏移 Y：%1$d px</string>
+    <string name="lbl_cutout_scale">圆环大小：%1$d%%</string>
+
+
+    <string name="status_line">通知权限：%1$s · 无障碍：%2$s · 不受电池优化：%3$s</string>
+    <string name="on">开</string>
+    <string name="off">关</string>
+
+    <string name="dlg_select_apps">为这些应用亮灯</string>
+    <string name="dlg_app_color">%1$s 的灯光颜色</string>
+    <string name="color_auto">自动 / 默认</string>
+    <string name="cutout_detected">摄像头位置已保存</string>
+    <string name="cutout_none">未检测到开孔 — 使用备用位置</string>
+
+    <string-array name="style_entries">
+        <item>摄像头圆环</item>
+        <item>屏幕边缘</item>
+        <item>LED 圆点</item>
+        <item>应用图标（无灯光）</item>
+    </string-array>
+    <string-array name="icon_source_entries">
+        <item>应用图标（主屏幕）</item>
+        <item>通知图标（状态栏）</item>
+    </string-array>
+    <string-array name="icon_tint_entries">
+        <item>原始颜色</item>
+        <item>白色</item>
+        <item>黑色</item>
+    </string-array>
+    <string-array name="icon_count_source_entries">
+        <item>该应用的通知</item>
+        <item>应用自己的计数</item>
+    </string-array>
+    <string-array name="icon_y_anchor_entries">
+        <item>摄像头下方</item>
+        <item>屏幕顶部</item>
+        <item>屏幕底部</item>
+    </string-array>
+    <string-array name="clock_mode_entries">
+        <item>无（保持黑色）</item>
+        <item>时间</item>
+        <item>时间 + 日期</item>
+        <item>日期</item>
+    </string-array>
+    <string name="font_normal">常规</string>
+    <string name="font_light">细体</string>
+    <string name="font_medium">中等</string>
+    <string name="font_condensed">窄体</string>
+    <string name="font_serif">衬线</string>
+    <string name="font_monospace">等宽</string>
+    <string-array name="clock_align_entries">
+        <item>靠左</item>
+        <item>居中</item>
+        <item>靠右</item>
+    </string-array>
+    <string-array name="anim_entries">
+        <item>脉动</item>
+        <item>旋转</item>
+        <item>闪烁</item>
+        <item>常亮</item>
+    </string-array>
+    <string-array name="filter_entries">
+        <item>所有应用</item>
+        <item>仅所选应用</item>
+    </string-array>
+
+    <string name="picker_title">为这些应用亮灯</string>
+    <string name="picker_search_hint">搜索应用…</string>
+    <string name="picker_selected_count">已选 %1$d / %2$d</string>
+    <string name="picker_all">全选</string>
+    <string name="picker_none">清除</string>
+    <string name="picker_empty">没有匹配的应用</string>
+    <string name="picker_hint">长按应用可设置其灯光颜色。</string>
+    <string name="picker_persistent_title">始终允许这些应用</string>
+    <string name="picker_persistent_hint">这些应用的常驻通知也会亮灯。长按可设置颜色。</string>
+    <string name="picker_filter">显示：</string>
+    <string name="picker_empty_none">尚未选择任何应用</string>
+    <string name="picker_empty_all">这里的应用已全部选中</string>
+    <string-array name="picker_filter_entries">
+        <item>所有应用</item>
+        <item>仅已选</item>
+        <item>未选</item>
+    </string-array>
+    <string name="picker_loading">正在加载应用…</string>
+    <string name="btn_back">返回</string>
+    <string name="app_icon_desc">应用图标</string>
+    <string name="log_show">显示调试日志</string>
+    <string name="log_hide">隐藏调试日志</string>
+    <string name="color_cyan">青色</string>
+    <string name="color_green">绿色</string>
+    <string name="color_red">红色</string>
+    <string name="color_amber">琥珀色</string>
+    <string name="color_purple">紫色</string>
+    <string name="color_blue">蓝色</string>
+    <string name="color_white">白色</string>
+    <string name="custom_color_set">自定义颜色</string>
+</resources>
