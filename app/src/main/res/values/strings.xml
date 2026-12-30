@@ -57,6 +57,19 @@
     <string name="import_failed">Import failed: %1$s</string>
     <string name="import_confirm_title">Replace your settings?</string>
     <string name="import_confirm_text">The file replaces the settings it contains; your current ones are not kept. Export first if you want a way back.</string>
+    <!-- reasons, shown after "Export failed:" or "Import failed:" -->
+    <string name="err_open_folder_picker">could not open the folder picker: %1$s</string>
+    <string name="err_folder_cancelled">no folder was selected</string>
+    <string name="err_folder_invalid">the selected folder is not valid</string>
+    <string name="err_no_file_created">no file created</string>
+    <string name="err_open_file_picker">could not open the file picker: %1$s</string>
+    <string name="err_file_cancelled">no file was selected</string>
+    <string name="err_file_invalid">the selected file is not valid</string>
+    <string name="err_file_unreadable">could not read the selected file</string>
+    <string name="err_not_json">not a JSON settings file</string>
+    <string name="err_not_aod_settings">not an AoD settings file</string>
+    <string name="err_no_version">the file has no settings version</string>
+    <string name="err_no_settings">the file contains no settings</string>
     <string name="import_too_large">That file is too large to be a settings backup</string>
     <string name="sec_advanced">Advanced and testing</string>
     <string name="sec_advanced_sum">For phones without an always-on panel, plus the test light and the debug log.</string>

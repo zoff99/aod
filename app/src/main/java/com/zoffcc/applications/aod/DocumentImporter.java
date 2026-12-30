@@ -63,7 +63,7 @@ public class DocumentImporter {
         } catch (Exception e) {
             pendingAction = false;
             if (pendingCallback != null) {
-                pendingCallback.onError("Could not open file picker: " + e.getMessage());
+                pendingCallback.onError(activity.getString(R.string.err_open_file_picker, e.getMessage()));
             }
             pendingCallback = null;
         }
@@ -81,7 +81,7 @@ public class DocumentImporter {
         if (resultCode != Activity.RESULT_OK || data == null) {
             pendingAction = false;
             if (pendingCallback != null) {
-                pendingCallback.onError("File selection cancelled");
+                pendingCallback.onError(activity.getString(R.string.err_file_cancelled));
             }
             pendingCallback = null;
             return true;
@@ -91,7 +91,7 @@ public class DocumentImporter {
         if (pickedUri == null) {
             pendingAction = false;
             if (pendingCallback != null) {
-                pendingCallback.onError("Invalid file selected");
+                pendingCallback.onError(activity.getString(R.string.err_file_invalid));
             }
             pendingCallback = null;
             return true;
@@ -125,7 +125,7 @@ public class DocumentImporter {
 
                     in = activity.getContentResolver().openInputStream(pickedUri);
                     if (in == null) {
-                        throw new Exception("Could not open input stream from selected file");
+                        throw new Exception(activity.getString(R.string.err_file_unreadable));
                     }
 
                     out = new FileOutputStream(destFile);
@@ -152,7 +152,7 @@ public class DocumentImporter {
                         mainHandler.post(new Runnable() {
                             @Override
                             public void run() {
-                                finalCallback.onError("Import failed: " + e.getMessage());
+                                finalCallback.onError(String.valueOf(e.getMessage()));
                             }
                         });
                     }

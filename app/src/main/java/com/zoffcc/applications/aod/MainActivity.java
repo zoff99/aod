@@ -1062,7 +1062,8 @@ public class MainActivity extends AppCompatActivity implements CustomListAdapter
             Uri uri = document_exporter.createFileUri(SettingsIo.FILE_NAME, SettingsIo.MIME);
             if (uri == null)
             {
-                postToast(getString(R.string.export_failed, "no file created"));
+                postToast(getString(R.string.export_failed,
+                        getString(R.string.err_no_file_created)));
                 return;
             }
             try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "w"))

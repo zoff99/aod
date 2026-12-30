@@ -112,7 +112,7 @@ public class DocumentExporter {
         } catch (Exception e) {
             pendingAction = false;
             if (pendingErrorCallback != null) {
-                pendingErrorCallback.onError("Could not open folder picker: " + e.getMessage());
+                pendingErrorCallback.onError(activity.getString(R.string.err_open_folder_picker, e.getMessage()));
             }
             pendingSuccessRunnable = null;
             pendingErrorCallback = null;
@@ -131,7 +131,7 @@ public class DocumentExporter {
         if (resultCode != Activity.RESULT_OK || data == null) {
             pendingAction = false;
             if (pendingErrorCallback != null) {
-                pendingErrorCallback.onError("Folder selection cancelled");
+                pendingErrorCallback.onError(activity.getString(R.string.err_folder_cancelled));
             }
             pendingSuccessRunnable = null;
             pendingErrorCallback = null;
@@ -142,7 +142,7 @@ public class DocumentExporter {
         if (picked == null) {
             pendingAction = false;
             if (pendingErrorCallback != null) {
-                pendingErrorCallback.onError("Invalid folder selected");
+                pendingErrorCallback.onError(activity.getString(R.string.err_folder_invalid));
             }
             pendingSuccessRunnable = null;
             pendingErrorCallback = null;

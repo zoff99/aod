@@ -134,12 +134,12 @@ public final class SettingsIo
         }
         catch (Exception e)
         {
-            r.error = "not a JSON settings file";
+            r.error = c.getString(R.string.err_not_json);
             return r;
         }
         if (!FORMAT.equals(root.optString("format")))
         {
-            r.error = "not an AoD settings file";
+            r.error = c.getString(R.string.err_not_aod_settings);
             return r;
         }
         int version = root.optInt("version", 0);
@@ -148,13 +148,13 @@ public final class SettingsIo
         // that does not claim a version at all is refused.
         if (version < 1)
         {
-            r.error = "the file has no settings version";
+            r.error = c.getString(R.string.err_no_version);
             return r;
         }
         JSONObject settings = root.optJSONObject("settings");
         if (settings == null)
         {
-            r.error = "the file contains no settings";
+            r.error = c.getString(R.string.err_no_settings);
             return r;
         }
 
