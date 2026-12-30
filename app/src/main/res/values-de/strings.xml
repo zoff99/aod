@@ -1,0 +1,317 @@
+<resources>
+    <string name="yes">Ja</string>
+    <string name="no">Nein</string>
+    <string name="overlay_service_description">Zeichnet das Benachrichtigungslicht über den Sperrbildschirm. Der Bildschirminhalt sowie Titel und Text von Benachrichtigungen werden nie gelesen.</string>
+    <string name="notification_listener_service">Benachrichtigungszugriff</string>
+    <string name="notification_listener_service_explanation">Um deine Benachrichtigungen als Licht anzuzeigen, braucht die App Zugriff auf Benachrichtigungen. Sie erfährt nur, welche App wann etwas gemeldet hat, und den Zähler dieser App — Titel und Nachrichtentext liest sie nie. Jetzt aktivieren?</string>
+    <string name="accessibility_service">Bedienungshilfen</string>
+    <string name="accessibility_service_explanation">Das Licht wird als Overlay der Bedienungshilfen gezeichnet, deshalb muss der Bedienungshilfe-Dienst der App eingeschaltet sein. Nur so kann sie auf dem Sperrbildschirm und dem Always-on-Bildschirm zeichnen. Sie liest oder steuert nicht, was auf dem Bildschirm ist. Jetzt aktivieren?</string>
+    <string name="battery_exemption">Akku-Optimierung</string>
+    <string name="battery_exemption_explanation">Damit das Licht auch im Ruhezustand des Telefons zuverlässig funktioniert, nimm die App von der Akku-Optimierung aus. Sonst kann Android die App im Hintergrund beenden, und das Licht erscheint nicht mehr. Jetzt ausnehmen?</string>
+
+    <string name="btn_notif_access">Benachrichtigungen</string>
+    <string name="btn_accessibility">Bedienungshilfen</string>
+    <string name="btn_battery">Akku</string>
+    <string name="btn_auto_enable">Bedienungshilfe automatisch einschalten (ADB-Recht erteilt)</string>
+    <string name="btn_select_apps">Apps auswählen…</string>
+    <string name="btn_detect_cutout">Kameraöffnung erkennen</string>
+    <string name="btn_test">Licht testen</string>
+    <string name="btn_hide">Beenden</string>
+
+    <!-- Settings screen: compact search field and foldable sections -->
+    <string name="settings_search_hint">Einstellungen suchen…</string>
+    <string name="settings_search_clear">Suche löschen</string>
+    <string name="settings_no_match">Keine Einstellung passt zur Suche. Versuche ein kurzes Wort, zum Beispiel Sichtbarkeit, Anzahl oder Nacht.</string>
+    <string name="sec_open_hint">%1$s, geschlossen. Zum Öffnen tippen.</string>
+    <string name="sec_close_hint">%1$s, offen. Zum Schließen tippen.</string>
+    <plurals name="sec_settings_count">
+        <item quantity="one">%1$d Einstellung</item>
+        <item quantity="other">%1$d Einstellungen</item>
+    </plurals>
+
+    <string name="sec_basics">Grundlagen</string>
+    <string name="sec_basics_sum">Der Hauptschalter und die Situationen, in denen das Licht überhaupt erscheinen darf.</string>
+    <string name="sec_look">Licht und Farbe</string>
+    <string name="sec_look_sum">Wie das Licht aussieht: Form, Bewegung, Farbe und wie viel vom Bildschirm schwarz abgedeckt wird.</string>
+    <string name="sec_time">Dauer und Akku</string>
+    <string name="sec_time_sum">Wie lange ein Licht leuchtet, und die Einstellungen, die Sichtbarkeit und flüssige Bewegung gegen Akkuverbrauch abwägen.</string>
+    <string name="sec_when">Wann es leuchtet</string>
+    <string name="sec_when_sum">Welche Apps leuchten dürfen, und zu welchen Zeiten und in welchen Situationen das Licht aus bleibt.</string>
+    <string name="sec_quirks">Spezielle App-Einstellungen</string>
+    <string name="sec_quirks_sum">Zusätzliche Einstellungen, die für eine bestimmte App gemacht sind. Alle sind aus, bis du sie einschaltest.</string>
+    <string name="set_threema_colors">Threema: eigene Farbe für jeden Chat</string>
+    <string name="set_threema_colors_sum">Threema gibt allen Chats dieselbe Farbe. Schalte dies ein, um unten für jeden Chat eine Farbe zu wählen. AoD liest nie Namen oder Nachrichten, deshalb wird ein Chat als Nummer angezeigt, die immer gleich bleibt. Um einen Chat zu finden, achte auf die Uhrzeit seiner letzten Nachricht. Wähle für Symbole „Benachrichtigungssymbol“ mit „Originalfarben“ im Abschnitt App-Symbole.</string>
+    <string name="threema_chats">Letzte 20 Chats, zum Wählen der Farbe tippen</string>
+    <string name="threema_chats_empty">Noch kein Chat. Er erscheint hier mit seiner nächsten Nachricht.</string>
+    <string name="threema_chat_old">Nicht unter den letzten 20 Chats</string>
+    <string name="threema_chat_dialog">Farbe für Chat %1$s</string>
+    <string name="sec_backup">Sichern und Wiederherstellen</string>
+    <string name="sec_backup_sum">Speichere alle Einstellungen in einer einfachen Textdatei, die du lesen und bearbeiten kannst, und stelle sie später oder auf einem anderen Telefon wieder her.</string>
+    <string name="btn_export_settings">Einstellungen exportieren…</string>
+    <string name="set_export_sum">Schreibt aod-settings.json in einen Ordner, den du einmal auswählst. Reiner JSON-Text in UTF-8: in jedem Editor lesbar, und Anführungszeichen, Backslashes und alle anderen Sonderzeichen bleiben erhalten. Jede Einstellung wird geschrieben, auch die nie geänderten, die Datei ist also vollständig. Sie enthält deine Einstellungen, die beiden App-Listen und die Farben pro App -- nie den Inhalt von Benachrichtigungen, denn den hat die App nicht. Ein erneuter Export ersetzt die Datei; halte die Taste gedrückt, um einen anderen Ordner zu wählen. Die Kamera-Kalibrierung wurde auf diesem Telefon gemessen, führe auf einem anderen Telefon also „Kameraöffnung erkennen“ erneut aus. Auch der Rahmen am Bildschirmrand ist an dieses Telefon angepasst: Stelle ihn auf dem anderen neu ein oder setze ihn zurück.</string>
+    <string name="btn_import_settings">Einstellungen importieren…</string>
+    <string name="set_import_sum">Liest eine Einstellungsdatei, die du auswählst, und ersetzt nach einer Rückfrage die darin enthaltenen Einstellungen. Jeder Wert wird gegen denselben Bereich geprüft, den die Schieberegler bieten. Einstellungen, die es in dieser Version nicht mehr gibt, werden ignoriert, alles andere wird trotzdem importiert; auch eine Datei aus einer neueren Version funktioniert also. Einstellungen, die nicht in der Datei stehen, behalten ihren Wert. Der Bildschirm wird sofort aktualisiert, und das Licht folgt den neuen Einstellungen.</string>
+    <string name="export_ok">Einstellungen exportiert</string>
+    <string name="export_failed">Export fehlgeschlagen: %1$s</string>
+    <string name="import_done">%1$d Einstellungen importiert, %2$d übersprungen, %3$d ignoriert</string>
+    <string name="import_failed">Import fehlgeschlagen: %1$s</string>
+    <string name="import_confirm_title">Einstellungen ersetzen?</string>
+    <string name="import_confirm_text">Die Datei ersetzt die darin enthaltenen Einstellungen; deine jetzigen gehen verloren. Exportiere sie vorher, wenn du zurück können willst.</string>
+    <!-- reasons, shown after "Export failed:" or "Import failed:" -->
+    <string name="err_open_folder_picker">Ordnerauswahl ließ sich nicht öffnen: %1$s</string>
+    <string name="err_folder_cancelled">kein Ordner ausgewählt</string>
+    <string name="err_folder_invalid">der ausgewählte Ordner ist ungültig</string>
+    <string name="err_no_file_created">keine Datei erstellt</string>
+    <string name="err_open_file_picker">Dateiauswahl ließ sich nicht öffnen: %1$s</string>
+    <string name="err_file_cancelled">keine Datei ausgewählt</string>
+    <string name="err_file_invalid">die ausgewählte Datei ist ungültig</string>
+    <string name="err_file_unreadable">die ausgewählte Datei ist nicht lesbar</string>
+    <string name="err_not_json">keine JSON-Einstellungsdatei</string>
+    <string name="err_not_aod_settings">keine Einstellungsdatei von AoD</string>
+    <string name="err_no_version">die Datei hat keine Einstellungsversion</string>
+    <string name="err_no_settings">die Datei enthält keine Einstellungen</string>
+    <string name="import_too_large">Diese Datei ist zu groß für eine Sicherung der Einstellungen</string>
+    <string name="sec_advanced">Erweitert und Test</string>
+    <string name="sec_advanced_sum">Für Telefone ohne Always-on-Display, dazu das Testlicht und das Debug-Protokoll.</string>
+
+    <string name="set_enabled">Aktiviert (Hauptschalter)</string>
+    <string name="set_aod_light">Licht bei Bildschirm aus / AOD</string>
+    <string name="set_aod_light_sum">Das eigentliche Always-on-Licht: Es leuchtet, solange das Display aus oder im Always-on-Modus des Telefons ist, für die unten eingestellte Leuchtdauer. Benachrichtigungen, die während der Benutzung eintreffen, werden gemerkt und angezeigt, sobald der Bildschirm das nächste Mal ausgeht.</string>
+    <string name="set_blackout_full">Ganzes Display schwarz abdecken</string>
+    <string name="set_blackout_full_sum">Standardmäßig an: Das ganze Display wird schwarz abgedeckt, damit nichts vom Always-on-Bildschirm des Telefons durchscheint. Schalte dies aus, um nur die oberen zwei Drittel abzudecken und das untere Drittel genau so zu lassen, wie das Telefon es zeichnet. Berührungen gehen immer durch, der Fingerabdrucksensor und Verknüpfungen dort unten funktionieren also weiter — du siehst sie nur nicht. Gilt für jeden Stil.</string>
+    <string name="set_screen_on_light">Licht auf Sperrbildschirm (Bildschirm an)</string>
+    <string name="set_screen_on_light_sum">Lässt das Licht sichtbar, wenn du das Telefon aufweckst, es aber noch gesperrt ist, zum Beispiel nach einem Druck auf die Ein/Aus-Taste. Aufwecken ist kein Entsperren: Das Licht bleibt, bis du das Telefon entsperrst oder die Leuchtdauer endet.</string>
+    <string name="set_double_tap">Doppeltippen zum Aufwecken</string>
+    <string name="set_double_tap_sum">Zweimal schnell irgendwo tippen weckt das Telefon. Das geht nur mit der dunklen Ersatzfläche weiter unten, denn nur sie kann Berührungen empfangen.</string>
+    <string name="set_clear_unlock">Benachrichtigungen beim Entsperren verwerfen</string>
+    <string name="set_relight_relock">Nach dem Sperren wieder leuchten</string>
+    <string name="set_canvas_fallback">Dunkle Ersatzfläche (Telefone ohne AOD)</string>
+    <string name="set_canvas_fallback_sum">Lass dies AUS, wenn dein Telefon ein eigenes Always-on-Display hat. Es ist nur für Telefone, die bei ausgeschaltetem Display nichts anzeigen: Es öffnet einen sehr dunklen schwarzen Bildschirm, auf dem das Licht erscheinen kann. Dieser Bildschirm hält das Display wach, genau wie „Display für den dunklen Bildschirm wach halten“ weiter unten; nimm jenen Schalter, wenn es dir um die Helligkeit geht. Die Ein/Aus-Taste schaltet das Display weiterhin aus. Sind beide aus, werden Licht und schwarzer Hintergrund gezeichnet, ohne etwas aufzuwecken.</string>
+    <string name="set_relight_relock_sum">Beim Entsperren wird das Licht ausgeblendet. Ist dies an, kommt es für jede nicht verworfene Benachrichtigung zurück, sobald du das Display ausschaltest oder das Telefon wieder sperrst. Verworfene Benachrichtigungen leuchten nie wieder.</string>
+
+    <string name="set_color">Lichtfarbe</string>
+    <string name="set_style">Stil</string>
+    <string name="set_anim">Animation</string>
+    <string name="set_auto_color">Farbe automatisch vom App-Symbol</string>
+    <string name="set_eco">ECO-Modus (weniger Bilder)</string>
+    <string name="set_eco_sum">Weniger Neuzeichnungen pro Sekunde, solange sich das Licht bewegt. Die Animation wirkt etwas weniger flüssig, und das Telefon hat deutlich weniger zu tun. Ohne Wirkung auf die unbewegten App-Symbole.</string>
+    <string name="set_interval">Intervall (abwechselnd an und aus)</string>
+    <string name="set_interval_sum">Schaltet das ganze Licht langsam an und aus, statt es an zu lassen: Die beiden Zahlen unten geben an, wie viele Sekunden es an und wie viele es aus ist. Spart Akku bei Displays, die sich nicht selbst dimmen können. Die Leuchtdauer oben beendet es weiterhin.</string>
+    <string name="set_interval_on">An (s)</string>
+    <string name="set_interval_off">Aus (s)</string>
+
+    <string name="sec_icons">App-Symbole</string>
+    <string name="sec_icons_sum">Gilt, wenn der Stil oben auf „App-Symbole“ steht. Statt Ring, Rand oder Punkt erscheinen auf dem schwarzen Bildschirm die Symbole der Apps mit einer Benachrichtigung. Sie sind völlig ruhig: Nichts pulsiert, blitzt oder blinkt, und der Bildschirm wird nur neu gezeichnet, wenn sich die Symbole verschieben. Ohne Benachrichtigung bleibt der Bildschirm ganz schwarz. Die Symbole gehören zum dunklen Always-on-Bildschirm; ist das Telefon auf dem Sperrbildschirm wach, bleibt dessen Uhr unberührt.</string>
+    <string name="set_icon_source">Welches Symbol</string>
+    <string name="set_icon_source_sum">Das App-Symbol ist das bunte Bild, das du auf dem Startbildschirm antippst: vertraut, aber klein schwer zu erkennen. Das Benachrichtigungssymbol ist das kleine Zeichen, das die App selbst in die Statusleiste setzt — eine flache, einfache Form, die auch winzig lesbar bleibt, sodass alle Symbole einheitlich wirken. Mit „Originalfarben“ wird ein Benachrichtigungssymbol mit der Farbe gefüllt, die die App für ihre Benachrichtigungen gewählt hat; hat sie keine gewählt, wird die Farbe aus dem App-Symbol genommen, und eine sehr dunkle Farbe wird aufgehellt, damit sie auf Schwarz sichtbar bleibt. Weiß und Schwarz wirken bei beiden gleich. Hat eine App kein Zeichen für die Statusleiste, wird ihr App-Symbol benutzt. Einige Apps verwenden ein allgemeines Zeichen und können sich daher ähnlich sehen.</string>
+    <string name="set_icon_per_notification">Ein Symbol pro Benachrichtigung</string>
+    <string name="set_icon_per_notification_sum">Aus: Alle Benachrichtigungen einer App teilen sich ein Symbol. An: Jede Benachrichtigung bekommt ein eigenes Symbol, mit eigener Farbe und Zahl, wenn die App sie setzt. Zwei Chats in derselben App sind dann zwei Symbole.</string>
+    <string name="set_icon_tint">Symbolfarbe</string>
+    <string name="set_icon_tint_sum">Originalfarben lässt ein App-Symbol, wie es ist, und füllt ein Benachrichtigungssymbol mit der Farbe der App. Weiß macht aus jedem Symbol ein helles, einfarbiges Zeichen, was auf einem schwarzen Bildschirm am ruhigsten wirkt. Schwarz ist die umgekehrte Form und wird immer auf einer hellen Fläche gezeichnet, damit es sichtbar bleibt.</string>
+    <string name="lbl_icon_size">Symbolgröße: %1$d dp</string>
+    <string name="set_icon_size_sum">Wie groß jedes App-Symbol gezeichnet wird, von 5 dp (winzig und unauffällig) bis 96 dp (quer durch den Raum zu erkennen). Der Regler rastet bei sinnvollen Größen ein; 40 dp ist der Standard.</string>
+    <string name="set_icon_plate">Fläche hinter den Symbolen</string>
+    <string name="set_icon_plate_sum">Zeichnet eine abgerundete Fläche hinter jedes Symbol. Das hilft bei Symbolen, die durchsichtig oder sehr detailliert sind. Schwarze Symbole bekommen immer eine helle Fläche, egal was hier eingestellt ist.</string>
+    <string name="set_icon_shift">Symbole langsam bewegen (Einbrennschutz)</string>
+    <string name="set_icon_shift_sum">Ein stehendes Bild kann sich in ein OLED-Display einbrennen. Ist dies an, macht der ganze Symbolblock (samt der Uhr darüber) ab und zu einen winzigen Sprung, und jedes neue Aufleuchten beginnt an einer etwas anderen Stelle, sodass kein Pixel lange leuchtet. Der Sprung ist deutlich kleiner als ein Millimeter — gerade genug, um die Nachbarpixel zu nutzen, und so klein, dass du ihn kaum bemerkst. Wie oft das passiert, bestimmt der Regler „Einbrennschutz alle“ direkt darunter (Standard: 10 Minuten). Dass die Uhr jede Minute aktualisiert wird, bewegt nichts — das macht nur dieser Einbrennschutz. Schalte ihn aus, um die Symbole an einer Stelle zu lassen.</string>
+    <string name="lbl_shift_min">Einbrennschutz alle: %1$d min</string>
+    <string name="set_shift_min_sum">Wie oft der Sprung gegen das Einbrennen erfolgt, solange der Always-on-Bildschirm leuchtet. Der Regler hat 4 Stufen: 1, 2, 10 oder 20 Minuten; 10 Minuten ist der Standard und passt für fast alle. Kürzer verteilt die Abnutzung auf mehr Pixel, weckt das Telefon aber etwas öfter und kostet ein wenig Akku; länger spart dieses Aufwecken. Der Sprung bleibt immer gleich winzig. Es gilt für jeden Stil; die App-Symbole bewegen sich nur, wenn oben „Symbole langsam bewegen“ an ist.</string>
+
+    <string name="sec_icon_pos">Position und Anordnung der Symbole</string>
+    <string name="sec_icon_pos_sum">Wo die Symbole auf dem dunklen Bildschirm sitzen. Die Symbole stehen in Reihen; diese Einstellungen bestimmen, wo der Block beginnt, wie weit die Symbole auseinander sind und wie viele in eine Reihe passen. Alles gilt nur für den Always-on-Bildschirm, und die Symbole verlassen das Display nie: Ein Versatz, der sie hinausschieben würde, endet am Rand.</string>
+    <string name="set_icon_center_h">Symbole waagerecht zentrieren</string>
+    <string name="set_icon_center_h_sum">An: Jede Reihe ist auf dem Bildschirm zentriert, das wirkt am ruhigsten. Aus: Die Reihen beginnen am linken Rand, und der waagerechte Versatz darunter bestimmt den Abstand zu diesem Rand.</string>
+    <string name="lbl_icon_offset_x">Waagerechter Versatz: %1$d dp</string>
+    <string name="set_icon_offset_x_sum">Verschiebt den ganzen Block nach links (negativ) oder rechts (positiv). Mit Zentrierung bedeutet 0 genau die Mitte, ohne Zentrierung den linken Rand.</string>
+    <string name="set_icon_y_anchor">Senkrechter Startpunkt</string>
+    <string name="set_icon_y_anchor_sum">Von wo der senkrechte Versatz gemessen wird. „Unter der Kamera“ hält die AOD-Elemente von Kamera und Statusleiste fern. „Oberer Bildschirmrand“ misst von ganz oben, 0 setzt das oberste Element also direkt an den Rand. „Unterer Bildschirmrand“ misst vom unteren Rand nach oben bis zur Unterkante der letzten Symbolreihe.</string>
+    <string name="lbl_icon_offset_y">Senkrechter Versatz aller AOD-Elemente: %1$d dp</string>
+    <string name="set_icon_offset_y_sum">Wie weit unten die ganze AOD-Gruppe sitzt, gemessen vom „Senkrechten Startpunkt“ im Abschnitt Position und Anordnung der Symbole. Verschiebt Symbole und Uhr gemeinsam. Ist die Uhr an, beginnt ihre oberste Zeile in diesem Abstand, und die Symbole stehen darunter; ist sie aus, beginnen hier die Symbole. Größere Werte schieben alles nach unten, nur beim unteren Startpunkt nach oben.</string>
+    <string name="lbl_icon_per_row">Symbole pro Reihe: %1$d (0 = volle Breite)</string>
+    <string name="set_icon_per_row_sum">0 setzt so viele Symbole in eine Reihe, wie der Bildschirm breit ist. Eine feste Zahl ergibt eine vorhersehbare Form: 1 ist eine senkrechte Liste, 2 oder 3 ein schmaler Block. Weitere Symbole kommen in die nächste Reihe.</string>
+    <string name="lbl_icon_gap">Abstand zwischen Symbolen: %1$d dp</string>
+    <string name="lbl_icon_row_gap">Abstand zwischen Reihen: %1$d dp</string>
+    <string name="set_icon_gaps_sum">Freier Raum zwischen Nachbarn. Größere Abstände sind auf einen Blick leichter zu unterscheiden; bei 0 stehen die Symbole dicht an dicht.</string>
+    <string name="lbl_icon_max">Höchstens %1$d Symbole zeigen</string>
+    <string name="set_icon_max_sum">Neueste zuerst. Symbole über dieser Grenze werden nicht gezeichnet, damit viele Benachrichtigungen nicht den ganzen Bildschirm füllen.</string>
+    <string name="set_icon_last_row">Letzte, kürzere Reihe zentrieren</string>
+    <string name="set_icon_last_row_sum">Wenn die letzte Reihe weniger Symbole hat als die anderen: An zentriert diese Reihe für sich, Aus richtet sie an den Spalten darüber aus. Wirkt nur, wenn waagerechtes Zentrieren an ist.</string>
+    <string name="set_icon_clip">Symbole im schwarzen Bereich halten</string>
+    <string name="set_icon_clip_sum">An: Reihen, die über den schwarzen Teil des Bildschirms hinausragen würden, entfallen, sodass nichts über den absichtlich freigelassenen Bereich gezeichnet wird. Aus: Die Symbole dürfen das ganze Display nutzen, auch den unteren Teil — praktisch, wenn du sie absichtlich nach unten verschoben hast.</string>
+    <string name="btn_icon_reset">Position zurücksetzen</string>
+    <string name="icon_pos_reset">Symbolposition auf Standard zurückgesetzt</string>
+
+    <string name="sec_icon_count">Anzahl der Benachrichtigungen</string>
+    <string name="sec_icon_count_sum">Zeigt unter jedem App-Symbol als Zahl, wie viele Benachrichtigungen der App warten. Die Zahl gehört zum selben stehenden Bild: Sie blinkt nicht und bewegt sich mit den Symbolen.</string>
+    <string name="set_icon_count">Anzahl der Benachrichtigungen anzeigen</string>
+    <string name="set_icon_count_sum">Schreibt die Anzahl unter jedes App-Symbol. Eine einzelne Benachrichtigung zeigt keine Zahl, außer der Schalter unten ist an; ein ruhiger Bildschirm bleibt also ruhig. Mehr als 99 wird als „99+“ angezeigt. Der Platz für die Zahl ist reserviert, die Reihen überdecken sie nie. Gezählt werden Benachrichtigungen, nicht Nachrichten: Eine App, die fünf Nachrichten in einer Benachrichtigung bündelt, zeigt 1, und eine erneut gesendete Benachrichtigung mit demselben Tag ersetzt die alte, statt eine hinzuzufügen.</string>
+    <string name="set_icon_count_source">Was gezählt wird</string>
+    <string name="set_icon_count_source_sum">„Benachrichtigungen“ zählt, wie viele Benachrichtigungen eine App gesendet hat. „Eigener Zähler der App“ nimmt die Zahl, die die App selbst angibt, bei einem Messenger meist die ungelesenen Nachrichten — fünf Nachrichten in einer Benachrichtigung zeigen dann 5 statt 1. Apps geben sie freiwillig an: Sendet eine App keinen Zähler oder 0, wird die Anzahl der Benachrichtigungen benutzt. Die gezeigte Zahl ist nie kleiner als die Anzahl der Benachrichtigungen; eine App, die immer 1 angibt, kann also nicht verbergen, dass drei warten. Auch der Zähler der Sammelbenachrichtigung einer App wird gelesen, weil die Gesamtzahl oft nur dort steht.</string>
+    <string name="set_icon_count_add">Zähler mehrerer Benachrichtigungen addieren</string>
+    <string name="set_icon_count_add_sum">Nur wichtig, wenn eine App mehrere Benachrichtigungen hat und jede einen Zähler trägt. Aus nimmt den höchsten Zähler; das passt für Apps, die in jeder Benachrichtigung die Gesamtzahl wiederholen. An addiert sie; das passt für Apps, die pro Unterhaltung zählen. Wirkt die Zahl verdoppelt, schalte dies aus; wirkt sie zu klein, schalte es ein.</string>
+    <string name="set_icon_count_always">Auch die Zahl 1 anzeigen</string>
+    <string name="set_icon_count_always_sum">An: Jedes Symbol bekommt eine Zahl, auch wenn die App nur eine Benachrichtigung hat. Aus: Die Zahl erscheint ab zwei Benachrichtigungen.</string>
+    <string name="lbl_icon_count_size">Schriftgröße der Zahl: %1$d dp</string>
+    <string name="set_icon_count_badge">Abgerundete Fläche hinter der Zahl</string>
+    <string name="set_icon_count_badge_sum">Zeichnet die Zahl auf eine kleine dunkle, abgerundete Fläche statt direkt auf den schwarzen Bildschirm. Neben hellen Symbolen etwas besser lesbar; der Block wird dadurch auch etwas höher.</string>
+
+    <string name="sec_clock">Uhr über den Symbolen</string>
+    <string name="sec_clock_sum">Zeigt im Stil App-Symbole die aktuelle Uhrzeit und/oder das Datum über den Symbolen. Wie die Symbole ist die Uhr nur sichtbar, solange eine Benachrichtigung angezeigt wird; ohne Benachrichtigung bleibt der Bildschirm ganz schwarz. Die Uhrzeit folgt der 12/24-Stunden-Einstellung des Telefons, das Datum steht in der Sprache des Telefons (Wochentag, Tag, Monat). Jede Zeile hat eigene Größe, Schrift und Position. Die Uhr wandert zum Schutz vor Einbrennen mit den Symbolen mit und kostet eine Neuzeichnung pro Minute.</string>
+    <string name="set_clock_mode">Uhrzeit und/oder Datum anzeigen</string>
+    <string name="set_clock_mode_sum">Was über den Symbolen steht: nichts (der Bildschirm bleibt, wie er ist), die Uhrzeit, die Uhrzeit mit dem Datum darunter oder nur das Datum. Standard: nichts.</string>
+    <string name="lbl_clock_time_size">Größe der Uhrzeit: %1$d dp</string>
+    <string name="set_clock_time_size_sum">Wie groß die Uhrzeit gezeichnet wird, von 8 bis 100 dp.</string>
+    <string name="set_clock_time_font">Schrift der Uhrzeit</string>
+    <string name="set_clock_time_font_sum">Die Schriftart der Uhrzeit: eingebaute Schriften und fünf mitgelieferte freie Schriften (Lizenzen in assets/fonts). Es wird nichts heruntergeladen.</string>
+    <string name="set_clock_time_align">Waagerechte Position der Uhrzeit</string>
+    <string name="set_clock_time_align_sum">Wo die Uhrzeit in der Breite steht: links, zentriert oder rechts. Ihre Höhe über den Symbolen ist die nächste Einstellung.</string>
+    <string name="lbl_clock_time_offset">Uhrzeit über den Symbolen: %1$d dp</string>
+    <string name="set_clock_time_offset_sum">Abstand zwischen der Unterkante der Uhrzeit und der Oberkante der Symbole, von 0 bis 400 dp. Sitzen die Symbole nahe am oberen Rand, wird die Uhrzeit nach unten geschoben, damit sie auf dem Bildschirm bleibt.</string>
+    <string name="lbl_clock_date_size">Größe des Datums: %1$d dp</string>
+    <string name="set_clock_date_size_sum">Wie groß das Datum gezeichnet wird, von 8 bis 72 dp.</string>
+    <string name="set_clock_date_font">Schrift des Datums</string>
+    <string name="set_clock_date_font_sum">Die Schriftart des Datums: eingebaute Schriften und fünf mitgelieferte freie Schriften (Lizenzen in assets/fonts). Es wird nichts heruntergeladen.</string>
+    <string name="set_clock_date_align">Waagerechte Position des Datums</string>
+    <string name="set_clock_date_align_sum">Wo das Datum in der Breite steht: links, zentriert oder rechts. Seine Höhe über den Symbolen ist die nächste Einstellung.</string>
+    <string name="lbl_clock_date_offset">Datum über den Symbolen: %1$d dp</string>
+    <string name="set_clock_date_offset_sum">Abstand zwischen der Unterkante des Datums und der Oberkante der Symbole, von 0 bis 400 dp. Sind Uhrzeit und Datum beide an, gib der Uhrzeit den größeren Abstand, damit das Datum zwischen Uhrzeit und Symbolen steht.</string>
+
+    <string name="set_night">Nachtruhe</string>
+    <string name="set_night_start">Von</string>
+    <string name="set_night_end">Bis</string>
+    <string name="set_dnd">„Bitte nicht stören“ beachten</string>
+    <string name="set_battery_light">Licht für Laden / voll / Akku schwach</string>
+    <string name="set_persistent">Dauerhafte Benachrichtigungen</string>
+    <string name="set_persistent_sum">Laufende Benachrichtigungen, die sich nicht wegwischen lassen: Player, Downloads, Navigation -- und Anrufe. Als Anruf zählt, was als Anruf markiert ist, was den Bildschirm übernimmt (wie ein eingehender Anruf) oder was das Anruf-Layout des Systems verwendet. Die AOSP-Telefon-App markiert nur eingehende Anrufe, deshalb deckt die App-Liste unten ihre laufenden Gespräche ab; deine Telefon-App steht dort schon. Diese Liste gilt bei der Auswahl „Anrufe + ausgewählte Apps“. Der App-Filter oben gilt weiterhin: Eine dort ausgeschlossene App leuchtet nie.</string>
+    <string-array name="persistent_mode_entries">
+        <item>Alle ignorieren</item>
+        <item>Nur Anrufe</item>
+        <item>Anrufe + ausgewählte Apps</item>
+        <item>Alles</item>
+    </string-array>
+    <string name="set_takeover_limit">Bei wegwischbaren Benachrichtigungen nur kurz ausblenden</string>
+    <string name="set_takeover_limit_sum">AoD blendet sich bei eingehenden Anrufen und Weckern aus. Manche Apps markieren eine normale Nachricht genauso, und dann bleibt AoD ausgeblendet, bis du diese Nachricht wegwischst. Schalte dies ein, damit es in dem Fall höchstens eine Minute ausgeblendet bleibt. Echte Anrufe und Wecker lassen sich normalerweise nicht wegwischen und sind nicht betroffen.</string>
+    <string name="btn_persistent_apps">Immer erlaubte Apps auswählen…</string>
+    <string name="set_filter">Apps</string>
+
+    <string name="sec_cutout">Kameraring kalibrieren</string>
+
+    <string name="sec_edge">Rahmen am Bildschirmrand</string>
+    <string name="sec_edge_sum">Passt den Rahmen des Stils „Bildschirmrand“ an Kanten und Ecken deines Displays an. Während du einen Regler bewegst, leuchtet der Rahmen auf, wenn dieser Stil gewählt ist. 0 ist der automatische Wert. Die Dicke des Rahmens ist „Lichtdicke“ im Abschnitt Licht und Farbe.</string>
+    <string name="lbl_edge_x">Rahmenversatz X: %1$d px</string>
+    <string name="lbl_edge_y">Rahmenversatz Y: %1$d px</string>
+    <string name="lbl_edge_width">Änderung der Rahmenbreite: %1$d px</string>
+    <string name="lbl_edge_height">Änderung der Rahmenhöhe: %1$d px</string>
+    <string name="lbl_edge_corner">Änderung des Eckenradius: %1$d px</string>
+    <string name="btn_edge_reset">Rahmen zurücksetzen</string>
+    <string name="edge_reset">Rahmen wieder automatisch</string>
+
+    <string name="lbl_timeout">Leuchtdauer: %1$s</string>
+    <string name="set_timeout_sum">Wie lange ein Licht nach der letzten Benachrichtigung leuchtet, von 1 Minute bis 3 Stunden. Der Regler rastet bei festen Stufen ein, ein sinnvoller Wert ist also immer schnell gewählt. Ist die Zeit um, wird der Bildschirm ganz schwarz, bis die nächste Benachrichtigung kommt. Eine längere Zeit braucht mehr Akku.</string>
+    <string name="dur_min">%1$d min</string>
+    <string name="dur_h">%1$d h</string>
+    <string name="dur_h_min">%1$d h %2$d min</string>
+    <string name="lbl_visibility">Always-on-Sichtbarkeit: %1$d%%</string>
+    <string name="set_awake_panel">Display für den dunklen Bildschirm wach halten</string>
+    <string name="set_awake_panel_sum">Standardmäßig aus, und das ist meist am besten: Das Display döst dann, was mit Abstand am sparsamsten ist, und die Ein/Aus-Taste funktioniert immer ungestört. An: Solange ein Licht zu sehen ist, bittet der dunkle Bildschirm das Display, wach zu bleiben, statt zu dösen. Ein waches Display nutzt die normale Helligkeit — die Einstellung des Telefons, samt Helligkeitsregler. Das braucht mehr Akku: Ein dösendes Display aktualisiert sich selbst und lässt das Telefon schlafen, ein waches hält die Bildausgabe in Betrieb. Die Leuchtdauer beendet es weiterhin, die Ein/Aus-Taste schaltet das Display weiterhin aus, und ohne Benachrichtigung wird nichts geweckt. Manche Telefone weigern sich, hier wach zu bleiben; die App merkt das, gibt sofort nach und lässt das Display eine Weile dösen, statt dagegen anzukämpfen. Auch nach einem Druck auf die Ein/Aus-Taste döst es kurz weiter, die Taste gewinnt also immer. Aus: Das Display döst, was viel sparsamer ist, aber das Telefon gibt dann seine eigene feste Always-on-Helligkeit vor. Bei LCD-Displays ist Aus meist die bessere Wahl.</string>
+    <string name="set_visibility_sum" formatted="false">Wie gut die Elemente auf dem Always-on-Bildschirm zu sehen sind: Licht, App-Symbole und Uhr. Solange das Display döst, legt das Telefon die Helligkeit selbst fest, und Apps können sie nicht zuverlässig ändern — deshalb werden hier die Elemente selbst abgeschwächt statt des Bildschirms. 100% zeichnet sie normal, in der Helligkeit des Always-on-Bildschirms; kleinere Werte machen sie blasser; 0% blendet sie ganz aus. Der schwarze Hintergrund bleibt immer, die Uhr des Systems bleibt also verdeckt. Das wirkt auf jedem Telefon gleich, verändert nie den Helligkeitsregler oder die adaptive Helligkeit, und kleinere Werte schonen das Display vor dem Einbrennen.</string>
+    <string name="lbl_stroke">Lichtdicke: %1$d dp</string>
+    <string name="lbl_speed">Animationszyklus: %1$d ms</string>
+    <string name="lbl_cutout_x">Ringversatz X: %1$d px</string>
+    <string name="lbl_cutout_y">Ringversatz Y: %1$d px</string>
+    <string name="lbl_cutout_scale">Ringgröße: %1$d%%</string>
+
+
+    <string name="status_line">Zugriff: %1$s · Bedienungshilfe: %2$s · Akku-Ausnahme: %3$s</string>
+    <string name="on">AN</string>
+    <string name="off">aus</string>
+
+    <string name="dlg_select_apps">Licht für diese Apps zeigen</string>
+    <string name="dlg_app_color">Lichtfarbe für %1$s</string>
+    <string name="color_auto">Automatisch / Standard</string>
+    <string name="cutout_detected">Kameraposition gespeichert</string>
+    <string name="cutout_none">Keine Kameraöffnung gemeldet — Ersatzposition wird benutzt</string>
+
+    <string-array name="style_entries">
+        <item>Kameraring</item>
+        <item>Bildschirmrand</item>
+        <item>LED-Punkt</item>
+        <item>App-Symbole (kein Licht)</item>
+    </string-array>
+    <string-array name="icon_source_entries">
+        <item>App-Symbol (Startbildschirm)</item>
+        <item>Benachrichtigungssymbol (Statusl.)</item>
+    </string-array>
+    <string-array name="icon_tint_entries">
+        <item>Originalfarben</item>
+        <item>Weiß</item>
+        <item>Schwarz</item>
+    </string-array>
+    <string-array name="icon_count_source_entries">
+        <item>Benachrichtigungen dieser App</item>
+        <item>Eigener Zähler der App</item>
+    </string-array>
+    <string-array name="icon_y_anchor_entries">
+        <item>Unter der Kamera</item>
+        <item>Oberer Bildschirmrand</item>
+        <item>Unterer Bildschirmrand</item>
+    </string-array>
+    <string-array name="clock_mode_entries">
+        <item>Nichts (schwarz lassen)</item>
+        <item>Uhrzeit</item>
+        <item>Uhrzeit + Datum</item>
+        <item>Datum</item>
+    </string-array>
+    <string name="font_normal">Normal</string>
+    <string name="font_light">Leicht</string>
+    <string name="font_medium">Mittel</string>
+    <string name="font_condensed">Schmal</string>
+    <string name="font_serif">Mit Serifen</string>
+    <string name="font_monospace">Feste Breite</string>
+    <string-array name="clock_align_entries">
+        <item>Links</item>
+        <item>Mitte</item>
+        <item>Rechts</item>
+    </string-array>
+    <string-array name="anim_entries">
+        <item>Pulsieren</item>
+        <item>Drehen</item>
+        <item>Blitzen</item>
+        <item>Dauerlicht</item>
+    </string-array>
+    <string-array name="filter_entries">
+        <item>Alle Apps</item>
+        <item>Nur ausgewählte Apps</item>
+    </string-array>
+
+    <string name="picker_title">Licht für diese Apps zeigen</string>
+    <string name="picker_search_hint">Apps suchen…</string>
+    <string name="picker_selected_count">%1$d von %2$d ausgewählt</string>
+    <string name="picker_all">Alle auswählen</string>
+    <string name="picker_none">Leeren</string>
+    <string name="picker_empty">Keine App passt zur Suche</string>
+    <string name="picker_hint">Halte eine App gedrückt, um ihre Lichtfarbe zu wählen.</string>
+    <string name="picker_persistent_title">Diese Apps immer erlauben</string>
+    <string name="picker_persistent_hint">Diese Apps leuchten auch bei dauerhaften Benachrichtigungen. Gedrückt halten, um eine Farbe zu wählen.</string>
+    <string name="picker_filter">Zeigen:</string>
+    <string name="picker_empty_none">Noch nichts ausgewählt</string>
+    <string name="picker_empty_all">Hier sind schon alle Apps ausgewählt</string>
+    <string-array name="picker_filter_entries">
+        <item>Alle Apps</item>
+        <item>Nur ausgewählte</item>
+        <item>Nicht ausgewählte</item>
+    </string-array>
+    <string name="picker_loading">Apps werden geladen…</string>
+    <string name="btn_back">Zurück</string>
+    <string name="app_icon_desc">App-Symbol</string>
+    <string name="log_show">Debug-Protokoll anzeigen</string>
+    <string name="log_hide">Debug-Protokoll ausblenden</string>
+    <string name="color_cyan">Cyan</string>
+    <string name="color_green">Grün</string>
+    <string name="color_red">Rot</string>
+    <string name="color_amber">Bernstein</string>
+    <string name="color_purple">Lila</string>
+    <string name="color_blue">Blau</string>
+    <string name="color_white">Weiß</string>
+    <string name="custom_color_set">Eigene Farbe</string>
+</resources>
