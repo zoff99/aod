@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">AoD</string>
     <string name="yes">tak</string>
     <string name="no">nie</string>
     <string name="overlay_service_description">Wyświetla diodę powiadomień nad ekranem blokady. Zawartość ekranu, tytuły powiadomień oraz treść wiadomości nigdy nie są odczytywane.</string>
@@ -46,7 +45,6 @@
     <string name="set_threema_colors_sum">Threema nadaje wszystkim swoim czatom ten sam kolor. Włącz tę opcję, aby wybrać poniżej kolor dla każdego czatu. AoD nigdy nie odczytuje nazw ani wiadomości, dlatego czat jest oznaczony stałym numerem. Aby rozpoznać czat, spójrz na godzinę jego ostatniej wiadomości. W przypadku ikon wybierz \u201cIkona powiadomienia\u201d oraz \u201cOryginalne kolory\u201d w sekcji Ikony aplikacji.</string>
     <string name="threema_chats">Ostatnie 20 czatów, dotknij, aby wybrać kolor</string>
     <string name="threema_chats_empty">Brak czatów. Pojawią się tutaj przy następnej wiadomości.</string>
-    <string name="threema_chat_line">%1$s\n%2$s</string>
     <string name="threema_chat_old">Spoza ostatnich 20 czatów</string>
     <string name="threema_chat_dialog">Kolor dla czatu %1$s</string>
     <string name="sec_backup">Kopia zapasowa i przywracanie</string>
@@ -101,7 +99,6 @@
     <string name="set_icon_tint_sum">Oryginalne kolory zachowują wygląd ikony aplikacji bez zmian, a symbol powiadomienia wypełniają własnym kolorem tej aplikacji. Biały zmienia każdą ikonę w jasny, monochromatyczny znak, co wygląda najspokojniej na czarnym ekranie. Czarny to wersja odwrócona i jest zawsze rysowana na jasnej plakietce, aby pozostała widoczna.</string>
     <string name="lbl_icon_size">Rozmiar ikon: %1$d dp</string>
     <string name="set_icon_size_sum">Wielkość rysowanych ikon aplikacji, od 5 dp (malutkie i dyskretne) do 96 dp (dobrze widoczne z drugiego końca pokoju). Suwak przyciąga do stałego zestawu rozsądnych rozmiarów; wartość domyślna to 40 dp.</string>
-    <string name="size_dp">%1$d dp</string>
     <string name="set_icon_plate">Plakietka tła pod ikonami</string>
     <string name="set_icon_plate_sum">Rysuje zaokrągloną plakietkę pod każdą ikoną, co pomaga wyróżnić ikony z przezroczystym lub szczegółowym tłem. Czarne ikony zawsze otrzymują jasną plakietkę, niezależnie od ustawienia tego przełącznika.</string>
     <string name="set_icon_shift">Powoli przesuwaj ikony (ochrona przed wypaleniem)</string>
@@ -254,19 +251,12 @@
         <item>Godzina + data</item>
         <item>Data</item>
     </string-array>
-    <string-array name="clock_font_entries">
-        <item>Normalna</item>
-        <item>Cienka</item>
-        <item>Średnia</item>
-        <item>Condensed</item>
-        <item>Serif</item>
-        <item>Monospace</item>
-        <item>Ubuntu Sans Mono</item>
-        <item>Roboto Flex</item>
-        <item>Press Start 2P</item>
-        <item>Baloo 2</item>
-        <item>Courgette</item>
-    </string-array>
+    <string name="font_normal">Normalna</string>
+    <string name="font_light">Cienka</string>
+    <string name="font_medium">Średnia</string>
+    <string name="font_condensed">Wąska</string>
+    <string name="font_serif">Szeryfowa</string>
+    <string name="font_monospace">Stała szerokość</string>
     <string-array name="clock_align_entries">
         <item>Do lewej</item>
         <item>Wyśrodkowana</item>

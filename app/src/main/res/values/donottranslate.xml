@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Everything here is the same in every language. Do not copy these entries
+     into a values-xx folder. All texts to translate are in strings.xml. -->
+<resources>
+    <string name="app_name" translatable="false">AoD</string>
+    <string name="threema_chat_line" translatable="false">%1$s\n%2$s</string>
+    <string name="size_dp" translatable="false">%1$d dp</string>
+
+    <!-- the first entries are in strings.xml, the others are names of fonts -->
+    <string-array name="clock_font_entries" translatable="false">
+        <item>@string/font_normal</item>
+        <item>@string/font_light</item>
+        <item>@string/font_medium</item>
+        <item>@string/font_condensed</item>
+        <item>@string/font_serif</item>
+        <item>@string/font_monospace</item>
+        <item>Ubuntu Sans Mono</item>
+        <item>Roboto Flex</item>
+        <item>Press Start 2P</item>
+        <item>Baloo 2</item>
+        <item>Courgette</item>
+    </string-array>
+</resources>

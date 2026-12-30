@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">AoD</string>
     <string name="yes">yes</string>
     <string name="no">no</string>
     <string name="overlay_service_description">Draws the notification light above the lock screen. No screen content is read, and notification titles and message text are never read.</string>
@@ -44,7 +43,6 @@
     <string name="set_threema_colors_sum">Threema gives all its chats the same color. Turn this on to pick a color for each chat below. AoD never reads names or messages, so a chat is shown as a number, which stays the same. To find a chat, look at the time of its last message. For icons, use \u201cNotification icon\u201d with \u201cOriginal colors\u201d in the App icons section.</string>
     <string name="threema_chats">Last 20 chats, tap to pick a color</string>
     <string name="threema_chats_empty">No chat yet. It appears here with its next message.</string>
-    <string name="threema_chat_line">%1$s\n%2$s</string>
     <string name="threema_chat_old">Not one of the last 20 chats</string>
     <string name="threema_chat_dialog">Color for chat %1$s</string>
     <string name="sec_backup">Backup and restore</string>
@@ -99,7 +97,6 @@
     <string name="set_icon_tint_sum">Original colors keeps an app icon as it is, and fills a notification symbol with that app\u2019s own color. White turns each icon into a light monochrome glyph, which is the calmest look on a black screen. Black is the inverted form and is always drawn on a light plate so it stays visible.</string>
     <string name="lbl_icon_size">Icon size: %1$d dp</string>
     <string name="set_icon_size_sum">How large each app icon is drawn, from 5 dp (tiny and unobtrusive) to 96 dp (easy to see from across the room). The slider snaps to a fixed set of sensible sizes; 40 dp is the default.</string>
-    <string name="size_dp">%1$d dp</string>
     <string name="set_icon_plate">Background plate behind icons</string>
     <string name="set_icon_plate_sum">Draws a rounded plate behind every icon, which helps icons with transparent or busy artwork stand out. Black icons always get a light plate, whatever this switch says.</string>
     <string name="set_icon_shift">Move icons slowly (burn-in protection)</string>
@@ -252,19 +249,12 @@
         <item>Time + date</item>
         <item>Date</item>
     </string-array>
-    <string-array name="clock_font_entries">
-        <item>Normal</item>
-        <item>Light</item>
-        <item>Medium</item>
-        <item>Condensed</item>
-        <item>Serif</item>
-        <item>Monospace</item>
-        <item>Ubuntu Sans Mono</item>
-        <item>Roboto Flex</item>
-        <item>Press Start 2P</item>
-        <item>Baloo 2</item>
-        <item>Courgette</item>
-    </string-array>
+    <string name="font_normal">Normal</string>
+    <string name="font_light">Light</string>
+    <string name="font_medium">Medium</string>
+    <string name="font_condensed">Condensed</string>
+    <string name="font_serif">Serif</string>
+    <string name="font_monospace">Monospace</string>
     <string-array name="clock_align_entries">
         <item>Left</item>
         <item>Center</item>
