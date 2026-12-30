@@ -50,7 +50,7 @@
     <string name="sec_backup">Kopia zapasowa i przywracanie</string>
     <string name="sec_backup_sum">Zapisz wszystkie ustawienia do zwykłego pliku tekstowego, który możesz podejrzeć i edytować, a następnie przywrócić później lub na innym telefonie.</string>
     <string name="btn_export_settings">Eksportuj ustawienia\u2026</string>
-    <string name="set_export_sum">Zapisuje plik aod-settings.json w wybranym jednorazowo folderze. Zwykły tekst JSON w kodowaniu UTF-8: czytelny w każdym edytorze, a cudzysłowy, ukośniki wsteczne i inne znaki specjalne pozostają niezmienione. Zapisywane jest każde ustawienie, również te niezmieniane, dzięki czemu plik stanowi pełną migawkę, a nie częściową listę. Zawiera Twoje ustawienia, obie listy aplikacji oraz indywidualne kolory aplikacji -- nigdy treść powiadomień, ponieważ aplikacja jej nie posiada. Ponowny eksport nadpisuje ten plik; przytrzymaj przycisk, aby wybrać inny folder. Kalibracja aparatu została wykonana na tym telefonie, więc na innym urządzeniu uruchom ponownie funkcję Wykryj wycięcie aparatu. Ramka krawędzi ekranu również została dopasowana do tego telefonu: dostosuj ją lub zresetuj w tamtej sekcji.</string>
+    <string name="set_export_sum">Zapisuje plik aod-settings.json w wybranym jednorazowo folderze. Zwykły tekst JSON w kodowaniu UTF-8: czytelny w każdym edytorze, a cudzysłowy, ukośniki wsteczne i inne znaki specjalne pozostają niezmienione. Zapisywane jest każde ustawienie, również te niezmieniane, dzięki czemu plik stanowi pełną migawkę, a nie częściową listę. Zawiera Twoje ustawienia, obie listy aplikacji oraz indywidualne kolory aplikacji -- nigdy treść powiadomień, ponieważ aplikacja jej nie posiada. Ponowny eksport nadpisuje ten plik; przytrzymaj przycisk, aby wybrać inny folder. Kalibracja aparatu została wykonana na tym telefonie, więc na innym urządzeniu uruchom ponownie funkcję Wykryj wycięcie aparatu. Ramka krawędzi ekranu również została dopasowana do tego telefonu: na innym telefonie dostosuj ją lub zresetuj.</string>
     <string name="btn_import_settings">Importuj ustawienia\u2026</string>
     <string name="set_import_sum">Odczytuje wybrany plik ustawień i po potwierdzeniu zastępuje zawarte w nim opcje. Każda wartość jest sprawdzana pod kątem zgodności z zakresem suwaków. Ustawienia, których ta wersja już nie posiada, są ignorowane, a reszta jest normalnie importowana, więc plik z nowszej wersji również zadziała. Opcje niewymienione w pliku zachowują obecne wartości. Ekran odświeża się natychmiast, a dioda zaczyna działać według nowych ustawień.</string>
     <string name="export_ok">Wyeksportowano ustawienia</string>
@@ -85,7 +85,7 @@
     <string name="set_double_tap">Dwukrotne dotknięcie, aby wybudzić</string>
     <string name="set_double_tap_sum">Dwa szybkie dotknięcia w dowolnym miejscu wybudzają telefon. Działa to na zastępczym ciemnym ekranie poniżej, ponieważ tylko on może odbierać dotyk.</string>
     <string name="set_clear_unlock">Odrzuć powiadomienia po odblokowaniu</string>
-    <string name="set_relight_relock">Zaświeć ponownie po ponownym zablokowaniu</string>
+    <string name="set_relight_relock">Zaświeć po ponownym zablokowaniu</string>
     <string name="set_canvas_fallback">Zastępczy ciemny ekran (telefony bez AOD)</string>
     <string name="set_canvas_fallback_sum">Pozostaw tę opcję WYŁĄCZONĄ, jeśli Twój telefon ma własny ekran Always-on. Jest ona przeznaczona wyłącznie dla telefonów, które nic nie wyświetlają przy wyłączonym ekranie: otwiera bardzo ciemny, czarny ekran, na którym może wyświetlać się dioda. Ekran ten utrzymuje panel wybudzony, podobnie jak opcja \u201cUtrzymuj panel wybudzony dla ciemnego ekranu\u201d poniżej \u2014 użyj tamtego przełącznika, jeśli potrzebujesz tego ze względu na jasność. Przycisk zasilania nadal wyłącza wyświetlacz. Gdy obie opcje są wyłączone, dioda i czarne tło są rysowane bez wybudzania panelu.</string>
     <string name="set_relight_relock_sum">Odblokowanie telefonu ukrywa diodę. Gdy ta opcja jest włączona, wyłączenie wyświetlacza lub ponowne zablokowanie telefonu przywraca diodę dla każdego nieodrzuconego powiadomienia. Odrzucone powiadomienia nigdy nie zaświecą ponownie.</string>
@@ -98,8 +98,8 @@
     <string name="set_eco_sum">Mniej odświeżeń na sekundę podczas ruchu diody. Animacja wydaje się nieco mniej płynna, a telefon wykonuje wyraźnie mniej pracy. Brak wpływu na statyczne ikony aplikacji.</string>
     <string name="set_interval">Tryb interwałowy (cykliczne włączanie/wyłączanie)</string>
     <string name="set_interval_sum">Powoli włącza i wyłącza całą diodę zamiast utrzymywać ją stale włączoną: dwie poniższe wartości określają, przez ile sekund świeci, a przez ile jest zgaszona. Oszczędza baterię na ekranach, które nie potrafią same przyciemniać pikseli. Czas świecenia ustawiony powyżej nadal kończy działanie diody.</string>
-    <string name="set_interval_on">Włączona (s)</string>
-    <string name="set_interval_off">Wyłączona (s)</string>
+    <string name="set_interval_on">Wł. (s)</string>
+    <string name="set_interval_off">Wył. (s)</string>
 
     <string name="sec_icons">Ikony aplikacji</string>
     <string name="sec_icons_sum">Używane, gdy powyższy styl jest ustawiony na \u201cIkony aplikacji\u201d. Na czarnym ekranie zamiast pierścienia, krawędzi czy kropki wyświetlane są ikony aplikacji, z których nadeszły powiadomienia. Są całkowicie nieruchome: nic nie pulsuje, nie błyska ani nie miga, a ekran jest odświeżany tylko wtedy, gdy ikony się przesuwają. Gdy brak powiadomień, ekran pozostaje całkowicie czarny. Ikony należą do ciemnego ekranu Always-on; gdy telefon jest wybudzony na ekranie blokady, jego systemowy zegar pozostaje nienaruszony.</string>
@@ -133,7 +133,7 @@
     <string name="lbl_icon_gap">Odstęp między ikonami: %1$d dp</string>
     <string name="lbl_icon_row_gap">Odstęp między rzędami: %1$d dp</string>
     <string name="set_icon_gaps_sum">Pusta przestrzeń między sąsiednimi ikonami. Większe odstępy ułatwiają rozróżnienie ikon na pierwszy rzut oka; 0 układa je ciasno obok siebie.</string>
-    <string name="lbl_icon_max">Pokaż maksymalnie %1$d ikon</string>
+    <string name="lbl_icon_max">Maks. liczba ikon: %1$d</string>
     <string name="set_icon_max_sum">Od najnowszych. Ikony przekraczające ten limit nie są rysowane, co zapobiega zapełnieniu całego ekranu przy dużej liczbie powiadomień.</string>
     <string name="set_icon_last_row">Wyśrodkuj ostatni, krótszy rząd</string>
     <string name="set_icon_last_row_sum">Gdy ostatni rząd ma mniej ikon niż pozostałe: włączenie wyśrodkowuje ten rząd niezależnie, wyłączenie wyrównuje go do kolumny powyżej. Działa tylko wtedy, gdy włączone jest wyśrodkowanie w poziomie.</string>
@@ -183,7 +183,7 @@
     <string name="set_dnd">Uwzględniaj tryb Nie przeszkadzać</string>
     <string name="set_battery_light">Dioda ładowania / pełnej / słabej baterii</string>
     <string name="set_persistent">Stałe powiadomienia</string>
-    <string name="set_persistent_sum">Trwające powiadomienia, których nie można odrzucić przesunięciem: odtwarzacze, pobieranie, nawigacja -- oraz połączenia telefoniczne. Połączenie jest rozpoznawane, gdy ma odpowiedni tag, gdy przejmuje ekran (jak połączenie przychodzące) lub gdy korzysta z systemowego układu połączeń. Aplikacja Telefon z AOSP oznacza tylko połączenia przychodzące, więc trwające rozmowy są obsługiwane przez poniższą listę aplikacji, która zawiera już Twój dialer. Ta lista jest używana przez opcję \u201cPołączenia + wybrane aplikacje\u201d. Powyższy filtr aplikacji nadal obowiązuje: wykluczona tam aplikacja nigdy nie uruchomi diody.</string>
+    <string name="set_persistent_sum">Trwające powiadomienia, których nie można odrzucić przesunięciem: odtwarzacze, pobieranie, nawigacja -- oraz połączenia telefoniczne. Połączenie jest rozpoznawane, gdy ma odpowiedni tag, gdy przejmuje ekran (jak połączenie przychodzące) lub gdy korzysta z systemowego układu połączeń. Aplikacja Telefon z AOSP oznacza tylko połączenia przychodzące, więc trwające rozmowy są obsługiwane przez poniższą listę aplikacji, która zawiera już Twoją aplikację Telefon. Ta lista jest używana przez opcję \u201cPołączenia + wybrane aplikacje\u201d. Powyższy filtr aplikacji nadal obowiązuje: wykluczona tam aplikacja nigdy nie uruchomi diody.</string>
     <string-array name="persistent_mode_entries">
         <item>Ignoruj wszystkie</item>
         <item>Tylko połączenia</item>
@@ -191,7 +191,7 @@
         <item>Wszystkie</item>
     </string-array>
     <string name="set_takeover_limit">Ukryj tylko na chwilę dla powiadomień, które można odrzucić</string>
-    <string name="set_takeover_limit_sum">AoD ukrywa się podczas połączeń przychodzących i alarmów. Niektóre aplikacje oznaczają w ten sam sposób zwykłe wiadomości, przez co AoD pozostaje ukryty, dopóki nie odrzucisz takiej wiadomości. Włącz tę opcję, aby w takim przypadku ukrywać diodę maksymalnie na minutę. Prawdziwych połączeń i alarmów zazwyczaj nie można odrzucić przesunięciem, więc ta opcja na nie nie wpływa.</string>
+    <string name="set_takeover_limit_sum">AoD ukrywa się podczas połączeń przychodzących i alarmów. Niektóre aplikacje oznaczają w ten sam sposób zwykłe wiadomości, przez co AoD pozostaje ukryty, dopóki nie odrzucisz takiej wiadomości. Włącz tę opcję, aby w takim przypadku AoD ukrywał się najwyżej na minutę. Powiadomień o prawdziwych połączeniach i alarmach zazwyczaj nie można usunąć przesunięciem, więc ta opcja na nie nie wpływa.</string>
     <string name="btn_persistent_apps">Wybierz zawsze dozwolone aplikacje\u2026</string>
     <string name="set_filter">Aplikacje</string>
 
@@ -223,7 +223,7 @@
     <string name="lbl_cutout_scale">Rozmiar pierścienia: %1$d%%</string>
 
 
-    <string name="status_line">nasłuch: %1$s \u00B7 ułatwienia dostępu: %2$s \u00B7 wykluczenie baterii: %3$s</string>
+    <string name="status_line">nasłuch: %1$s \u00B7 ułatwienia dostępu: %2$s \u00B7 bez optymalizacji baterii: %3$s</string>
     <string name="on">WŁ.</string>
     <string name="off">wył.</string>
 
