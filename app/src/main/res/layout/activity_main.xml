@@ -85,34 +85,31 @@
                     android:typeface="monospace"
                     android:paddingBottom="10dp" />
 
+                <!-- below each other: side by side the words do not fit in
+                     most languages, or with a large font -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="vertical">
 
                     <Button
                         android:id="@+id/btn_notif_access"
                         style="@style/BtnSecondary"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_marginEnd="6dp"
+                        android:layout_width="match_parent"
                         android:text="@string/btn_notif_access" />
 
                     <Button
                         android:id="@+id/btn_accessibility"
                         style="@style/BtnSecondary"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_marginStart="3dp"
-                        android:layout_marginEnd="3dp"
+                        android:layout_width="match_parent"
+                        android:layout_marginTop="8dp"
                         android:text="@string/btn_accessibility" />
 
                     <Button
                         android:id="@+id/btn_battery"
                         style="@style/BtnSecondary"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_marginStart="6dp"
+                        android:layout_width="match_parent"
+                        android:layout_marginTop="8dp"
                         android:text="@string/btn_battery" />
                 </LinearLayout>
 
@@ -897,6 +894,7 @@
                 </LinearLayout>
                 <LinearLayout style="@style/SettingRow" android:tag="row|test hide try light">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:baselineAligned="false"
                         android:orientation="horizontal" android:layout_marginTop="10dp">
                         <Button android:id="@+id/btn_test" style="@style/BtnPrimary"
                             android:layout_width="0dp" android:layout_weight="1"
