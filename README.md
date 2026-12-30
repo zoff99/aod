@@ -150,6 +150,8 @@ a part of the ring would never get a rest.
   1 h, 1.5 h, 2 h, 3 h -- twelve stops, each one a tick mark, no odd
   second counts; visibility percentage and thickness stay free sliders
 - Settings in thirteen foldable sections with a small search line on top
+- Languages: English, German, Spanish, French, Polish, Portuguese (Brazil),
+  Russian and Simplified Chinese; the app follows the phone, or you pick one
 - Settings backup: export and import as readable JSON (SAF folder/file
   picker, no storage permission)
 - Test button, live debug log, boot persistence
@@ -234,6 +236,16 @@ chat ([NotificationIDs.kt](https://github.com/threema-ch/threema-android)).
 The settings screen lists the last 20 chats by that number, with the time of
 the last message, and you pick a color for each. A chat color wins over the
 color of the app. While the switch is off, no chat numbers are stored.
+
+## Translations
+
+- `res/values/strings.xml` has all texts to translate, and nothing else. Texts
+  that are the same in every language are in `donottranslate.xml`
+- For a new language copy it to `res/values-xx/strings.xml`, and add the
+  language to `donottranslate.xml` and `xml/locales_config.xml`
+- Texts may be missing, they are then shown in English
+- `TranslationsTest` checks the placeholders, the maximum length of buttons
+  and labels, and the list of languages
 
 ## Settings backup
 

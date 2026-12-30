@@ -6,6 +6,32 @@
     <string name="threema_chat_line" translatable="false">%1$s\n%2$s</string>
     <string name="size_dp" translatable="false">%1$d dp</string>
 
+    <!-- The languages of the app, each in its own language. The two lists
+         belong together. For a new language add it here and in
+         xml/locales_config.xml. -->
+    <string-array name="language_tags" translatable="false">
+        <item></item>
+        <item>en</item>
+        <item>de</item>
+        <item>es</item>
+        <item>fr</item>
+        <item>pl</item>
+        <item>pt-BR</item>
+        <item>ru</item>
+        <item>zh-CN</item>
+    </string-array>
+    <string-array name="language_names" translatable="false">
+        <item>@string/language_system</item>
+        <item>English</item>
+        <item>Deutsch</item>
+        <item>Espa\u00F1ol</item>
+        <item>Fran\u00E7ais</item>
+        <item>Polski</item>
+        <item>Portugu\u00EAs (Brasil)</item>
+        <item>\u0420\u0443\u0441\u0441\u043A\u0438\u0439</item>
+        <item>\u7B80\u4F53\u4E2D\u6587</item>
+    </string-array>
+
     <!-- the first entries are in strings.xml, the others are names of fonts -->
     <string-array name="clock_font_entries" translatable="false">
         <item>@string/font_normal</item>

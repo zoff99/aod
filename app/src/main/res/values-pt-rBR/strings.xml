@@ -75,6 +75,9 @@
     <string name="sec_advanced">Avançado e testes</string>
     <string name="sec_advanced_sum">Para telefones sem tela sempre ativa, além da luz de teste e do registro de depuração.</string>
 
+    <string name="set_language">Idioma</string>
+    <string name="language_system">Igual ao telefone</string>
+    <string name="set_language_sum">O idioma deste app. A escolha fica neste telefone: não é exportada nem importada.</string>
     <string name="set_enabled">Ativado (chave principal)</string>
     <string name="set_aod_light">Luz com a tela apagada / AOD</string>
     <string name="set_aod_light_sum">A luz principal: brilha enquanto a tela está apagada ou no modo sempre ativo do telefone, pela duração definida abaixo. Notificações que chegam enquanto você usa o telefone são guardadas e mostradas na próxima vez que a tela apagar.</string>

@@ -75,6 +75,9 @@
     <string name="sec_advanced">Zaawansowane i testowanie</string>
     <string name="sec_advanced_sum">Dla telefonów bez ekranu Always-on, a także test diody oraz dziennik debugowania.</string>
 
+    <string name="set_language">Język</string>
+    <string name="language_system">Taki jak w telefonie</string>
+    <string name="set_language_sum">Język tej aplikacji. Wybór pozostaje na tym telefonie: nie jest eksportowany ani importowany.</string>
     <string name="set_enabled">Włączone (główny przełącznik)</string>
     <string name="set_aod_light">Dioda przy wyłączonym ekranie / AOD</string>
     <string name="set_aod_light_sum">Główna dioda Always-on: świeci, gdy wyświetlacz jest wyłączony lub w systemowym trybie Always-on, przez czas ustawiony poniżej. Powiadomienia, które nadejdą podczas korzystania z telefonu, są zapisywane i wyświetlane przy następnym wygaszeniu ekranu.</string>

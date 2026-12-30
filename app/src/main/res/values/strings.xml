@@ -74,6 +74,9 @@
     <string name="sec_advanced">Advanced and testing</string>
     <string name="sec_advanced_sum">For phones without an always-on panel, plus the test light and the debug log.</string>
 
+    <string name="set_language">Language</string>
+    <string name="language_system">Same as phone</string>
+    <string name="set_language_sum">The language of this app. The choice stays on this phone: it is not part of an export or import.</string>
     <string name="set_enabled">Enabled (master)</string>
     <string name="set_aod_light">Light when screen off / AOD</string>
     <string name="set_aod_light_sum">The main always-on light: it glows while the display is off or in the phone\u2019s own always-on mode, for the light duration set below. Notifications that arrive while you use the phone are saved and shown the next time the screen goes off.</string>

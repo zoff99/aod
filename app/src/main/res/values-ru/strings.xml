@@ -76,6 +76,9 @@
     <string name="sec_advanced">Дополнительно и проверка</string>
     <string name="sec_advanced_sum">Для телефонов без Always-on экрана, а также проверка индикатора и журнал отладки.</string>
 
+    <string name="set_language">Язык</string>
+    <string name="language_system">Как в телефоне</string>
+    <string name="set_language_sum">Язык этого приложения. Выбор остаётся на этом телефоне: он не экспортируется и не импортируется.</string>
     <string name="set_enabled">Включено (главный переключатель)</string>
     <string name="set_aod_light">Индикатор при выключенном экране / AOD</string>
     <string name="set_aod_light_sum">Основной индикатор: горит, пока экран выключен или работает Always-on режим телефона, в течение времени, заданного ниже. Уведомления, пришедшие во время работы с телефоном, запоминаются и показываются, когда экран погаснет.</string>

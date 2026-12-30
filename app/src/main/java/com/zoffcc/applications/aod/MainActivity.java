@@ -114,6 +114,7 @@ public class MainActivity extends AppCompatActivity implements CustomListAdapter
 
         bindSwitches();
         bindThreemaColors();
+        bindLanguage();
         bindVisibilityRow();
         bindSpinners();
         bindPersistentRow();
@@ -1138,6 +1139,26 @@ public class MainActivity extends AppCompatActivity implements CustomListAdapter
             catch (Exception e)
             {
                 Toast.makeText(this, R.string.cutout_none, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    // ---- language --------------------------------------------------------------
+
+    private void bindLanguage()
+    {
+        Spinner sp = findViewById(R.id.sp_language);
+        ArrayAdapter<CharSequence> names = ArrayAdapter.createFromResource(this,
+                R.array.language_names, R.layout.item_spinner);
+        names.setDropDownViewResource(R.layout.item_spinner_dropdown);
+        sp.setAdapter(names);
+        sp.setSelection(AppLanguage.selected(this));
+        sp.setOnItemSelectedListener(new SimpleItemSelected()
+        {
+            @Override
+            public void onItemSelected(int position)
+            {
+                AppLanguage.select(MainActivity.this, position);
             }
         });
     }

@@ -179,6 +179,13 @@
                         android:secondaryProgressTint="@color/hc_border" />
                     <TextView style="@style/SettingSummary" android:text="@string/set_icon_offset_y_sum" />
                 </LinearLayout>
+                <LinearLayout style="@style/SettingRow" android:tag="row|language translation">
+                    <TextView style="@style/SliderLabel" android:text="@string/set_language"
+                        android:labelFor="@+id/sp_language" />
+                    <Spinner android:id="@+id/sp_language" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:minHeight="52dp" />
+                    <TextView style="@style/SettingSummary" android:text="@string/set_language_sum" />
+                </LinearLayout>
             </LinearLayout>
 
             <!-- section: look -->

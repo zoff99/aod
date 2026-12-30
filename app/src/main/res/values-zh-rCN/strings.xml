@@ -73,6 +73,9 @@
     <string name="sec_advanced">高级与测试</string>
     <string name="sec_advanced_sum">适用于没有息屏显示的手机，另有测试灯光和调试日志。</string>
 
+    <string name="set_language">语言</string>
+    <string name="language_system">与手机相同</string>
+    <string name="set_language_sum">本应用的语言。此选择只保留在这部手机上：不会导出或导入。</string>
     <string name="set_enabled">启用（总开关）</string>
     <string name="set_aod_light">屏幕关闭 / 息屏时亮灯</string>
     <string name="set_aod_light_sum">主要的息屏灯光：在屏幕关闭或手机处于自带息屏显示时亮起，持续下方设定的时长。使用手机时收到的通知会先保存，下次屏幕关闭时显示。</string>

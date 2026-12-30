@@ -90,6 +90,48 @@ public class TranslationsTest
         assertEquals("", String.join("\n", problems));
     }
 
+    @Test
+    public void everyLanguageCanBeChosen() throws Exception
+    {
+        Map<String, List<String>> fixed = read(new File(RES, "values/donottranslate.xml"));
+        List<String> tags = fixed.get("string-array language_tags");
+        assertEquals(tags.size(), fixed.get("string-array language_names").size());
+        assertEquals("the first entry is the language of the phone", "", tags.get(0));
+
+        List<String> expected = new ArrayList<>();
+        expected.add("");
+        expected.add("en");
+        for (File file : translations())
+        {
+            // folder "values-pt-rBR" is the language "pt-BR"
+            String folder = file.getParentFile().getName();
+            expected.add(folder.substring("values-".length()).replace("-r", "-"));
+        }
+        List<String> sorted = new ArrayList<>(tags);
+        sorted.sort(null);
+        expected.sort(null);
+        assertEquals(expected, sorted);
+
+        List<String> system = new ArrayList<>();
+        system.add("");
+        NodeList locales = DocumentBuilderFactory.newInstance().newDocumentBuilder()
+                .parse(new File(RES, "xml/locales_config.xml")).getElementsByTagName("locale");
+        for (int i = 0; i < locales.getLength(); i++)
+        {
+            system.add(((Element) locales.item(i)).getAttribute("android:name"));
+        }
+        assertEquals(tags, system);
+    }
+
+    @Test
+    public void anUnknownLanguageMeansTheLanguageOfThePhone()
+    {
+        String[] tags = {"", "en", "pt-BR"};
+        assertEquals(0, AppLanguage.indexOf(tags, ""));
+        assertEquals(2, AppLanguage.indexOf(tags, "pt-BR"));
+        assertEquals(0, AppLanguage.indexOf(tags, "xx"));
+    }
+
     /** The largest allowed width, counted in normal letters. */
     private static int maxWidth(String name, List<String> english)
     {

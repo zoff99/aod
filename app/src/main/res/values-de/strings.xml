@@ -74,6 +74,9 @@
     <string name="sec_advanced">Erweitert und Test</string>
     <string name="sec_advanced_sum">Für Telefone ohne Always-on-Display, dazu das Testlicht und das Debug-Protokoll.</string>
 
+    <string name="set_language">Sprache</string>
+    <string name="language_system">Wie Telefon</string>
+    <string name="set_language_sum">Die Sprache dieser App. Die Auswahl bleibt auf diesem Telefon: Sie wird nicht exportiert oder importiert.</string>
     <string name="set_enabled">Aktiviert (Hauptschalter)</string>
     <string name="set_aod_light">Licht bei Bildschirm aus / AOD</string>
     <string name="set_aod_light_sum">Das eigentliche Always-on-Licht: Es leuchtet, solange das Display aus oder im Always-on-Modus des Telefons ist, für die unten eingestellte Leuchtdauer. Benachrichtigungen, die während der Benutzung eintreffen, werden gemerkt und angezeigt, sobald der Bildschirm das nächste Mal ausgeht.</string>

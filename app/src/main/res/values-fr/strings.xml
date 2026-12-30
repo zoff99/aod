@@ -75,6 +75,9 @@
     <string name="sec_advanced">Avancé et test</string>
     <string name="sec_advanced_sum">Pour les téléphones sans écran toujours actif, avec la lumière de test et le journal de débogage.</string>
 
+    <string name="set_language">Langue</string>
+    <string name="language_system">Comme le téléphone</string>
+    <string name="set_language_sum">La langue de cette appli. Le choix reste sur ce téléphone : il n’est ni exporté ni importé.</string>
     <string name="set_enabled">Activé (interrupteur principal)</string>
     <string name="set_aod_light">Lumière écran éteint / AOD</string>
     <string name="set_aod_light_sum">La lumière principale : elle brille quand l’écran est éteint ou dans le mode toujours actif du téléphone, pendant la durée réglée plus bas. Les notifications reçues pendant que tu utilises le téléphone sont gardées et affichées dès que l’écran s’éteint.</string>
