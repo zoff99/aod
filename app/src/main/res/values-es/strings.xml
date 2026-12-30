@@ -1,0 +1,318 @@
+<resources>
+    <string name="yes">Sí</string>
+    <string name="no">No</string>
+    <string name="overlay_service_description">Dibuja la luz de notificación sobre la pantalla de bloqueo. Nunca se lee el contenido de la pantalla, ni los títulos ni el texto de las notificaciones.</string>
+    <string name="notification_listener_service">Acceso a notificaciones</string>
+    <string name="notification_listener_service_explanation">Para mostrar tus notificaciones como una luz, la app necesita acceso a las notificaciones. Solo sabe qué app avisó, cuándo, y el contador que esa app publica — nunca lee títulos ni textos. ¿Activarlo ahora?</string>
+    <string name="accessibility_service">Accesibilidad</string>
+    <string name="accessibility_service_explanation">La luz se dibuja como una capa de accesibilidad, por eso la app necesita que su servicio de accesibilidad esté activado. Así también puede dibujar en la pantalla de bloqueo y en la pantalla siempre activa. No lee ni controla lo que hay en tu pantalla. ¿Activarlo ahora?</string>
+    <string name="battery_exemption">Optimización de batería</string>
+    <string name="battery_exemption_explanation">Para que la luz funcione bien mientras el teléfono duerme, excluye la app de la optimización de batería. Si no, Android puede detenerla en segundo plano y la luz deja de aparecer. ¿Excluirla ahora?</string>
+
+    <string name="btn_notif_access">Notificaciones</string>
+    <string name="btn_accessibility">Accesibilidad</string>
+    <string name="btn_battery">Batería</string>
+    <string name="btn_auto_enable">Activar accesibilidad automáticamente (permiso ADB concedido)</string>
+    <string name="btn_select_apps">Elegir apps…</string>
+    <string name="btn_detect_cutout">Detectar el hueco de la cámara</string>
+    <string name="btn_test">Probar luz</string>
+    <string name="btn_hide">Ocultar</string>
+
+    <!-- Settings screen: compact search field and foldable sections -->
+    <string name="settings_search_hint">Buscar ajustes…</string>
+    <string name="settings_search_clear">Borrar búsqueda</string>
+    <string name="settings_no_match">Ningún ajuste coincide con la búsqueda. Prueba una palabra corta, por ejemplo visibilidad, número o noche.</string>
+    <string name="sec_open_hint">%1$s, cerrado. Toca para abrir.</string>
+    <string name="sec_close_hint">%1$s, abierto. Toca para cerrar.</string>
+    <plurals name="sec_settings_count">
+        <item quantity="one">%1$d ajuste</item>
+        <item quantity="many">%1$d ajustes</item>
+        <item quantity="other">%1$d ajustes</item>
+    </plurals>
+
+    <string name="sec_basics">Básico</string>
+    <string name="sec_basics_sum">El interruptor principal y los momentos en que la luz puede aparecer.</string>
+    <string name="sec_look">Luz y color</string>
+    <string name="sec_look_sum">El aspecto de la luz: su forma, su movimiento, su color y qué parte de la pantalla se cubre de negro.</string>
+    <string name="sec_time">Duración y batería</string>
+    <string name="sec_time_sum">Cuánto dura una luz, y los ajustes que equilibran visibilidad y fluidez con el consumo de batería.</string>
+    <string name="sec_when">Cuándo se enciende</string>
+    <string name="sec_when_sum">Qué apps pueden encender la luz, y a qué horas y en qué situaciones permanece apagada.</string>
+    <string name="sec_quirks">Ajustes especiales de apps</string>
+    <string name="sec_quirks_sum">Ajustes adicionales hechos para una app concreta. Todos están desactivados hasta que los actives.</string>
+    <string name="set_threema_colors">Threema: un color propio para cada chat</string>
+    <string name="set_threema_colors_sum">Threema da el mismo color a todos sus chats. Activa esto para elegir abajo un color para cada chat. AoD nunca lee nombres ni mensajes, por eso cada chat se muestra como un número, que no cambia. Para encontrar un chat, fíjate en la hora de su último mensaje. Para los iconos, usa «Icono de notificación» con «Colores originales» en la sección Iconos de apps.</string>
+    <string name="threema_chats">Últimos 20 chats, toca para elegir un color</string>
+    <string name="threema_chats_empty">Aún no hay chats. Aparecerán aquí con su próximo mensaje.</string>
+    <string name="threema_chat_old">No está entre los últimos 20 chats</string>
+    <string name="threema_chat_dialog">Color del chat %1$s</string>
+    <string name="sec_backup">Copia de seguridad y restauración</string>
+    <string name="sec_backup_sum">Guarda todos los ajustes en un archivo de texto que puedes leer y editar, y recupéralos más tarde o en otro teléfono.</string>
+    <string name="btn_export_settings">Exportar ajustes…</string>
+    <string name="set_export_sum">Escribe aod-settings.json en una carpeta que eliges una vez. Es texto JSON en UTF-8: se lee en cualquier editor, y las comillas, barras invertidas y demás caracteres especiales se conservan. Se escriben todos los ajustes, también los que nunca cambiaste, así que el archivo está completo. Contiene tus ajustes, las dos listas de apps y los colores por app -- nunca el contenido de las notificaciones, porque la app no lo tiene. Exportar de nuevo reemplaza ese archivo; mantén pulsado el botón para elegir otra carpeta. La calibración de la cámara se midió en este teléfono, así que en otro usa de nuevo «Detectar el hueco de la cámara». El marco del borde también se ajustó a este teléfono: en el otro, ajústalo o restablécelo.</string>
+    <string name="btn_import_settings">Importar ajustes…</string>
+    <string name="set_import_sum">Lee un archivo de ajustes que tú eliges y, tras preguntarte, reemplaza los ajustes que contiene. Cada valor se comprueba con el mismo rango de los controles deslizantes. Los ajustes que esta versión ya no tiene se ignoran y el resto se importa igualmente, así que también sirve un archivo de una versión más nueva. Los ajustes que no están en el archivo conservan su valor. La pantalla se actualiza al momento y la luz sigue los nuevos ajustes.</string>
+    <string name="export_ok">Ajustes exportados</string>
+    <string name="export_failed">Error al exportar: %1$s</string>
+    <string name="import_done">%1$d ajustes importados, %2$d omitidos, %3$d ignorados</string>
+    <string name="import_failed">Error al importar: %1$s</string>
+    <string name="import_confirm_title">¿Reemplazar tus ajustes?</string>
+    <string name="import_confirm_text">El archivo reemplaza los ajustes que contiene; los actuales no se conservan. Exporta primero si quieres poder volver atrás.</string>
+    <!-- reasons, shown after "Export failed:" or "Import failed:" -->
+    <string name="err_open_folder_picker">no se pudo abrir el selector de carpetas: %1$s</string>
+    <string name="err_folder_cancelled">no se eligió ninguna carpeta</string>
+    <string name="err_folder_invalid">la carpeta elegida no es válida</string>
+    <string name="err_no_file_created">no se creó ningún archivo</string>
+    <string name="err_open_file_picker">no se pudo abrir el selector de archivos: %1$s</string>
+    <string name="err_file_cancelled">no se eligió ningún archivo</string>
+    <string name="err_file_invalid">el archivo elegido no es válido</string>
+    <string name="err_file_unreadable">no se pudo leer el archivo elegido</string>
+    <string name="err_not_json">no es un archivo de ajustes JSON</string>
+    <string name="err_not_aod_settings">no es un archivo de ajustes de AoD</string>
+    <string name="err_no_version">el archivo no indica la versión de los ajustes</string>
+    <string name="err_no_settings">el archivo no contiene ajustes</string>
+    <string name="import_too_large">Ese archivo es demasiado grande para ser una copia de los ajustes</string>
+    <string name="sec_advanced">Avanzado y pruebas</string>
+    <string name="sec_advanced_sum">Para teléfonos sin pantalla siempre activa, además de la luz de prueba y el registro de depuración.</string>
+
+    <string name="set_enabled">Activado (interruptor principal)</string>
+    <string name="set_aod_light">Luz con pantalla apagada / AOD</string>
+    <string name="set_aod_light_sum">La luz principal: brilla mientras la pantalla está apagada o en el modo siempre activo del teléfono, durante el tiempo indicado abajo. Las notificaciones que llegan mientras usas el teléfono se guardan y se muestran la próxima vez que se apague la pantalla.</string>
+    <string name="set_blackout_full">Cubrir de negro toda la pantalla</string>
+    <string name="set_blackout_full_sum">Activado por defecto: toda la pantalla se cubre de negro, para que no se vea nada de la pantalla siempre activa del teléfono. Desactívalo para cubrir solo los dos tercios superiores y dejar el tercio inferior tal como lo dibuja el teléfono. Los toques siempre pasan, así que el lector de huellas y los accesos directos de abajo siguen funcionando — solo que no los ves. Se aplica a todos los estilos.</string>
+    <string name="set_screen_on_light">Luz en pantalla de bloqueo (encendida)</string>
+    <string name="set_screen_on_light_sum">Mantiene la luz visible cuando activas el teléfono pero sigue bloqueado, por ejemplo tras pulsar una vez el botón de encendido. Activar la pantalla no es desbloquear: la luz sigue hasta que desbloquees el teléfono o termine su duración.</string>
+    <string name="set_double_tap">Doble toque para activar</string>
+    <string name="set_double_tap_sum">Dos toques rápidos en cualquier lugar activan el teléfono. Funciona con el lienzo oscuro alternativo de más abajo, porque solo ese lienzo puede recibir toques.</string>
+    <string name="set_clear_unlock">Descartar notificaciones al desbloquear</string>
+    <string name="set_relight_relock">Encender de nuevo al volver a bloquear</string>
+    <string name="set_canvas_fallback">Lienzo oscuro (teléfonos sin AOD)</string>
+    <string name="set_canvas_fallback_sum">Déjalo DESACTIVADO si tu teléfono tiene su propia pantalla siempre activa. Es solo para teléfonos que no muestran nada con la pantalla apagada: abre una pantalla negra muy tenue sobre la que puede verse la luz. Esa pantalla mantiene el panel despierto, igual que «Mantener el panel despierto para la pantalla oscura» más abajo, que es el ajuste adecuado si lo quieres por el brillo. El botón de encendido sigue apagando la pantalla. Con ambos desactivados, la luz y el fondo negro se dibujan sin despertar nada.</string>
+    <string name="set_relight_relock_sum">Al desbloquear el teléfono la luz se oculta. Con esto activado, al apagar la pantalla o bloquear de nuevo el teléfono la luz vuelve para las notificaciones que no hayas descartado. Las descartadas nunca vuelven a encenderse.</string>
+
+    <string name="set_color">Color de la luz</string>
+    <string name="set_style">Estilo</string>
+    <string name="set_anim">Animación</string>
+    <string name="set_auto_color">Color automático del icono de la app</string>
+    <string name="set_eco">Modo ECO (menos fotogramas)</string>
+    <string name="set_eco_sum">Menos actualizaciones por segundo mientras la luz se mueve. La animación se ve algo menos fluida y el teléfono trabaja bastante menos. No afecta a los iconos de apps, que están quietos.</string>
+    <string name="set_interval">Modo de intervalos (encender y apagar)</string>
+    <string name="set_interval_sum">Enciende y apaga lentamente toda la luz en vez de dejarla encendida: los dos números de abajo indican cuántos segundos está encendida y cuántos apagada. Ahorra batería en paneles que no pueden atenuarse solos. La duración de la luz de arriba sigue poniéndole fin.</string>
+    <string name="set_interval_on">Sí (s)</string>
+    <string name="set_interval_off">No (s)</string>
+
+    <string name="sec_icons">Iconos de apps</string>
+    <string name="sec_icons_sum">Se usa cuando el estilo de arriba es «Iconos de apps». En la pantalla negra se muestran los iconos de las apps con notificaciones en lugar de un anillo, un borde o un punto. Están totalmente quietos: nada late, destella ni parpadea, y la pantalla solo se redibuja cuando los iconos se mueven. Sin notificaciones, la pantalla queda completamente negra. Los iconos pertenecen a la pantalla oscura siempre activa; con el teléfono activo en la pantalla de bloqueo, su reloj no se toca.</string>
+    <string name="set_icon_source">Qué icono mostrar</string>
+    <string name="set_icon_source_sum">El icono de la app es la imagen de colores que tocas en la pantalla de inicio: conocida, pero recargada en tamaños pequeños. El icono de notificación es el símbolo pequeño que la propia app pone en la barra de estado — una forma plana y sencilla, legible aunque sea diminuta, así que todos los iconos se ven uniformes. Con «Colores originales», el símbolo se rellena con el color que esa app eligió para sus notificaciones; si no eligió ninguno, se toma el color de su icono, y un color muy oscuro se aclara para que se vea sobre negro. Blanco y negro funcionan igual en ambos. Si una app no tiene símbolo, se usa su icono. Algunas apps usan un símbolo genérico, así que pueden parecerse.</string>
+    <string name="set_icon_per_notification">Un icono por notificación</string>
+    <string name="set_icon_per_notification_sum">Desactivado: todas las notificaciones de una app comparten un icono. Activado: cada notificación tiene su propio icono, con su color y número si la app los indica. Dos chats de la misma app son entonces dos iconos.</string>
+    <string name="set_icon_tint">Color de los iconos</string>
+    <string name="set_icon_tint_sum">Colores originales deja el icono de la app como es y rellena el símbolo de notificación con el color de esa app. Blanco convierte cada icono en un símbolo claro de un solo color, lo más discreto sobre una pantalla negra. Negro es la forma invertida y siempre se dibuja sobre una placa clara para que se vea.</string>
+    <string name="lbl_icon_size">Tamaño de los iconos: %1$d dp</string>
+    <string name="set_icon_size_sum">El tamaño de cada icono, de 5 dp (diminuto y discreto) a 96 dp (visible desde el otro lado de la habitación). El control se ajusta a unos tamaños fijos; 40 dp es el valor por defecto.</string>
+    <string name="set_icon_plate">Placa de fondo tras los iconos</string>
+    <string name="set_icon_plate_sum">Dibuja una placa redondeada detrás de cada icono, lo que ayuda a destacar los iconos transparentes o recargados. Los iconos negros siempre llevan una placa clara, diga lo que diga este ajuste.</string>
+    <string name="set_icon_shift">Mover iconos lentamente (antiquemado)</string>
+    <string name="set_icon_shift_sum">Una imagen fija puede quedar marcada en un panel OLED. Con esto activado, todo el bloque de iconos (incluido el reloj de encima) da un salto diminuto de vez en cuando, y cada nuevo encendido empieza en un lugar un poco distinto, para que ningún píxel brille mucho tiempo. El salto es mucho menor que un milímetro — lo justo para repartir la carga entre los píxeles vecinos y tan pequeño que apenas lo notarás. La frecuencia se ajusta con «Movimiento antiquemado cada», justo debajo (10 minutos por defecto). Que el reloj se actualice cada minuto no mueve nada — solo lo hace este paso. Desactívalo para dejar los iconos fijos.</string>
+    <string name="lbl_shift_min">Movimiento antiquemado cada: %1$d min</string>
+    <string name="set_shift_min_sum">Con qué frecuencia ocurre el salto de arriba mientras la pantalla siempre activa está encendida. El control tiene 4 opciones: 1, 2, 10 o 20 minutos; 10 minutos es el valor por defecto y va bien a casi todos. Menos tiempo reparte el desgaste entre más píxeles, pero despierta el teléfono algo más a menudo, lo que gasta un poco de batería; más tiempo lo evita. La distancia siempre es el mismo salto diminuto. Se aplica a todos los estilos; los iconos de apps solo se mueven si «Mover iconos lentamente» está activado.</string>
+
+    <string name="sec_icon_pos">Posición y disposición de iconos</string>
+    <string name="sec_icon_pos_sum">Dónde se colocan los iconos en la pantalla oscura. Los iconos se ordenan en filas; estos ajustes deciden dónde empieza el bloque, cuánto se separan los iconos y cuántos caben en una fila. Todo se aplica solo a la pantalla siempre activa, y los iconos nunca salen del panel: un desplazamiento que los sacaría se detiene en el borde.</string>
+    <string name="set_icon_center_h">Centrar iconos horizontalmente</string>
+    <string name="set_icon_center_h_sum">Activado: cada fila se centra en la pantalla, lo más armonioso. Desactivado: las filas empiezan en el borde izquierdo y el desplazamiento horizontal de abajo decide a qué distancia de él.</string>
+    <string name="lbl_icon_offset_x">Desplazamiento horizontal: %1$d dp</string>
+    <string name="set_icon_offset_x_sum">Mueve todo el bloque a la izquierda (negativo) o a la derecha (positivo). Con el centrado activado, 0 es justo el centro; sin él, 0 es el borde izquierdo.</string>
+    <string name="set_icon_y_anchor">Inicio vertical</string>
+    <string name="set_icon_y_anchor_sum">Desde dónde se mide el desplazamiento vertical. «Debajo de la cámara» aleja los elementos de la cámara y la barra de estado. «Parte superior» mide desde arriba del todo, así que 0 pone el primer elemento en el borde superior. «Parte inferior» mide hacia arriba, desde el borde inferior hasta la base de la última fila de iconos.</string>
+    <string name="lbl_icon_offset_y">Desplazamiento vertical de todo el AOD: %1$d dp</string>
+    <string name="set_icon_offset_y_sum">A qué altura se coloca todo el grupo AOD, medido desde el «Inicio vertical» de la sección Posición y disposición de iconos. Mueve juntos los iconos y el reloj. Con el reloj activado, su primera línea empieza a esta distancia y los iconos van debajo; sin reloj, aquí empiezan los iconos. Los valores mayores bajan todo, salvo con el inicio en la parte inferior, donde lo suben.</string>
+    <string name="lbl_icon_per_row">Iconos por fila: %1$d (0 = todo el ancho)</string>
+    <string name="set_icon_per_row_sum">0 pone en una fila tantos iconos como permita el ancho de la pantalla. Un número fijo da una forma previsible: 1 es una lista vertical, 2 o 3 un bloque estrecho. Los demás iconos pasan a la fila siguiente.</string>
+    <string name="lbl_icon_gap">Espacio entre iconos: %1$d dp</string>
+    <string name="lbl_icon_row_gap">Espacio entre filas: %1$d dp</string>
+    <string name="set_icon_gaps_sum">Espacio vacío entre vecinos. Con más espacio se distinguen mejor de un vistazo; 0 los pone pegados unos a otros.</string>
+    <string name="lbl_icon_max">Mostrar como máximo %1$d iconos</string>
+    <string name="set_icon_max_sum">Primero los más nuevos. Los iconos que superan este límite no se dibujan, para que muchas notificaciones no llenen toda la pantalla.</string>
+    <string name="set_icon_last_row">Centrar la última fila, más corta</string>
+    <string name="set_icon_last_row_sum">Cuando la última fila tiene menos iconos que las demás: activado la centra por separado, desactivado la alinea con las columnas de arriba. Solo tiene efecto con el centrado horizontal activado.</string>
+    <string name="set_icon_clip">Mantener iconos en la zona negra</string>
+    <string name="set_icon_clip_sum">Activado: se omiten las filas que saldrían de la parte cubierta de negro, para no dibujar nada sobre la zona que se deja libre a propósito. Desactivado: los iconos pueden usar todo el panel, incluida la parte inferior — útil si los has bajado a propósito.</string>
+    <string name="btn_icon_reset">Restablecer posición</string>
+    <string name="icon_pos_reset">Posición de los iconos restablecida</string>
+
+    <string name="sec_icon_count">Número de notificaciones</string>
+    <string name="sec_icon_count_sum">Muestra bajo cada icono, como número, cuántas notificaciones esperan en esa app. El número forma parte de la misma imagen fija: no parpadea y se mueve con los iconos.</string>
+    <string name="set_icon_count">Mostrar el número de notificaciones</string>
+    <string name="set_icon_count_sum">Escribe el número bajo cada icono. Una sola notificación no muestra número, salvo que el ajuste de abajo esté activado, así una pantalla tranquila sigue tranquila. Más de 99 se muestra como «99+». El espacio para el número está reservado, así que las filas nunca lo tapan. Cuenta notificaciones, no mensajes: una app que reúne cinco mensajes en una notificación muestra 1, y volver a enviar una notificación con la misma etiqueta la reemplaza en vez de sumar otra.</string>
+    <string name="set_icon_count_source">Qué contar</string>
+    <string name="set_icon_count_source_sum">«Notificaciones» cuenta cuántas notificaciones ha enviado una app. «El contador de la propia app» usa el número que la app publica, que en una app de mensajería suele ser el de mensajes sin leer — así, cinco mensajes en una notificación muestran 5 en vez de 1. Las apps lo publican voluntariamente: si una app no envía contador, o envía 0, se usa el número de notificaciones. El número mostrado nunca es menor que el de notificaciones, así que una app que siempre indica 1 no puede ocultar que hay tres. También se lee el contador de la notificación de resumen, porque a menudo el total solo aparece ahí.</string>
+    <string name="set_icon_count_add">Sumar los contadores de varias notificaciones</string>
+    <string name="set_icon_count_add_sum">Solo importa cuando una app tiene varias notificaciones y cada una lleva un contador. Desactivado toma el contador más alto, lo correcto para apps que repiten el total en cada notificación. Activado los suma, lo correcto para apps que cuentan por conversación. Si el número parece el doble, desactívalo; si parece bajo, actívalo.</string>
+    <string name="set_icon_count_always">Mostrar también el número 1</string>
+    <string name="set_icon_count_always_sum">Activado: todos los iconos llevan número, aunque la app solo tenga una notificación. Desactivado: el número aparece a partir de dos notificaciones.</string>
+    <string name="lbl_icon_count_size">Tamaño del número: %1$d dp</string>
+    <string name="set_icon_count_badge">Fondo redondeado tras el número</string>
+    <string name="set_icon_count_badge_sum">Dibuja el número sobre un pequeño fondo oscuro redondeado en vez de directamente sobre la pantalla negra. Se lee algo mejor junto a iconos claros; también hace el bloque un poco más alto.</string>
+
+    <string name="sec_clock">Reloj sobre los iconos</string>
+    <string name="sec_clock_sum">Muestra la hora y/o la fecha sobre los iconos, en el estilo Iconos de apps. Igual que los iconos, el reloj solo se ve mientras se muestra una notificación; sin notificaciones la pantalla queda negra. La hora sigue el ajuste de 12/24 horas del teléfono, y la fecha se escribe en el idioma del teléfono (día de la semana, día, mes). Cada línea tiene su tamaño, fuente y posición. El reloj se mueve con los iconos para evitar marcas y cuesta una actualización por minuto.</string>
+    <string name="set_clock_mode">Mostrar hora y/o fecha</string>
+    <string name="set_clock_mode_sum">Qué se dibuja sobre los iconos: nada (la pantalla queda como está), la hora, la hora con la fecha debajo o solo la fecha. Por defecto: nada.</string>
+    <string name="lbl_clock_time_size">Tamaño de la hora: %1$d dp</string>
+    <string name="set_clock_time_size_sum">El tamaño con que se dibuja la hora, de 8 a 100 dp.</string>
+    <string name="set_clock_time_font">Fuente de la hora</string>
+    <string name="set_clock_time_font_sum">El tipo de letra de la hora: fuentes del sistema y cinco fuentes libres incluidas (licencias en assets/fonts). No se descarga nada.</string>
+    <string name="set_clock_time_align">Posición horizontal de la hora</string>
+    <string name="set_clock_time_align_sum">Dónde se sitúa la hora a lo ancho: izquierda, centro o derecha. Su altura sobre los iconos es el siguiente ajuste.</string>
+    <string name="lbl_clock_time_offset">Hora sobre los iconos: %1$d dp</string>
+    <string name="set_clock_time_offset_sum">Distancia entre la base de la hora y la parte superior de los iconos, de 0 a 400 dp. Si los iconos están cerca del borde superior, la hora baja para no salirse de la pantalla.</string>
+    <string name="lbl_clock_date_size">Tamaño de la fecha: %1$d dp</string>
+    <string name="set_clock_date_size_sum">El tamaño con que se dibuja la fecha, de 8 a 72 dp.</string>
+    <string name="set_clock_date_font">Fuente de la fecha</string>
+    <string name="set_clock_date_font_sum">El tipo de letra de la fecha: fuentes del sistema y cinco fuentes libres incluidas (licencias en assets/fonts). No se descarga nada.</string>
+    <string name="set_clock_date_align">Posición horizontal de la fecha</string>
+    <string name="set_clock_date_align_sum">Dónde se sitúa la fecha a lo ancho: izquierda, centro o derecha. Su altura sobre los iconos es el siguiente ajuste.</string>
+    <string name="lbl_clock_date_offset">Fecha sobre los iconos: %1$d dp</string>
+    <string name="set_clock_date_offset_sum">Distancia entre la base de la fecha y la parte superior de los iconos, de 0 a 400 dp. Con hora y fecha activadas, da a la hora la distancia mayor para que la fecha quede entre la hora y los iconos.</string>
+
+    <string name="set_night">Horas de silencio nocturno</string>
+    <string name="set_night_start">De</string>
+    <string name="set_night_end">A</string>
+    <string name="set_dnd">Respetar No molestar</string>
+    <string name="set_battery_light">Luz de carga / llena / batería baja</string>
+    <string name="set_persistent">Notificaciones persistentes</string>
+    <string name="set_persistent_sum">Notificaciones en curso que no se pueden descartar: reproductores, descargas, navegación -- y llamadas. Cuenta como llamada la que está marcada como tal, la que ocupa la pantalla (como una llamada entrante) o la que usa el diseño de llamada del sistema. La app Teléfono de AOSP solo marca las llamadas entrantes, así que sus llamadas en curso se cubren con la lista de apps de abajo, que ya contiene tu app de teléfono. Esa lista se usa con la opción «Llamadas + apps elegidas». El filtro de apps de arriba sigue vigente: una app excluida allí nunca enciende la luz.</string>
+    <string-array name="persistent_mode_entries">
+        <item>Ignorar todas</item>
+        <item>Solo llamadas</item>
+        <item>Llamadas + apps elegidas</item>
+        <item>Todo</item>
+    </string-array>
+    <string name="set_takeover_limit">Ocultar solo un momento si se pueden descartar</string>
+    <string name="set_takeover_limit_sum">AoD se oculta con las llamadas entrantes y las alarmas. Algunas apps marcan igual un mensaje normal, y entonces AoD sigue oculto hasta que descartas ese mensaje. Activa esto para que en ese caso se oculte un minuto como máximo. Las llamadas y alarmas reales normalmente no se pueden descartar deslizando y no se ven afectadas.</string>
+    <string name="btn_persistent_apps">Elegir apps siempre permitidas…</string>
+    <string name="set_filter">Apps</string>
+
+    <string name="sec_cutout">Calibrar el anillo de la cámara</string>
+
+    <string name="sec_edge">Marco del borde de la pantalla</string>
+    <string name="sec_edge_sum">Ajusta el marco del estilo «Borde de la pantalla» a los bordes y esquinas de tu pantalla. Mientras mueves un control, el marco se ilumina si ese estilo está elegido. 0 es el valor automático. El grosor del marco es «Grosor de la luz» en la sección Luz y color.</string>
+    <string name="lbl_edge_x">Desplazamiento X del marco: %1$d px</string>
+    <string name="lbl_edge_y">Desplazamiento Y del marco: %1$d px</string>
+    <string name="lbl_edge_width">Cambio de ancho del marco: %1$d px</string>
+    <string name="lbl_edge_height">Cambio de alto del marco: %1$d px</string>
+    <string name="lbl_edge_corner">Cambio del radio de las esquinas: %1$d px</string>
+    <string name="btn_edge_reset">Restablecer marco</string>
+    <string name="edge_reset">Marco del borde de nuevo en automático</string>
+
+    <string name="lbl_timeout">Duración de la luz: %1$s</string>
+    <string name="set_timeout_sum">Cuánto dura la luz tras la última notificación, de 1 minuto a 3 horas. El control se ajusta a pasos fijos, así que siempre es fácil elegir un valor útil. Al acabar el tiempo, la pantalla queda completamente negra hasta la siguiente notificación. Más tiempo gasta más batería.</string>
+    <string name="dur_min">%1$d min</string>
+    <string name="dur_h">%1$d h</string>
+    <string name="dur_h_min">%1$d h %2$d min</string>
+    <string name="lbl_visibility">Visibilidad siempre activa: %1$d%%</string>
+    <string name="set_awake_panel">Mantener el panel despierto para la pantalla oscura</string>
+    <string name="set_awake_panel_sum">Desactivado por defecto, y es mejor dejarlo así: el panel dormita, que es con mucho lo más económico, y el botón de encendido nunca encuentra oposición. Activado: mientras se muestra una luz, la pantalla oscura pide al panel que siga despierto en vez de dormitar. Un panel despierto usa el brillo normal — el ajuste del teléfono, control deslizante incluido. Gasta más batería: un panel que dormita se actualiza solo y deja dormir al teléfono; uno despierto mantiene activa la salida de imagen. La duración de la luz sigue poniéndole fin, el botón de encendido sigue apagando la pantalla y sin notificaciones no se despierta nada. Algunos teléfonos se niegan a seguir despiertos; la app lo nota, cede enseguida y deja dormitar el panel un rato en vez de insistir. Tras pulsar el botón de encendido también dormita un momento, así que el botón siempre gana. Desactivado: el panel dormita, mucho más económico, pero el teléfono impone su propio brillo fijo. En pantallas LCD suele ser mejor dejarlo desactivado.</string>
+    <string name="set_visibility_sum" formatted="false">Lo visibles que son los elementos de la pantalla siempre activa: la luz, los iconos y el reloj. Mientras el panel dormita, el teléfono fija el brillo y las apps no pueden cambiarlo de forma fiable — por eso se atenúan los propios elementos en vez de la pantalla. 100% los dibuja normales, con el brillo que tenga la pantalla siempre activa; valores menores los hacen más tenues; 0% los oculta por completo. El fondo negro siempre permanece, así que el reloj del sistema sigue tapado. Funciona igual en todos los teléfonos, nunca toca el control de brillo ni el brillo adaptativo, y los valores bajos protegen mejor contra las marcas.</string>
+    <string name="lbl_stroke">Grosor de la luz: %1$d dp</string>
+    <string name="lbl_speed">Ciclo de animación: %1$d ms</string>
+    <string name="lbl_cutout_x">Desplazamiento X del anillo: %1$d px</string>
+    <string name="lbl_cutout_y">Desplazamiento Y del anillo: %1$d px</string>
+    <string name="lbl_cutout_scale">Tamaño del anillo: %1$d%%</string>
+
+
+    <string name="status_line">acceso: %1$s · accesibilidad: %2$s · sin límite de batería: %3$s</string>
+    <string name="on">SÍ</string>
+    <string name="off">no</string>
+
+    <string name="dlg_select_apps">Mostrar luz para estas apps</string>
+    <string name="dlg_app_color">Color de la luz para %1$s</string>
+    <string name="color_auto">Automático / por defecto</string>
+    <string name="cutout_detected">Posición de la cámara guardada</string>
+    <string name="cutout_none">No se detectó ningún hueco — se usa una posición alternativa</string>
+
+    <string-array name="style_entries">
+        <item>Anillo de la cámara</item>
+        <item>Borde de la pantalla</item>
+        <item>Punto LED</item>
+        <item>Iconos de apps (sin luz)</item>
+    </string-array>
+    <string-array name="icon_source_entries">
+        <item>Icono de la app (inicio)</item>
+        <item>Icono de notificación (b. estado)</item>
+    </string-array>
+    <string-array name="icon_tint_entries">
+        <item>Colores originales</item>
+        <item>Blanco</item>
+        <item>Negro</item>
+    </string-array>
+    <string-array name="icon_count_source_entries">
+        <item>Notificaciones de esa app</item>
+        <item>El contador de la propia app</item>
+    </string-array>
+    <string-array name="icon_y_anchor_entries">
+        <item>Debajo de la cámara</item>
+        <item>Parte superior</item>
+        <item>Parte inferior</item>
+    </string-array>
+    <string-array name="clock_mode_entries">
+        <item>Nada (dejar en negro)</item>
+        <item>Hora</item>
+        <item>Hora + fecha</item>
+        <item>Fecha</item>
+    </string-array>
+    <string name="font_normal">Normal</string>
+    <string name="font_light">Fina</string>
+    <string name="font_medium">Media</string>
+    <string name="font_condensed">Estrecha</string>
+    <string name="font_serif">Con serifa</string>
+    <string name="font_monospace">Ancho fijo</string>
+    <string-array name="clock_align_entries">
+        <item>Izquierda</item>
+        <item>Centro</item>
+        <item>Derecha</item>
+    </string-array>
+    <string-array name="anim_entries">
+        <item>Pulso</item>
+        <item>Giro</item>
+        <item>Destello</item>
+        <item>Fija</item>
+    </string-array>
+    <string-array name="filter_entries">
+        <item>Todas las apps</item>
+        <item>Solo apps elegidas</item>
+    </string-array>
+
+    <string name="picker_title">Mostrar luz para estas apps</string>
+    <string name="picker_search_hint">Buscar apps…</string>
+    <string name="picker_selected_count">%1$d de %2$d elegidas</string>
+    <string name="picker_all">Elegir todas</string>
+    <string name="picker_none">Quitar todas</string>
+    <string name="picker_empty">Ninguna app coincide con la búsqueda</string>
+    <string name="picker_hint">Mantén pulsada una app para elegir el color de su luz.</string>
+    <string name="picker_persistent_title">Permitir siempre estas apps</string>
+    <string name="picker_persistent_hint">Estas apps se iluminan también con notificaciones persistentes. Mantén pulsado para elegir un color.</string>
+    <string name="picker_filter">Mostrar:</string>
+    <string name="picker_empty_none">Aún no hay nada elegido</string>
+    <string name="picker_empty_all">Aquí ya están elegidas todas las apps</string>
+    <string-array name="picker_filter_entries">
+        <item>Todas las apps</item>
+        <item>Solo elegidas</item>
+        <item>No elegidas</item>
+    </string-array>
+    <string name="picker_loading">Cargando apps…</string>
+    <string name="btn_back">Atrás</string>
+    <string name="app_icon_desc">Icono de la app</string>
+    <string name="log_show">Mostrar registro de depuración</string>
+    <string name="log_hide">Ocultar registro de depuración</string>
+    <string name="color_cyan">Cian</string>
+    <string name="color_green">Verde</string>
+    <string name="color_red">Rojo</string>
+    <string name="color_amber">Ámbar</string>
+    <string name="color_purple">Morado</string>
+    <string name="color_blue">Azul</string>
+    <string name="color_white">Blanco</string>
+    <string name="custom_color_set">Color propio</string>
+</resources>
