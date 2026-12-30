@@ -500,6 +500,7 @@ The rules:
 | files | rule |
 |---|---|
 | source (`*.java`, `*.xml`, `*.gradle`, `*.sh`, `*.py`, `*.pro`, `*.properties`, ...) | **pure ASCII** -- string resources use `\uXXXX` escapes, comments use `--` |
+| translations (`res/values-xx/*.xml`) | every letter of the language, written normally |
 | documentation and store text (`*.md`, `*.txt`, `*.svg`) | a fixed list of visible typographic characters (dashes, quotes, ellipsis, bullet, arrow, box drawing, ...) |
 | every file | hidden characters are **never** allowed: bidi overrides and isolates, zero-width characters, BOM, soft hyphen, tag characters, variation selectors, private-use areas, C1 controls |
 

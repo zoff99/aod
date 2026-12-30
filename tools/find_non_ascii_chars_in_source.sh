@@ -20,6 +20,8 @@
 #     typographic characters (dashes, quotes, ellipsis, bullet, arrow, the
 #     box-drawing characters used in docs/brand.md, ...). Nothing else.
 #
+#   * Translations (res/values-xx) may use every letter of their language.
+#
 #   * Hidden characters - bidi overrides, zero-width characters, BOM, tag
 #     characters, private-use characters - are rejected in EVERY file, and
 #     no allowlist can permit them. See tools/check_nonascii.sh.
@@ -95,6 +97,15 @@ is_ascii_doc() {
     return 1
 }
 
+# Translations are written in their own alphabet, so every letter is fine there.
+# Only hidden and bidi characters are still refused.
+is_translation() {
+    case $1 in
+        */res/values-*/*.xml) return 0 ;;
+    esac
+    return 1
+}
+
 # ---- collect the file list -------------------------------------------------
 list_files() {
     if (( ${#paths[@]} )); then
@@ -154,7 +165,12 @@ while IFS= read -r f; do
         git show ":$f" > "$target" 2>/dev/null || continue
     fi
 
-    if is_text_name "$f" && ! is_ascii_doc "$f"; then
+    if is_translation "$f"; then
+        n_txt=$((n_txt + 1))
+        out=$("$CHECK" -- "$target" 2>&1 | grep 'DANGEROUS')
+        # grep: 0 = found something bad, 1 = found nothing
+        if [ -n "$out" ]; then false; else true; fi
+    elif is_text_name "$f" && ! is_ascii_doc "$f"; then
         n_txt=$((n_txt + 1))
         out=$("$CHECK" ${opts[@]+"${opts[@]}"} -a "$TEXT_ALLOW" -- "$target" 2>&1)
     else
