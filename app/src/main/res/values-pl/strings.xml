@@ -1,0 +1,316 @@
+<resources>
+    <string name="app_name">AoD</string>
+    <string name="yes">tak</string>
+    <string name="no">nie</string>
+    <string name="overlay_service_description">Wyświetla diodę powiadomień nad ekranem blokady. Zawartość ekranu, tytuły powiadomień oraz treść wiadomości nigdy nie są odczytywane.</string>
+    <string name="notification_listener_service">Dostęp do powiadomień</string>
+    <string name="notification_listener_service_explanation">Aby sygnalizować powiadomienia za pomocą diody, aplikacja potrzebuje dostępu do powiadomień. Sprawdza ona jedynie, która aplikacja wysłała powiadomienie, kiedy to nastąpiło oraz jaki ma licznik \u2014 nigdy nie odczytuje tytułów ani treści wiadomości. Włączyć teraz?</string>
+    <string name="accessibility_service">Ułatwienia dostępu</string>
+    <string name="accessibility_service_explanation">Dioda jest rysowana jako nakładka ułatwień dostępu, dlatego aplikacja wymaga włączenia tej usługi. Pozwala to również na jej wyświetlanie na ekranie blokady oraz na ekranie zawsze włączonym (Always-on). Aplikacja nie odczytuje ani nie kontroluje zawartości ekranu. Włączyć teraz?</string>
+    <string name="battery_exemption">Optymalizacja baterii</string>
+    <string name="battery_exemption_explanation">Aby dioda działała niezawodnie, gdy telefon jest uśpiony, wyklucz aplikację z optymalizacji baterii. Bez tego Android może zatrzymać ją w tle, a dioda przestanie się pojawiać. Wykluczyć teraz?</string>
+
+    <string name="btn_notif_access">Powiadomienia</string>
+    <string name="btn_accessibility">Ułatwienia dostępu</string>
+    <string name="btn_battery">Bateria</string>
+    <string name="btn_auto_enable">Włącz automatycznie ułatwienia dostępu (przyznano uprawnienie ADB)</string>
+    <string name="btn_select_apps">Wybierz aplikacje\u2026</string>
+    <string name="btn_detect_cutout">Wykryj wycięcie aparatu</string>
+    <string name="btn_test">Testuj diodę</string>
+    <string name="btn_hide">Ukryj</string>
+
+    <!-- Settings screen: compact search field and foldable sections -->
+    <string name="settings_search_hint">Szukaj w ustawieniach\u2026</string>
+    <string name="settings_search_clear">Wyczyść wyszukiwanie</string>
+    <string name="settings_no_match">Żadne ustawienie nie pasuje do wyszukiwania. Wpisz jedno krótkie słowo, na przykład widoczność, liczba lub noc.</string>
+    <string name="sec_open_hint">%1$s, zwinięte. Dotknij, aby rozwinąć.</string>
+    <string name="sec_close_hint">%1$s, rozwinięte. Dotknij, aby zwinąć.</string>
+    <plurals name="sec_settings_count">
+        <item quantity="one">%1$d ustawienie</item>
+        <item quantity="few">%1$d ustawienia</item>
+        <item quantity="many">%1$d ustawień</item>
+        <item quantity="other">%1$d ustawienia</item>
+    </plurals>
+
+    <string name="sec_basics">Podstawy</string>
+    <string name="sec_basics_sum">Główny przełącznik oraz sytuacje, w których dioda w ogóle może się pojawić.</string>
+    <string name="sec_look">Dioda i kolor</string>
+    <string name="sec_look_sum">Wygląd diody: jej kształt, ruch, kolor oraz to, jaka część ekranu jest wygaszona.</string>
+    <string name="sec_time">Czas trwania i bateria</string>
+    <string name="sec_time_sum">Jak długo świeci pojedyncza dioda oraz ustawienia równoważące widoczność i płynność ze zużyciem baterii.</string>
+    <string name="sec_when">Kiedy ma świecić</string>
+    <string name="sec_when_sum">Które aplikacje mogą uruchamiać diodę oraz pory i stany telefonu, w których dioda pozostaje wyłączona.</string>
+    <string name="sec_quirks">Specjalne ustawienia aplikacji</string>
+    <string name="sec_quirks_sum">Dodatkowe opcje stworzone dla konkretnych aplikacji. Wszystkie są domyślnie wyłączone.</string>
+    <string name="set_threema_colors">Threema: własny kolor dla każdego czatu</string>
+    <string name="set_threema_colors_sum">Threema nadaje wszystkim swoim czatom ten sam kolor. Włącz tę opcję, aby wybrać poniżej kolor dla każdego czatu. AoD nigdy nie odczytuje nazw ani wiadomości, dlatego czat jest oznaczony stałym numerem. Aby rozpoznać czat, spójrz na godzinę jego ostatniej wiadomości. W przypadku ikon wybierz \u201cIkona powiadomienia\u201d oraz \u201cOryginalne kolory\u201d w sekcji Ikony aplikacji.</string>
+    <string name="threema_chats">Ostatnie 20 czatów, dotknij, aby wybrać kolor</string>
+    <string name="threema_chats_empty">Brak czatów. Pojawią się tutaj przy następnej wiadomości.</string>
+    <string name="threema_chat_line">%1$s\n%2$s</string>
+    <string name="threema_chat_old">Spoza ostatnich 20 czatów</string>
+    <string name="threema_chat_dialog">Kolor dla czatu %1$s</string>
+    <string name="sec_backup">Kopia zapasowa i przywracanie</string>
+    <string name="sec_backup_sum">Zapisz wszystkie ustawienia do zwykłego pliku tekstowego, który możesz podejrzeć i edytować, a następnie przywrócić później lub na innym telefonie.</string>
+    <string name="btn_export_settings">Eksportuj ustawienia\u2026</string>
+    <string name="set_export_sum">Zapisuje plik aod-settings.json w wybranym jednorazowo folderze. Zwykły tekst JSON w kodowaniu UTF-8: czytelny w każdym edytorze, a cudzysłowy, ukośniki wsteczne i inne znaki specjalne pozostają niezmienione. Zapisywane jest każde ustawienie, również te niezmieniane, dzięki czemu plik stanowi pełną migawkę, a nie częściową listę. Zawiera Twoje ustawienia, obie listy aplikacji oraz indywidualne kolory aplikacji -- nigdy treść powiadomień, ponieważ aplikacja jej nie posiada. Ponowny eksport nadpisuje ten plik; przytrzymaj przycisk, aby wybrać inny folder. Kalibracja aparatu została wykonana na tym telefonie, więc na innym urządzeniu uruchom ponownie funkcję Wykryj wycięcie aparatu. Ramka krawędzi ekranu również została dopasowana do tego telefonu: dostosuj ją lub zresetuj w tamtej sekcji.</string>
+    <string name="btn_import_settings">Importuj ustawienia\u2026</string>
+    <string name="set_import_sum">Odczytuje wybrany plik ustawień i po potwierdzeniu zastępuje zawarte w nim opcje. Każda wartość jest sprawdzana pod kątem zgodności z zakresem suwaków. Ustawienia, których ta wersja już nie posiada, są ignorowane, a reszta jest normalnie importowana, więc plik z nowszej wersji również zadziała. Opcje niewymienione w pliku zachowują obecne wartości. Ekran odświeża się natychmiast, a dioda zaczyna działać według nowych ustawień.</string>
+    <string name="export_ok">Wyeksportowano ustawienia</string>
+    <string name="export_failed">Eksport nie powiódł się: %1$s</string>
+    <string name="import_done">Zaimportowano: %1$d, pominięto: %2$d, zignorowano: %3$d</string>
+    <string name="import_failed">Import nie powiódł się: %1$s</string>
+    <string name="import_confirm_title">Zastąpić Twoje ustawienia?</string>
+    <string name="import_confirm_text">Plik zastąpi zawarte w nim ustawienia; Twoje obecne nie zostaną zachowane. Najpierw wykonaj eksport, jeśli chcesz mieć możliwość powrotu.</string>
+    <string name="import_too_large">Ten plik jest zbyt duży jak na kopię zapasową ustawień</string>
+    <string name="sec_advanced">Zaawansowane i testowanie</string>
+    <string name="sec_advanced_sum">Dla telefonów bez ekranu Always-on, a także test diody oraz dziennik debugowania.</string>
+
+    <string name="set_enabled">Włączone (główny przełącznik)</string>
+    <string name="set_aod_light">Dioda przy wyłączonym ekranie / AOD</string>
+    <string name="set_aod_light_sum">Główna dioda Always-on: świeci, gdy wyświetlacz jest wyłączony lub w systemowym trybie Always-on, przez czas ustawiony poniżej. Powiadomienia, które nadejdą podczas korzystania z telefonu, są zapisywane i wyświetlane przy następnym wygaszeniu ekranu.</string>
+    <string name="set_blackout_full">Wygaś cały wyświetlacz</string>
+    <string name="set_blackout_full_sum">Domyślnie włączone: cały wyświetlacz jest pokryty czernią, dzięki czemu nie przebija systemowy ekran Always-on telefonu. Wyłącz tę opcję, aby zakryć tylko górne dwie trzecie ekranu i pozostawić dolną jedną trzecią dokładnie tak, jak rysuje ją system. Dotyk zawsze przenika przez nakładkę, więc czytnik linii papilarnych i skróty na dole nadal działają \u2014 po prostu ich nie widać. Dotyczy każdego stylu.</string>
+    <string name="set_screen_on_light">Dioda na ekranie blokady (ekran włączony)</string>
+    <string name="set_screen_on_light_sum">Utrzymuje widoczność diody po wybudzeniu telefonu, gdy jest on nadal zablokowany, na przykład po pojedynczym naciśnięciu przycisku zasilania. Wybudzenie ekranu to nie odblokowanie: dioda świeci, dopóki nie odblokujesz telefonu lub nie upłynie czas jej świecenia.</string>
+    <string name="set_double_tap">Dwukrotne dotknięcie, aby wybudzić</string>
+    <string name="set_double_tap_sum">Dwa szybkie dotknięcia w dowolnym miejscu wybudzają telefon. Działa to na zastępczym ciemnym ekranie poniżej, ponieważ tylko on może odbierać dotyk.</string>
+    <string name="set_clear_unlock">Odrzuć powiadomienia po odblokowaniu</string>
+    <string name="set_relight_relock">Zaświeć ponownie po ponownym zablokowaniu</string>
+    <string name="set_canvas_fallback">Zastępczy ciemny ekran (telefony bez AOD)</string>
+    <string name="set_canvas_fallback_sum">Pozostaw tę opcję WYŁĄCZONĄ, jeśli Twój telefon ma własny ekran Always-on. Jest ona przeznaczona wyłącznie dla telefonów, które nic nie wyświetlają przy wyłączonym ekranie: otwiera bardzo ciemny, czarny ekran, na którym może wyświetlać się dioda. Ekran ten utrzymuje panel wybudzony, podobnie jak opcja \u201cUtrzymuj panel wybudzony dla ciemnego ekranu\u201d poniżej \u2014 użyj tamtego przełącznika, jeśli potrzebujesz tego ze względu na jasność. Przycisk zasilania nadal wyłącza wyświetlacz. Gdy obie opcje są wyłączone, dioda i czarne tło są rysowane bez wybudzania panelu.</string>
+    <string name="set_relight_relock_sum">Odblokowanie telefonu ukrywa diodę. Gdy ta opcja jest włączona, wyłączenie wyświetlacza lub ponowne zablokowanie telefonu przywraca diodę dla każdego nieodrzuconego powiadomienia. Odrzucone powiadomienia nigdy nie zaświecą ponownie.</string>
+
+    <string name="set_color">Kolor diody</string>
+    <string name="set_style">Styl</string>
+    <string name="set_anim">Animacja</string>
+    <string name="set_auto_color">Automatyczny kolor z ikony aplikacji</string>
+    <string name="set_eco">Tryb ECO (mniej klatek)</string>
+    <string name="set_eco_sum">Mniej odświeżeń na sekundę podczas ruchu diody. Animacja wydaje się nieco mniej płynna, a telefon wykonuje wyraźnie mniej pracy. Brak wpływu na statyczne ikony aplikacji.</string>
+    <string name="set_interval">Tryb interwałowy (cykliczne włączanie/wyłączanie)</string>
+    <string name="set_interval_sum">Powoli włącza i wyłącza całą diodę zamiast utrzymywać ją stale włączoną: dwie poniższe wartości określają, przez ile sekund świeci, a przez ile jest zgaszona. Oszczędza baterię na ekranach, które nie potrafią same przyciemniać pikseli. Czas świecenia ustawiony powyżej nadal kończy działanie diody.</string>
+    <string name="set_interval_on">Włączona (s)</string>
+    <string name="set_interval_off">Wyłączona (s)</string>
+
+    <string name="sec_icons">Ikony aplikacji</string>
+    <string name="sec_icons_sum">Używane, gdy powyższy styl jest ustawiony na \u201cIkony aplikacji\u201d. Na czarnym ekranie zamiast pierścienia, krawędzi czy kropki wyświetlane są ikony aplikacji, z których nadeszły powiadomienia. Są całkowicie nieruchome: nic nie pulsuje, nie błyska ani nie miga, a ekran jest odświeżany tylko wtedy, gdy ikony się przesuwają. Gdy brak powiadomień, ekran pozostaje całkowicie czarny. Ikony należą do ciemnego ekranu Always-on; gdy telefon jest wybudzony na ekranie blokady, jego systemowy zegar pozostaje nienaruszony.</string>
+    <string name="set_icon_source">Którą ikonę pokazywać</string>
+    <string name="set_icon_source_sum">Ikona aplikacji to kolorowy obrazek, który dotykasz na ekranie głównym: znajomy, ale mało czytelny w małym rozmiarze. Ikona powiadomienia to mały symbol, który sama aplikacja umieszcza na pasku stanu \u2014 płaski, prosty kształt zaprojektowany tak, aby był czytelny nawet w miniaturze, dzięki czemu wszystkie ikony wyglądają spójnie. Przy opcji \u201cOryginalne kolory\u201d symbol powiadomienia jest wypełniany kolorem wybranym przez daną aplikację dla jej powiadomień; jeśli go nie określiła, kolor pobierany jest z ikony aplikacji, a bardzo ciemny odcień jest rozjaśniany, aby był widoczny na czarnym tle. Kolory biały i czarny działają tak samo dla obu typów. Jeśli aplikacja nie ma symbolu paska stanu, używana jest jej główna ikona. Kilka aplikacji korzysta ze zwykłego, ogólnego symbolu, więc mogą wyglądać podobnie.</string>
+    <string name="set_icon_per_notification">Jedna ikona na powiadomienie</string>
+    <string name="set_icon_per_notification_sum">Wyłączone: wszystkie powiadomienia z jednej aplikacji współdzielą jedną ikonę. Włączone: każde powiadomienie otrzymuje własną ikonę z własnym kolorem i licznikiem, jeśli aplikacja je ustawia. Dwa czaty w tej samej aplikacji to wtedy dwie ikony.</string>
+    <string name="set_icon_tint">Kolor ikon</string>
+    <string name="set_icon_tint_sum">Oryginalne kolory zachowują wygląd ikony aplikacji bez zmian, a symbol powiadomienia wypełniają własnym kolorem tej aplikacji. Biały zmienia każdą ikonę w jasny, monochromatyczny znak, co wygląda najspokojniej na czarnym ekranie. Czarny to wersja odwrócona i jest zawsze rysowana na jasnej plakietce, aby pozostała widoczna.</string>
+    <string name="lbl_icon_size">Rozmiar ikon: %1$d dp</string>
+    <string name="set_icon_size_sum">Wielkość rysowanych ikon aplikacji, od 5 dp (malutkie i dyskretne) do 96 dp (dobrze widoczne z drugiego końca pokoju). Suwak przyciąga do stałego zestawu rozsądnych rozmiarów; wartość domyślna to 40 dp.</string>
+    <string name="size_dp">%1$d dp</string>
+    <string name="set_icon_plate">Plakietka tła pod ikonami</string>
+    <string name="set_icon_plate_sum">Rysuje zaokrągloną plakietkę pod każdą ikoną, co pomaga wyróżnić ikony z przezroczystym lub szczegółowym tłem. Czarne ikony zawsze otrzymują jasną plakietkę, niezależnie od ustawienia tego przełącznika.</string>
+    <string name="set_icon_shift">Powoli przesuwaj ikony (ochrona przed wypaleniem)</string>
+    <string name="set_icon_shift_sum">Statyczny obraz może wypalić się na panelu OLED. Gdy ta opcja jest włączona, cały blok ikon (wraz z zegarem powyżej) wykonuje co jakiś czas minimalny skok, a każde nowe zaświecenie zaczyna się w nieco innym miejscu, dzięki czemu żaden pojedynczy piksel nie świeci zbyt długo. Skok wynosi znacznie poniżej milimetra \u2014 wystarczy, by przenieść obciążenie na sąsiednie piksele, a jednocześnie jest niemal niezauważalny. Częstotliwość określa suwak \u201cPrzesunięcie chroniące przed wypaleniem co\u201d tuż poniżej (domyślnie 10 minut). Odświeżanie godziny przez zegar co minutę niczego nie przesuwa \u2014 robi to wyłącznie ten krok ochronny. Wyłącz, aby utrzymać ikony w jednym stałym miejscu.</string>
+    <string name="lbl_shift_min">Przesunięcie chroniące przed wypaleniem co: %1$d min</string>
+    <string name="set_shift_min_sum">Jak często następuje powyższy skok chroniący przed wypaleniem, gdy ekran Always-on pozostaje aktywny. Suwak ma 4 ustawienia: 1, 2, 10 lub 20 minut; wartość domyślna to 10 minut i jest odpowiednia dla większości użytkowników. Krótszy czas rozkłada zużycie na więcej pikseli, ale nieco częściej wybudza telefon, co zużywa trochę więcej baterii; dłuższy oszczędza te wybudzenia. Odległość skoku pozostaje taka sama (poniżej milimetra) niezależnie od wyboru. Dotyczy każdego stylu; ikony aplikacji przesuwają się tylko wtedy, gdy włączona jest powyższa opcja \u201cPowoli przesuwaj ikony\u201d.</string>
+
+    <string name="sec_icon_pos">Pozycja i układ ikon</string>
+    <string name="sec_icon_pos_sum">Miejsce wyświetlania ikon na ciemnym ekranie. Ikony są ułożone w rzędach; te ustawienia określają, gdzie zaczyna się blok rzędów, jakie są odstępy między ikonami i ile mieści się w jednym rzędzie. Wszystko dotyczy wyłącznie ekranu Always-on, a ikony nigdy nie wychodzą poza panel: przesunięcie, które wypchnęłoby je poza ekran, jest ograniczane do jego krawędzi.</string>
+    <string name="set_icon_center_h">Wyśrodkuj ikony w poziomie</string>
+    <string name="set_icon_center_h_sum">Włączone: każdy rząd jest wyśrodkowany na ekranie, co daje najspokojniejszy wygląd. Wyłączone: rzędy zaczynają się od lewej krawędzi, a poniższe przesunięcie poziome określa odległość od tej krawędzi.</string>
+    <string name="lbl_icon_offset_x">Przesunięcie poziome: %1$d dp</string>
+    <string name="set_icon_offset_x_sum">Przesuwa cały blok w lewo (wartości ujemne) lub w prawo (wartości dodatnie). Przy włączonym wyśrodkowaniu 0 oznacza dokładnie środek ekranu; przy wyłączonym \u2014 lewą krawędź.</string>
+    <string name="set_icon_y_anchor">Punkt początkowy w pionie</string>
+    <string name="set_icon_y_anchor_sum">Punkt, od którego mierzone jest przesunięcie pionowe. \u201cPoniżej aparatu\u201d utrzymuje elementy AOD z dala od aparatu i paska stanu. \u201cGóra ekranu\u201d mierzy od samej góry, więc 0 umieszcza górny element przy samej krawędzi. \u201cDół ekranu\u201d mierzy w górę od dolnej krawędzi do dołu ostatniego rzędu ikon.</string>
+    <string name="lbl_icon_offset_y">Przesunięcie pionowe wszystkich elementów AOD: %1$d dp</string>
+    <string name="set_icon_offset_y_sum">Jak nisko znajduje się cała grupa AOD, mierząc od kotwicy \u201cPunkt początkowy w pionie\u201d w sekcji Pozycja i układ ikon. Przesuwa ikony razem z zegarem. Gdy zegar jest włączony, jego górna linia zaczyna się w tej odległości, a ikony znajdują się poniżej; gdy zegar jest wyłączony, w tym miejscu zaczynają się ikony. Większe wartości przesuwają wszystko w dół, z wyjątkiem kotwicy dolnej, gdzie przesuwają wszystko w górę.</string>
+    <string name="lbl_icon_per_row">Ikony w rzędzie: %1$d (0 = wypełnij szerokość)</string>
+    <string name="set_icon_per_row_sum">0 mieści w jednym rzędzie tyle ikon, na ile pozwala szerokość ekranu. Stała liczba zapewnia przewidywalny układ: 1 tworzy pionową listę, 2 lub 3 wąski blok. Kolejne ikony zawijają się do następnego rzędu.</string>
+    <string name="lbl_icon_gap">Odstęp między ikonami: %1$d dp</string>
+    <string name="lbl_icon_row_gap">Odstęp między rzędami: %1$d dp</string>
+    <string name="set_icon_gaps_sum">Pusta przestrzeń między sąsiednimi ikonami. Większe odstępy ułatwiają rozróżnienie ikon na pierwszy rzut oka; 0 układa je ciasno obok siebie.</string>
+    <string name="lbl_icon_max">Pokaż maksymalnie %1$d ikon</string>
+    <string name="set_icon_max_sum">Od najnowszych. Ikony przekraczające ten limit nie są rysowane, co zapobiega zapełnieniu całego ekranu przy dużej liczbie powiadomień.</string>
+    <string name="set_icon_last_row">Wyśrodkuj ostatni, krótszy rząd</string>
+    <string name="set_icon_last_row_sum">Gdy ostatni rząd ma mniej ikon niż pozostałe: włączenie wyśrodkowuje ten rząd niezależnie, wyłączenie wyrównuje go do kolumny powyżej. Działa tylko wtedy, gdy włączone jest wyśrodkowanie w poziomie.</string>
+    <string name="set_icon_clip">Utrzymuj ikony wewnątrz czarnego obszaru</string>
+    <string name="set_icon_clip_sum">Włączone: rzędy, które wyszłyby poza wygaszoną część ekranu, są pomijane, dzięki czemu nic nie jest rysowane na obszarze celowo pozostawionym bez zmian. Wyłączone: ikony mogą korzystać z całego panelu, w tym z jego dolnej części \u2014 przydatne, jeśli celowo przesuniesz je w dół.</string>
+    <string name="btn_icon_reset">Resetuj pozycję</string>
+    <string name="icon_pos_reset">Przywrócono domyślną pozycję ikon</string>
+
+    <string name="sec_icon_count">Liczniki powiadomień</string>
+    <string name="sec_icon_count_sum">Wyświetla liczbę oczekujących powiadomień w danej aplikacji pod jej ikoną. Liczba jest częścią tego samego statycznego obrazu: nie miga i przesuwa się razem z ikonami.</string>
+    <string name="set_icon_count">Pokaż liczbę powiadomień</string>
+    <string name="set_icon_count_sum">Wyświetla licznik pod każdą ikoną aplikacji. Pojedyncze powiadomienie nie pokazuje liczby, chyba że włączony jest poniższy przełącznik, dzięki czemu spokojny ekran pozostaje spokojny. Wartości powyżej 99 są wyświetlane jako \u201c99+\u201d. Miejsce na liczbę jest zarezerwowane, więc rzędy ikon nigdy na nią nie nachodzą. Zliczane są powiadomienia, a nie wiadomości: aplikacja grupująca pięć wiadomości w jedno powiadomienie pokaże 1, a ponowne wysłanie powiadomienia z tym samym tagiem zastępuje poprzednie zamiast dodawać kolejne.</string>
+    <string name="set_icon_count_source">Co zliczać</string>
+    <string name="set_icon_count_source_sum">\u201cPowiadomienia\u201d zlicza, ile powiadomień opublikowała aplikacja. \u201cWłasny licznik aplikacji\u201d wykorzystuje liczbę podawaną przez samą aplikację, co w komunikatorach oznacza zazwyczaj nieprzeczytane wiadomości \u2014 więc pięć wiadomości zgrupowanych w jedno powiadomienie pokaże 5 zamiast 1. Aplikacje udostępniają tę wartość dobrowolnie: jeśli aplikacja nie wysyła licznika lub wysyła 0, używana jest zwykła liczba powiadomień. Wyświetlana liczba nigdy nie jest mniejsza niż liczba powiadomień, więc aplikacja zawsze wysyłająca 1 nie ukryje faktu, że czekają trzy powiadomienia. Odczytywany jest również licznik powiadomienia podsumowującego aplikacji, ponieważ często tylko tam pojawia się łączna suma.</string>
+    <string name="set_icon_count_add">Sumuj liczniki z wielu powiadomień</string>
+    <string name="set_icon_count_add_sum">Ma znaczenie tylko wtedy, gdy aplikacja ma więcej niż jedno powiadomienie i każde z nich zawiera własny licznik. Wyłączenie pobiera najwyższy licznik, co sprawdza się w aplikacjach powtarzających łączną sumę w każdym powiadomieniu. Włączenie sumuje je, co pasuje do aplikacji zliczających osobno dla każdej rozmowy. Jeśli liczba wydaje się podwojona, wyłącz tę opcję; jeśli jest za mała \u2014 włącz ją.</string>
+    <string name="set_icon_count_always">Pokazuj również licznik dla 1</string>
+    <string name="set_icon_count_always_sum">Włączone: każda ikona otrzymuje liczbę, nawet gdy aplikacja ma tylko jedno powiadomienie. Wyłączone: liczba pojawia się od dwóch powiadomień wzwyż.</string>
+    <string name="lbl_icon_count_size">Rozmiar tekstu licznika: %1$d dp</string>
+    <string name="set_icon_count_badge">Zaokrąglona plakietka za liczbą</string>
+    <string name="set_icon_count_badge_sum">Rysuje liczbę na małej, ciemnej, zaokrąglonej plakietce zamiast bezpośrednio na czarnym ekranie. Nieco poprawia czytelność przy jasnych ikonach, ale sprawia też, że cały blok jest nieco wyższy.</string>
+
+    <string name="sec_clock">Zegar nad ikonami</string>
+    <string name="sec_clock_sum">Wyświetla aktualną godzinę i/lub datę nad ikonami w stylu Ikony aplikacji. Podobnie jak ikony, zegar jest widoczny tylko podczas wyświetlania powiadomienia; gdy brak powiadomień, ekran pozostaje całkowicie czarny. Czas jest zgodny z ustawieniem formatu 12/24-godzinnego w telefonie, a data jest zapisana w języku systemu (dzień tygodnia, dzień, miesiąc). Każda linia ma własny rozmiar, czcionkę i pozycję. Zegar przesuwa się razem z ikonami w ramach ochrony przed wypaleniem i wymaga jednego odświeżenia na minutę.</string>
+    <string name="set_clock_mode">Pokaż godzinę i/lub datę</string>
+    <string name="set_clock_mode_sum">Co ma być rysowane nad ikonami: nic (ekran pozostaje bez zmian), godzina, godzina z datą poniżej lub sama data. Domyślnie: nic.</string>
+    <string name="lbl_clock_time_size">Rozmiar godziny: %1$d dp</string>
+    <string name="set_clock_time_size_sum">Wielkość rysowanej godziny, od 8 do 100 dp.</string>
+    <string name="set_clock_time_font">Czcionka godziny</string>
+    <string name="set_clock_time_font_sum">Krój pisma dla godziny: wbudowane czcionki oraz pięć dołączonych darmowych czcionek (licencje w assets/fonts). Nic nie jest pobierane z sieci.</string>
+    <string name="set_clock_time_align">Pozycja godziny w poziomie</string>
+    <string name="set_clock_time_align_sum">Położenie godziny na szerokości ekranu: do lewej, wyśrodkowana lub do prawej. Jej wysokość nad ikonami określa następne ustawienie.</string>
+    <string name="lbl_clock_time_offset">Godzina nad ikonami: %1$d dp</string>
+    <string name="set_clock_time_offset_sum">Odległość między dołem godziny a górą bloku ikon, od 0 do 400 dp. Jeśli ikony znajdują się blisko górnej krawędzi, godzina jest przesuwana w dół, aby pozostała na ekranie.</string>
+    <string name="lbl_clock_date_size">Rozmiar daty: %1$d dp</string>
+    <string name="set_clock_date_size_sum">Wielkość rysowanej daty, od 8 do 72 dp.</string>
+    <string name="set_clock_date_font">Czcionka daty</string>
+    <string name="set_clock_date_font_sum">Krój pisma dla daty: wbudowane czcionki oraz pięć dołączonych darmowych czcionek (licencje w assets/fonts). Nic nie jest pobierane z sieci.</string>
+    <string name="set_clock_date_align">Pozycja daty w poziomie</string>
+    <string name="set_clock_date_align_sum">Położenie daty na szerokości ekranu: do lewej, wyśrodkowana lub do prawej. Jej wysokość nad ikonami określa następne ustawienie.</string>
+    <string name="lbl_clock_date_offset">Data nad ikonami: %1$d dp</string>
+    <string name="set_clock_date_offset_sum">Odległość między dołem daty a górą bloku ikon, od 0 do 400 dp. Gdy włączone są zarówno godzina, jak i data, ustaw większą odległość dla godziny, aby data znalazła się między godziną a ikonami.</string>
+
+    <string name="set_night">Cisza nocna</string>
+    <string name="set_night_start">Od</string>
+    <string name="set_night_end">Do</string>
+    <string name="set_dnd">Uwzględniaj tryb Nie przeszkadzać</string>
+    <string name="set_battery_light">Dioda ładowania / pełnej / słabej baterii</string>
+    <string name="set_persistent">Stałe powiadomienia</string>
+    <string name="set_persistent_sum">Trwające powiadomienia, których nie można odrzucić przesunięciem: odtwarzacze, pobieranie, nawigacja -- oraz połączenia telefoniczne. Połączenie jest rozpoznawane, gdy ma odpowiedni tag, gdy przejmuje ekran (jak połączenie przychodzące) lub gdy korzysta z systemowego układu połączeń. Aplikacja Telefon z AOSP oznacza tylko połączenia przychodzące, więc trwające rozmowy są obsługiwane przez poniższą listę aplikacji, która zawiera już Twój dialer. Ta lista jest używana przez opcję \u201cPołączenia + wybrane aplikacje\u201d. Powyższy filtr aplikacji nadal obowiązuje: wykluczona tam aplikacja nigdy nie uruchomi diody.</string>
+    <string-array name="persistent_mode_entries">
+        <item>Ignoruj wszystkie</item>
+        <item>Tylko połączenia</item>
+        <item>Połączenia + wybrane aplikacje</item>
+        <item>Wszystkie</item>
+    </string-array>
+    <string name="set_takeover_limit">Ukryj tylko na chwilę dla powiadomień, które można odrzucić</string>
+    <string name="set_takeover_limit_sum">AoD ukrywa się podczas połączeń przychodzących i alarmów. Niektóre aplikacje oznaczają w ten sam sposób zwykłe wiadomości, przez co AoD pozostaje ukryty, dopóki nie odrzucisz takiej wiadomości. Włącz tę opcję, aby w takim przypadku ukrywać diodę maksymalnie na minutę. Prawdziwych połączeń i alarmów zazwyczaj nie można odrzucić przesunięciem, więc ta opcja na nie nie wpływa.</string>
+    <string name="btn_persistent_apps">Wybierz zawsze dozwolone aplikacje\u2026</string>
+    <string name="set_filter">Aplikacje</string>
+
+    <string name="sec_cutout">Kalibracja pierścienia aparatu</string>
+
+    <string name="sec_edge">Ramka krawędzi ekranu</string>
+    <string name="sec_edge_sum">Dopasowuje ramkę stylu \u201cKrawędź ekranu\u201d do krawędzi i narożników wyświetlacza. Podczas przesuwania suwaka ramka podświetla się, jeśli ten styl jest wybrany. 0 to wartość automatyczna. Grubość ramki określa opcja \u201cGrubość diody\u201d w sekcji Dioda i kolor.</string>
+    <string name="lbl_edge_x">Przesunięcie ramki X: %1$d px</string>
+    <string name="lbl_edge_y">Przesunięcie ramki Y: %1$d px</string>
+    <string name="lbl_edge_width">Zmiana szerokości ramki: %1$d px</string>
+    <string name="lbl_edge_height">Zmiana wysokości ramki: %1$d px</string>
+    <string name="lbl_edge_corner">Zmiana promienia narożników: %1$d px</string>
+    <string name="btn_edge_reset">Resetuj ramkę</string>
+    <string name="edge_reset">Przywrócono automatyczną ramkę krawędzi</string>
+
+    <string name="lbl_timeout">Czas świecenia diody: %1$s</string>
+    <string name="set_timeout_sum">Jak długo świeci pojedyncza dioda po ostatnim powiadomieniu, od 1 minuty do 3 godzin. Suwak przyciąga do stałych kroków, więc przydatna wartość jest zawsze pod ręką. Po upływie tego czasu ekran staje się całkowicie czarny do momentu nadejścia kolejnego powiadomienia. Dłuższy czas zużywa więcej baterii.</string>
+    <string name="dur_min">%1$d min</string>
+    <string name="dur_h">%1$d godz.</string>
+    <string name="dur_h_min">%1$d godz. %2$d min</string>
+    <string name="lbl_visibility">Widoczność na ekranie Always-on: %1$d%%</string>
+    <string name="set_awake_panel">Utrzymuj panel wybudzony dla ciemnego ekranu</string>
+    <string name="set_awake_panel_sum">Domyślnie wyłączone i najlepiej tak pozostawić: panel przechodzi wtedy w stan uśpienia (doze), co jest zdecydowanie najoszczędniejsze, a przycisk zasilania nigdy nie jest blokowany. Włączone: podczas wyświetlania diody ciemny ekran utrzymuje wyświetlacz w stanie wybudzenia zamiast usypiania. Wybudzony ekran używa normalnej jasności \u2014 ustawionej w telefonie, łącznie z suwakiem jasności. Zużywa to więcej baterii: uśpiony panel odświeża się sam i pozwala telefonowi spać, natomiast wybudzony utrzymuje aktywny potok renderowania ekranu. Czas świecenia nadal wyłącza diodę, przycisk zasilania nadal wygasza ekran, a przy braku powiadomień nic nie jest wybudzane. Niektóre telefony odmawiają utrzymania wybudzenia w tym trybie; aplikacja to wykrywa, natychmiast odpuszcza i na chwilę pozostawia panel uśpiony zamiast z nim walczyć. Po naciśnięciu przycisku zasilania panel również pozostaje uśpiony przez krótką chwilę, dzięki czemu przycisk zawsze ma pierwszeństwo. Wyłączone: panel jest uśpiony, co jest znacznie oszczędniejsze, ale telefon narzuca wtedy własną, stałą jasność ekranu Always-on. Na ekranach LCD pozostawienie tej opcji wyłączonej jest zazwyczaj lepszym wyborem.</string>
+    <string name="set_visibility_sum" formatted="false">Jak wyraźne są elementy na ekranie Always-on: dioda, ikony aplikacji oraz zegar. Gdy panel jest uśpiony, telefon sam ustala jasność ekranu i aplikacje nie mogą jej niezawodnie zmienić \u2014 dlatego ta opcja przyciemnia same elementy zamiast całego ekranu. 100% rysuje je normalnie, z aktualną jasnością ekranu Always-on; niższe wartości sprawiają, że są bledsze; 0% całkowicie je ukrywa. Czarne tło zawsze pozostaje, więc systemowy zegar nadal jest zakryty. Działa to tak samo na każdym telefonie, nigdy nie zmienia suwaka jasności ani jasności adaptacyjnej, a niższe wartości lepiej chronią ekran przed wypaleniem.</string>
+    <string name="lbl_stroke">Grubość diody: %1$d dp</string>
+    <string name="lbl_speed">Cykl animacji: %1$d ms</string>
+    <string name="lbl_cutout_x">Przesunięcie pierścienia X: %1$d px</string>
+    <string name="lbl_cutout_y">Przesunięcie pierścienia Y: %1$d px</string>
+    <string name="lbl_cutout_scale">Rozmiar pierścienia: %1$d%%</string>
+
+
+    <string name="status_line">nasłuch: %1$s \u00B7 ułatwienia dostępu: %2$s \u00B7 wykluczenie baterii: %3$s</string>
+    <string name="on">WŁ.</string>
+    <string name="off">wył.</string>
+
+    <string name="dlg_select_apps">Pokazuj diodę dla tych aplikacji</string>
+    <string name="dlg_app_color">Kolor diody dla %1$s</string>
+    <string name="color_auto">Automatyczny / domyślny</string>
+    <string name="cutout_detected">Zapisano pozycję wycięcia</string>
+    <string name="cutout_none">Nie wykryto wycięcia \u2014 użyto pozycji zastępczej</string>
+
+    <string-array name="style_entries">
+        <item>Pierścień aparatu</item>
+        <item>Krawędź ekranu</item>
+        <item>Kropka LED</item>
+        <item>Ikony aplikacji (bez diody)</item>
+    </string-array>
+    <string-array name="icon_source_entries">
+        <item>Ikona aplikacji (ekran główny)</item>
+        <item>Ikona powiadomienia (pasek stanu)</item>
+    </string-array>
+    <string-array name="icon_tint_entries">
+        <item>Oryginalne kolory</item>
+        <item>Biały</item>
+        <item>Czarny</item>
+    </string-array>
+    <string-array name="icon_count_source_entries">
+        <item>Powiadomienia tej aplikacji</item>
+        <item>Własny licznik aplikacji</item>
+    </string-array>
+    <string-array name="icon_y_anchor_entries">
+        <item>Poniżej aparatu</item>
+        <item>Góra ekranu</item>
+        <item>Dół ekranu</item>
+    </string-array>
+    <string-array name="clock_mode_entries">
+        <item>Nic (pozostaw czarny)</item>
+        <item>Godzina</item>
+        <item>Godzina + data</item>
+        <item>Data</item>
+    </string-array>
+    <string-array name="clock_font_entries">
+        <item>Normalna</item>
+        <item>Cienka</item>
+        <item>Średnia</item>
+        <item>Condensed</item>
+        <item>Serif</item>
+        <item>Monospace</item>
+        <item>Ubuntu Sans Mono</item>
+        <item>Roboto Flex</item>
+        <item>Press Start 2P</item>
+        <item>Baloo 2</item>
+        <item>Courgette</item>
+    </string-array>
+    <string-array name="clock_align_entries">
+        <item>Do lewej</item>
+        <item>Wyśrodkowana</item>
+        <item>Do prawej</item>
+    </string-array>
+    <string-array name="anim_entries">
+        <item>Pulsowanie</item>
+        <item>Obrót</item>
+        <item>Błyskanie</item>
+        <item>Stałe świecenie</item>
+    </string-array>
+    <string-array name="filter_entries">
+        <item>Wszystkie aplikacje</item>
+        <item>Tylko wybrane aplikacje</item>
+    </string-array>
+
+    <string name="picker_title">Pokazuj diodę dla tych aplikacji</string>
+    <string name="picker_search_hint">Szukaj aplikacji\u2026</string>
+    <string name="picker_selected_count">Wybrano %1$d z %2$d</string>
+    <string name="picker_all">Zaznacz wszystkie</string>
+    <string name="picker_none">Wyczyść</string>
+    <string name="picker_empty">Żadna aplikacja nie pasuje do wyszukiwania</string>
+    <string name="picker_hint">Przytrzymaj aplikację, aby ustawić kolor jej diody.</string>
+    <string name="picker_persistent_title">Zawsze zezwalaj tym aplikacjom</string>
+    <string name="picker_persistent_hint">Te aplikacje uruchamiają diodę nawet przy stałych powiadomieniach. Przytrzymaj, aby ustawić kolor.</string>
+    <string name="picker_filter">Pokaż:</string>
+    <string name="picker_empty_none">Nic jeszcze nie wybrano</string>
+    <string name="picker_empty_all">Wszystkie widoczne aplikacje są już wybrane</string>
+    <string-array name="picker_filter_entries">
+        <item>Wszystkie aplikacje</item>
+        <item>Tylko wybrane</item>
+        <item>Niewybrane</item>
+    </string-array>
+    <string name="picker_loading">Wczytywanie aplikacji\u2026</string>
+    <string name="btn_back">Wstecz</string>
+    <string name="app_icon_desc">Ikona aplikacji</string>
+    <string name="log_show">Pokaż dziennik debugowania</string>
+    <string name="log_hide">Ukryj dziennik debugowania</string>
+    <string name="color_cyan">Cyjan</string>
+    <string name="color_green">Zielony</string>
+    <string name="color_red">Czerwony</string>
+    <string name="color_amber">Bursztynowy</string>
+    <string name="color_purple">Fioletowy</string>
+    <string name="color_blue">Niebieski</string>
+    <string name="color_white">Biały</string>
+    <string name="custom_color_set">Własny kolor</string>
+</resources>
